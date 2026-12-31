@@ -1,0 +1,67 @@
+@@CABEZA@@
+<div id="bus"><div class="in"><input id="q" type="search" autocomplete="off" aria-label="Buscar" placeholder="Busca un coche o una ciudad"></div></div>
+<main class="in">
+@@ESTILOS@@
+<style>.tri .r{color:light-dark(#0b7a43,#37c67e)}.tri .c{color:light-dark(#8a5a00,#ffc44d)}.fb{background:var(--pan);border-radius:14px;padding:16px;margin:20px 0 0}.fb h2{margin:0 0 6px}.fb select{background-color:var(--bg);min-height:48px}.fb .go{padding:12px 0 0}.fb .go a{background:var(--bg)}.fb .go .ya{background:var(--ink);color:var(--bg)}.fb p:last-child{margin:12px 0 0}</style>
+<section id="fil" aria-label="Filtros"><div><label for="pre"><span>Hasta</span><output id="preo" for="pre"></output></label><input id="pre" type="range" min="0" max="8" step="1"></div><div class="chips" id="mar" role="group" aria-label="Marca"></div></section>
+<section class="fb"><h2>Facebook Marketplace</h2><p class="s">Aquí es donde más se vende entre particulares. Facebook pide iniciar sesión, así que la búsqueda se abre en tu cuenta.</p><label for="fm" class="s">Modelo</label><select id="fm"></select><div class="go"><a class="ya" id="fbs" target="_blank" rel="noopener">Buscar en Facebook</a><a id="fba" target="_blank" rel="noopener">Añadir uno a la web</a></div><p class="s">Se abre en Londres: cambia ahí la ciudad y amplía el radio. Para que Facebook te avise de los nuevos, guarda la búsqueda.</p></section>
+<div id="cab" style="margin-top:20px"><h2 id="n" style="margin:0" aria-live="polite"></h2><select id="ord" aria-label="Ordenar"><option value="o">Mejor oportunidad</option><option value="p">Más barato</option><option value="b">Mejor precio para su modelo</option><option value="k">Menos millas</option><option value="a">Más antiguo</option></select></div>
+<p class="s" style="margin:0 0 6px">Precios en libras, comparados solo con otros coches de Reino Unido. Casi todos llevan el volante a la derecha.</p><button class="tog" id="fav">Mis favoritos</button>
+<div id="lista"></div>
+<section><h2>Buscar en más portales</h2><p class="s" id="vt"></p><div class="go" id="vl"></div></section>
+<section><h2>Antes de pagar</h2><ul class="ck" style="font-size:15px"><li><span>1</span><div><a href="https://www.gov.uk/check-mot-history" target="_blank" rel="noopener">Historial oficial de la MOT</a>: gratis con la matrícula. Salen las millas de cada año y todos los avisos de óxido.</div></li><li><span>2</span><div>Paga un informe de robo, siniestro y deudas. Si el coche tiene una financiación pendiente, te lo pueden reclamar.</div></li><li><span>3</span><div>Pide el documento V5C a nombre de quien vende. En Facebook, nunca pagues una señal sin haber visto el coche.</div></li></ul></section>
+<footer class="s"><p>Última actualización: @@FECHA@@. Los coches guardados se vieron el 31/12/2026 y pueden estar ya vendidos. Cambio usado: 1 £ = @@CAMBIOT@@ €@@CAMBION@@.</p></footer>
+</main>
+<script>
+{
+const COCHES=[@@DATOS@@],CAMBIO=@@CAMBIO@@,HOY=@@ANIO@@;
+@@MOT@@
+const NOTA={"Impreza WRX 2001-06":MOT["Impreza GT / STI"],"Integra Type R DC2":0,"Integra Type R":["2.0 K20A con VTEC","cadena",0,0,3,"Motor muy sólido si se le ha cambiado el aceite. Pregunta por ruido de cadena en frío y por la segunda velocidad, que se desgasta. Casi todos son importados de Japón: pide los papeles de la importación."]};
+const MOD=[["MINI Cooper S R53","mini cooper s r53"],["Subaru Impreza Turbo","subaru impreza turbo"],["Honda Civic Type R EP3","civic type r ep3"],["Honda Integra Type R","integra type r"],["Renault Clio 172 / 182","clio 182"],["Renault Clio 197 / 200","clio 200 renaultsport"],["Peugeot 106 GTI / Rallye","peugeot 106 gti"],["Peugeot 205 GTI","peugeot 205 gti"],["Peugeot 306 GTI-6 / Rallye","peugeot 306 gti6"],["Citroën Saxo VTS","saxo vts"],["Toyota Celica GT-Four","celica gt4"],["Mitsubishi Lancer Evo","lancer evo"],["Nissan Sunny GTI-R","pulsar gtir"],["Ford Sierra Cosworth","sierra cosworth"],["Ford Escort Cosworth","escort cosworth"],["Ford Escort Mk1 / Mk2","ford escort mk2"],["Lancia Delta Integrale","delta integrale"],["Lotus Elise S1","lotus elise s1"],["Mazda MX-5 Mk1 / Eunos","mx5 mk1"],["BMW Z3 2.8","bmw z3 2.8"],["BMW 328i E36","bmw e36 328i"],["BMW 325i E30","bmw e30 325i"],["Mini clásico","classic mini cooper"],["VW Golf GTI Mk2","golf gti mk2"]];
+const TOPES=[3000,5000,7500,10000,12500,15000,20000,30000,0];
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),u=encodeURIComponent;
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const mil=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,"."),lib=n=>"£"+mil(n),red=(n,x)=>Math.round(n/x)*x,eur=n=>mil(red(n,50))+" €";
+const lee=(k,x)=>{try{return JSON.parse(localStorage.getItem(k))??x}catch{return x}},pon=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch{}};
+const BASE={q:"",pre:4,mar:"",ord:"o",fav:false};let E={...BASE,...lee("finds-uk",{})},favs=new Set(lee("finds-uk-fav",[]));
+const raro=c=>/circuito|proyecto|modificado|daños/i.test(c.n+" "+c.t);
+const mediana=v=>{v.sort((a,b)=>a-b);return(v[(v.length-1)>>1]+v[v.length>>1])/2};
+const PESO={"Muy interesante":3,Interesante:2,"Con cuidado":-1,Evitar:-3};
+for(const c of COCHES){
+ const v=COCHES.filter(x=>x!==c&&x.f===c.f&&x.p&&!raro(x)).map(x=>x.p);
+ if(v.length>=3&&c.p&&!raro(c)){c.R=mediana(v);c.nR=v.length;c.b=Math.round(100*(1-c.p/c.R))}
+ c.x=norm([c.n,c.f,c.a||"",c.l,c.t].join(" "));c.w0=c.j?PESO[c.j[0]]??0:0;c.o=c.w0*20+Math.max(-20,Math.min(20,c.b||0))-(c.mi>150000?10:0);
+}
+const traer=c=>{const p=c.p*CAMBIO,h=c.a&&HOY-c.a>=30&&!raro(c),f=(t,g,dut)=>{const d=(p+t)*dut,i=(p+t+d)*.21;return[t,d,i,g]},a=f(1200,900+500,0),b=f(2000,1800+1000,.1),S=x=>x.reduce((s,y)=>s+y,p);
+ return`<ul class="cu">${[["El coche",eur(p)],["Transporte",eur(a[0])+" a "+eur(b[0])],["Arancel, hasta el 10 %","0 € a "+eur(b[1])],["IVA de importación, 21 %",eur(a[2])+" a "+eur(b[2])],["Homologación, faros, matrícula e impuestos",eur(a[3])+" a "+eur(b[3])],["Puesto en Barcelona",eur(S(a))+" a "+eur(S(b))]].map(([x,y])=>`<li><span>${x}</span><span>${y}</span></li>`).join("")}</ul><small>Estimación mía. El arancel es 0 € si se demuestra origen británico o europeo.${h?" Con 30 años y original puede tributar menos como pieza de colección: consúltalo con un agente de aduanas.":""} Con el volante a la derecha, además, cuesta más venderlo en España.</small>`};
+const analiza=c=>{const m=NOTA[c.f]??MOT[c.f],S=[];
+ if(c.R)S.push(["El precio",`Otros ${c.nR} como este se anuncian por ${lib(red(c.R,50))} de mediana en Reino Unido. Este está ${c.b>0?`un ${c.b} % por debajo`:c.b<0?`un ${-c.b} % por encima`:"en la media"}. ${c.nR<5?"Son pocos coches: tómalo como orientación.":""}`]);else if(c.p)S.push(["El precio","No tengo suficientes coches iguales en Reino Unido para comparar."]);
+ if(m)S.push(["El motor",`<b>${m[0]}</b>, distribución por ${m[1]}. ${m[5]}`]);
+ S.push(["Óxido","Mira subchasis, pases de rueda, taloneras y puntos de elevación. Allí se echa sal en las carreteras, y es lo que más coches tumba en la MOT."]);
+ if(c.p)S.push(["Si lo trajeras a Barcelona",traer(c)]);
+ return S.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")};
+const CL={"Muy interesante":"v3",Interesante:"v2","Con cuidado":"v0",Evitar:"v0"};
+const ORD={o:(a,b)=>b.o-a.o||a.p-b.p,p:(a,b)=>(a.p||9e9)-(b.p||9e9),b:(a,b)=>(b.b??-999)-(a.b??-999),k:(a,b)=>(a.mi||9e9)-(b.mi||9e9),a:(a,b)=>(a.a||9e9)-(b.a||9e9)};
+const pinta=()=>{
+ pon("finds-uk",{pre:E.pre,ord:E.ord});const max=TOPES[E.pre];$("preo").textContent=max?`${lib(max)}, unos ${mil(red(max*CAMBIO,100))} €`:"Sin límite";
+ const q=norm(E.q).split(" ").filter(Boolean),ps=c=>(!max||c.p&&c.p<=max)&&q.every(w=>c.x.includes(w))&&(!E.fav||favs.has(c.u)),v=COCHES.filter(ps),l=v.filter(c=>!E.mar||c.m===E.mar).sort(ORD[E.ord]||ORD.o);
+ const n={};for(const c of v)n[c.m]=(n[c.m]||0)+1;
+ $("mar").innerHTML=[["","Todas",""],...Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([m,k])=>[m,m,k])].map(([m,t,k])=>`<button data-m="${esc(m)}" aria-pressed="${E.mar===m}">${esc(t)} <i>${k}</i></button>`).join("");
+ $("n").textContent=l.length===1?"1 coche":l.length+" coches";$("fav").setAttribute("aria-pressed",E.fav);
+ $("lista").innerHTML=l.map(c=>`<article class="car"><a href="${esc(c.u)}" target="_blank" rel="noopener">${c.i?`<img src="${esc(c.i)}" alt="Foto del anuncio" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;span class=sin&gt;Sin foto&lt;/span&gt;'">`:'<span class="sin">Sin foto</span>'}<div><span class="pr">${c.p?lib(c.p):"Precio a consultar"}${c.w?'<span class="tag">Nuevo</span>':""}</span><h3>${esc(c.n)}</h3><span class="dat">${c.a||"Año sin indicar"} · ${c.mi?mil(c.mi)+" millas":"millas sin indicar"}</span><span>${esc(c.l||"Reino Unido")}${c.s?" · "+esc(c.s):""}</span>${c.t?`<span class="nota">${esc(c.t)}</span>`:""}</div><div class="num m0"><div class="tri"><div><small>En euros</small><b>${c.p?eur(c.p*CAMBIO):"—"}</b></div><div><small>Otros iguales</small><b>${c.R?lib(red(c.R,50)):"Sin datos"}</b></div><div><small>Diferencia</small><b class="${c.b>0?"r":c.b<0?"c":""}">${c.R?(c.b>0?"−":c.b<0?"+":"")+Math.abs(c.b)+" %":"—"}</b></div></div></div><div class="val">${c.j?`<b class="${CL[c.j[0]]||"v1"}">${esc(c.j[0])}</b> ${esc(c.j[1])}<small>He leído el anuncio, sin mirar bien las fotos</small>`:'<b class="v1">Sin revisar</b> Solo tengo precio, año y millas: lee el anuncio antes de ilusionarte.'}</div></a><details class="ana"><summary>Ver análisis</summary><dl>${analiza(c)}</dl></details><button class="est" data-u="${esc(c.u)}" aria-label="Guardar ${esc(c.n)} en favoritos" aria-pressed="${favs.has(c.u)}"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4 6.4 20.400l1.100-6.300L3 9.700l6.200-.9Z"/></svg></button></article>`).join("")||`<p style="padding:24px 0">${E.fav&&!favs.size?"Aún no tienes favoritos. Toca la estrella de un coche para guardarlo.":"Ninguno con estos filtros. Sube el precio o búscalo en Facebook."}</p>`;
+ enlaces();
+};
+const enlaces=()=>{const m=MOD[$("fm").value]||MOD[0],b=E.q.trim()||m[1],max=TOPES[E.pre];
+ $("fbs").href=`https://www.facebook.com/marketplace/london/search/?query=${u(m[1])}${max?"&maxPrice="+max:""}&sortBy=creation_time_descend&exact=false`;
+ $("fba").href="https://github.com/alvarogmendez99/heat-hills-finds/issues/new?template=coche.yml&coche="+u(m[0]);
+ $("vt").textContent=`Búsqueda en directo de «${b}»${max?" hasta "+lib(max):""}.`;
+ $("vl").innerHTML=[["Gumtree",`https://www.gumtree.com/search?search_category=cars&q=${u(b)}${max?"&max_price="+max:""}`],["eBay",`https://www.ebay.co.uk/sch/9801/i.html?_nkw=${u(b)}&_sop=10${max?"&_udhi="+max:""}`],["PistonHeads","https://www.pistonheads.com/buy"],["Car & Classic","https://www.carandclassic.com/"],["AutoTrader","https://www.autotrader.co.uk/"]].map(([t,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")};
+$("fm").innerHTML=MOD.map((m,i)=>`<option value="${i}">${esc(m[0])}</option>`).join("");$("fm").onchange=enlaces;
+$("pre").value=E.pre;$("ord").value=E.ord;$("q").oninput=e=>{E.q=e.target.value;pinta()};$("pre").oninput=e=>{E.pre=+e.target.value;pinta()};$("ord").onchange=e=>{E.ord=e.target.value;pinta()};$("fav").onclick=()=>{E.fav=!E.fav;pinta()};
+$("mar").onclick=e=>{const b=e.target.closest("button");if(b){const x=$("mar").scrollLeft;E.mar=b.dataset.m;pinta();$("mar").scrollLeft=x}};
+$("lista").onclick=e=>{const b=e.target.closest(".est");if(b){const x=b.dataset.u;favs.has(x)?favs.delete(x):favs.add(x);pon("finds-uk-fav",[...favs]);if(E.fav)pinta();else b.setAttribute("aria-pressed",favs.has(x))}};
+pinta();
+}
+</script>
+</body>
+</html>

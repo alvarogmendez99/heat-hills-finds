@@ -9,9 +9,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 PRECIO_MIN = 2500          # por debajo casi todo son piezas
 DIAS_GUARDADOS = 120       # los coches de otros portales caducan a los 120 días
-SITIOS = ["EBAY_DE", "EBAY_FR", "EBAY_IT", "EBAY_ES"]
+SITIOS = ["EBAY_DE", "EBAY_FR", "EBAY_IT", "EBAY_ES", "EBAY_GB"]
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
 PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="España", FR="Francia", GR="Grecia", HU="Hungría",
-            IT="Italia", LT="Lituania", LU="Luxemburgo", NL="Países Bajos", PL="Polonia", PT="Portugal", CH="Suiza")
+            IT="Italia", LT="Lituania", LU="Luxemburgo", NL="Países Bajos", PL="Polonia", PT="Portugal", CH="Suiza", GB="Reino Unido")
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
@@ -82,10 +83,12 @@ def norm(t):
 
 LHD = re.compile(r"\b(lhd|linkslenker|linksgestuurd|left hand|volant a gauche|conduite a gauche|guida a sinistra|volante a sinistra|volante a la izquierda|volante a esquerda)\b")
 
-def clasifica(titulo):
+FUERA_UK = re.compile(r"\b(breaking|breaker|spares|for parts|parts only|body ?shell|engine only|gearbox only|seats|alloys|wheels only|bumper|diecast|model car|toy|poster|brochure|replica|wanted)\b")
+
+def clasifica(titulo, uk=False):
     """Devuelve (nombre, familia, año, km, japonés) o None si no es uno de los coches buscados."""
     t = norm(titulo)
-    if FUERA.search(t) or ESCALA.search(titulo): return None
+    if (FUERA_UK if uk else FUERA).search(t) or ESCALA.search(titulo): return None
     anios = [int(a) for a in re.findall(r"\b(19[789]\d|20[01]\d)\b", t)]
     for nom, familia, _, a, b, desde, hasta, jap in MODELOS:
         if not (re.search(a, t) and re.search(b, t)): continue
@@ -107,10 +110,10 @@ def ficha(i, hoy):
     """Pasa un anuncio de eBay al formato de la web, o None."""
     img = (i.get("image") or {}).get("imageUrl", ""); url = i.get("itemWebUrl", "")
     pais = PAIS.get((i.get("itemLocation") or {}).get("country")); p = i.get("price") or i.get("currentBidPrice") or {}
-    r = clasifica(i.get("title", ""))
-    if not r or not pais or not url.startswith("https://") or p.get("currency") != "EUR": return None
+    uk = pais == "Reino Unido"; r = clasifica(i.get("title", ""), uk)
+    if not r or not pais or not url.startswith("https://") or p.get("currency") != ("GBP" if uk else "EUR"): return None
     precio = round(float(p.get("value", 0)))
-    if precio < PRECIO_MIN: return None
+    if precio < (1000 if uk else PRECIO_MIN): return None
     nom, familia, anio, km, jap = r; t = norm(i["title"]); nota = [i["title"].strip()[:110]]
     if PROYECTO.search(t): nota.append("Proyecto o con daños")
     if "AUCTION" in i.get("buyingOptions", []): nota.append("Subasta: el precio puede subir")
@@ -140,9 +143,10 @@ def solo_gangas(coches):
     """De los Golf GTI deja solo los claramente baratos, sanos y con kilómetros razonables."""
     fuera = set()
     for f in {c["f"] for c in coches if c["f"].startswith("Golf GTI")}:
-        g = [c for c in coches if c["f"] == f]; p = sorted(c["p"] for c in g if not c["r"])
+        g = [c for c in coches if c["f"] == f and c["c"] != "Reino Unido"]; p = sorted(c["p"] for c in g if not c["r"])
         ref = statistics.median(p) if len(p) >= 5 else REFERENCIA.get(f)
         for c in g:
+            if c["c"] == "Reino Unido": continue
             if ref: c["g"] = round(ref)
             if (not ref or c["p"] > ref * GANGA or c["p"] > GANGA_MAX_EUR or (c["k"] or 0) > GANGA_MAX_KM
                     or "Proyecto" in c["t"] or "Subasta" in c["t"]): fuera.add(c["id"])
@@ -158,8 +162,8 @@ def leer_ebay(cid, secreto, hoy):
         for m in MODELOS:
             if not m[2]: continue
             total += 1
-            url = "https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode({"q": m[2], "limit": 200, "sort": "newlyListed",
-                "filter": f"price:[{PRECIO_MIN}..],priceCurrency:EUR,buyingOptions:{{FIXED_PRICE|AUCTION|BEST_OFFER|CLASSIFIED_AD}}"})
+            url = "https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode({"q": m[2], "limit": 200, "sort": "newlyListed", **({"category_ids": "9801"} if sitio == "EBAY_GB" else {}),
+                "filter": f"price:[{1000 if sitio == 'EBAY_GB' else PRECIO_MIN}..],priceCurrency:{'GBP' if sitio == 'EBAY_GB' else 'EUR'},buyingOptions:{{FIXED_PRICE|AUCTION|BEST_OFFER|CLASSIFIED_AD}}"})
             try: r = pedir(url, None, {"Authorization": "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": sitio})
             except (urllib.error.URLError, TimeoutError) as e:
                 fallos += 1; print("Fallo", sitio, m[2], e); continue
@@ -202,6 +206,10 @@ PORTALES = {
  "standvirtual.com": ("Portugal", r"/carros/anuncio/", ("olxcdn.com",)),
  "automobile.it": ("Italia", r"/\d{8,}", ("automobile.it",)),
  "willhaben.at": ("Austria", r"/iad/gebrauchtwagen/.*-\d{6,}", ("willhaben.at",)),
+ "gumtree.com": ("Reino Unido", r"/p/.+/\d+", ("gumtree.com",)),
+ "autotrader.co.uk": ("Reino Unido", r"/car-details/\d+", ("autotrader.co.uk",)),
+ "pistonheads.com": ("Reino Unido", r"/listing/\d+", ("pistonheads.com",)),
+ "carandclassic.com": ("Reino Unido", r"/(car|l)/C\d+", ("carandclassic.com",)),
  "marktplaats.nl": ("Países Bajos", r"/m\d+", ("marktplaats.com",)),
 }
 DIAS_CORREO = 45
@@ -252,6 +260,14 @@ class Correo(HTMLParser):
     def handle_data(self, d):
         if self.b and not self.mudo: self.b[-1]["t"] += " " + d
 
+def libras_de(t):
+    m = re.search(r"£\s?(\d{1,3}(?:,\d{3})+|\d{4,6})", t)
+    return int(m[1].replace(",", "")) if m else None
+
+def millas_de(t):
+    m = re.search(r"\b(\d{1,3},\d{3}|\d{4,6}|\d{2,3}k)\s?(?:miles|mi)\b", t, re.I)
+    return int(re.sub(r"\D", "", m[1])) * (1000 if m[1][-1] in "kK" else 1) if m else None
+
 def precio_de(t):
     m = re.search(r"(?:€|EUR)\s?(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{4,6})|(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{4,6})(?:,\d\d|,-)?\s?(?:€|EUR)", t)
     return int(re.sub(r"\D", "", m[1] or m[2])) if m else None
@@ -267,9 +283,10 @@ def coches_de_correo(cuerpo, hoy, resolver=destino):
             if not j["i"] and i.startswith("https://") and any(de(h, x) for x in PORTALES[r[1]][2]): j["i"] = i
     sale = []
     for u, j in junto.items():
-        t = re.sub(r"\s+", " ", html.unescape(j["t"])).strip(); r = clasifica(t); precio = precio_de(t)
-        if not r or not precio or precio < PRECIO_MIN: continue
+        t = re.sub(r"\s+", " ", html.unescape(j["t"])).strip(); uk = PORTALES[j["d"]][0] == "Reino Unido"; r = clasifica(t, uk); precio = (libras_de if uk else precio_de)(t)
+        if not r or not precio or precio < (1000 if uk else PRECIO_MIN): continue
         nom, familia, anio, km, jap = r
+        if uk and (mi := millas_de(t)): km = round(mi * 1.609)
         nota = t[:110] + (". Proyecto o con daños" if PROYECTO.search(norm(t)) else "")
         sale.append(dict(id="correo:" + u, n=nom, m=nom.split()[0], f=familia, a=anio, k=km, p=precio, o="", c=PORTALES[j["d"]][0],
                          l="", d=hoy, t=nota, u=u, v=1 if LHD.search(norm(t)) else 0 if jap else 2, r=1 if RALLY.search(norm(t)) else 0, i=j["i"], lp=letra_pequena(t)))
@@ -298,6 +315,60 @@ def leer_correo(usuario, clave, hoy, servidor="imap.gmail.com"):
     f.write_text(json.dumps(v, ensure_ascii=False, indent=0), encoding="utf-8")
     return solo_gangas([dict(c) for c in v])
 
+# ---------- coches y fotos añadidos a mano con el formulario de GitHub ----------
+def campos(cuerpo):
+    p = re.split(r"^### (.+?)\s*$", cuerpo or "", flags=re.M)
+    return {norm(a): "" if b.strip() == "_No response_" else b.strip() for a, b in zip(p[1::2], p[2::2])}
+
+def de_formulario(avisos, hoy):
+    """Solo cuentan los avisos del dueño del repositorio y de sus colaboradores."""
+    sale = []
+    for a in avisos:
+        if a.get("pull_request") or a.get("author_association") not in ("OWNER", "COLLABORATOR", "MEMBER"): continue
+        c = campos(a.get("body")); u = c.get("enlace del anuncio", "").split()[0:1]; u = u[0] if u else ""
+        h = urllib.parse.urlsplit(u)
+        if h.scheme != "https" or not h.hostname: continue
+        if de(h.hostname, "facebook.com"): u = f"https://www.facebook.com{h.path}"
+        num = lambda k: int(re.sub(r"\D", "", re.split(r"[,.]\d\d?$", c.get(k, "").strip())[0]) or 0) or None
+        foto = re.search(r"https://(?:github\.com/user-attachments/assets/[\w-]+|user-images\.githubusercontent\.com/[\w./-]+)", c.get("foto", ""))
+        n = c.get("coche", "")[:60]; r = clasifica(n, True) if n else None; anio = num("ano")
+        sale.append(dict(uk=c.get("mercado") != "Europa", n=n, m=n.split()[0] if n else "", f=r[1] if r else n, a=anio, d=num("millas o kilometros"),
+                         p=num("precio"), l=c.get("ciudad y pais", "")[:60], t=re.sub(r"\s+", " ", c.get("notas", ""))[:200], u=u, i=foto[0] if foto else "", dia=(a.get("created_at") or hoy)[:10]))
+    return sale
+
+def leer_formulario(tok, hoy):
+    return de_formulario(pedir(f"https://api.github.com/repos/{REPO}/issues?state=open&per_page=100", None,
+                               {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}), hoy)
+
+def cambio_libra():
+    """Euros por libra, del Banco Central Europeo."""
+    try:
+        with urllib.request.urlopen("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", timeout=20) as f:
+            return round(1 / float(re.search(rb"currency='GBP' rate='([\d.]+)'", f.read())[1]), 4), True
+    except (OSError, TypeError, ValueError): return 1.15, False
+
+def a_js(v):
+    return json.dumps(v, ensure_ascii=False, separators=(",", ":"))[1:-1].replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
+
+def montar_uk(coches, mano, hoy):
+    v = {c["u"]: c for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))
+         if c["d"] >= (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()}
+    for c in coches:
+        v[c["u"]] = {**{k: c.get(k, "") for k in "nmfapltui"}, "d": c["d"], "mi": round(c["k"] / 1.609) if c["k"] else None, "s": "", "w": c.get("w", 0)}
+    for x in mano:
+        if x["u"] in v: v[x["u"]]["i"] = x["i"] or v[x["u"]]["i"]
+        elif x["uk"] and x["n"]:
+            v[x["u"]] = {**{k: x[k] for k in "nmfapltui"}, "d": x["dia"], "mi": x["d"], "s": "Añadido a mano"}
+    t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); fx, real = cambio_libra()
+    cab = t[:t.index('<div id="bus">')].replace('<a href="./" aria-current="page">', '<a href="./">').replace('<a href="uk.html">', '<a href="uk.html" aria-current="page">')
+    cab = cab.replace("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Finds UK</title>").replace("en la Europa continental", "en Reino Unido")
+    est = "\n".join(re.findall(r"<style>.*?</style>", t[t.index('<main'):], re.S))
+    s = (AQUI / "plantilla_uk.html").read_text(encoding="utf-8")
+    for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
+                 "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
+        s = s.replace(a, b)
+    (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8"); print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
+
 def con_historial(coches, hoy):
     """Recuerda el primer precio de cada anuncio para avisar de bajadas y novedades."""
     f = AQUI / "historial.json"; h = json.loads(f.read_text()) if f.exists() else {}; primera = not h
@@ -311,12 +382,17 @@ def con_historial(coches, hoy):
     f.write_text(json.dumps({k: v for k, v in h.items() if v["u"] >= lim}, indent=0, sort_keys=True))
     return coches
 
-def montar(coches, hoy):
+def montar(coches, hoy, mano=()):
     lim = (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()
     viejos = [c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")) if (c["d"] or "2026-12-31") >= lim]
     foto = {c["u"]: c for c in coches}; viejos = [c for c in viejos if c["u"] not in foto]
-    todos = coches + viejos
-    js = json.dumps(todos, ensure_ascii=False, separators=(",", ":"))[1:-1].replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
+    todos = coches + viejos; ya = {c["u"]: c for c in todos}
+    for x in mano:
+        if x["u"] in ya: ya[x["u"]]["i"] = x["i"] or ya[x["u"]].get("i", "")
+        elif not x["uk"] and x["n"] and x["p"]:
+            pais = next((p for p in PAIS.values() if norm(p) in norm(x["l"])), "España")
+            todos.append(dict(n=x["n"], m=x["m"], f=x["f"], a=x["a"], k=x["d"], p=x["p"], o="", c=pais, l=x["l"], d=x["dia"], t=x["t"], u=x["u"], v=0, r=0, i=x["i"]))
+    js = a_js(todos)
     t = (AQUI / "plantilla.html").read_text(encoding="utf-8").replace("@@HOY@@", hoy).replace("@@DATOS@@", js)
     (AQUI / "web").mkdir(exist_ok=True); (AQUI / "web" / "index.html").write_text(t, encoding="utf-8")
     print(f"{len(coches)} coches nuevos, {sum(1 for c in coches if c.get('i'))} con foto, {len(viejos)} guardados de otros portales")
@@ -331,4 +407,9 @@ if __name__ == "__main__":
     if mail and clave:
         try: nuevos += leer_correo(mail.strip(), clave.replace(" ", ""), hoy)
         except imaplib.IMAP4.error: sys.exit("El correo ha rechazado la clave. Tiene que ser una contraseña de aplicación")
-    montar(con_historial(nuevos, hoy) if nuevos else [], hoy)
+    nuevos = con_historial(nuevos, hoy) if nuevos else []; mano = []
+    if REPO and os.environ.get("GITHUB_TOKEN"):
+        try: mano = leer_formulario(os.environ["GITHUB_TOKEN"], hoy)
+        except (urllib.error.URLError, TimeoutError) as e: print("No he podido leer el formulario:", e)
+    montar([c for c in nuevos if c["c"] != "Reino Unido"], hoy, mano)
+    montar_uk([c for c in nuevos if c["c"] == "Reino Unido"], mano, hoy)

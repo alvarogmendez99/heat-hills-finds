@@ -42,3 +42,15 @@ Los Golf GTI solo entran si cuestan como mucho el 80 % de lo habitual en su gene
 - Cada cuánto se actualiza: `cron` en `.github/workflows/actualizar.yml`.
 
 Los coches de `guardados.json` son de otros portales y desaparecen a los 120 días. Algunos llevan en `i` la dirección de la foto del anuncio, servida por el propio portal: si el anuncio se borra, pasa a «Sin foto».
+
+## Reino Unido
+
+- `uk.html` se monta con `plantilla_uk.html` y `guardados_uk.json`. Va en libras y millas, sin comparar con Europa.
+- Entran solos los coches de eBay UK (con las mismas claves de eBay) y los de las alertas por correo de Gumtree, AutoTrader, PistonHeads y Car & Classic.
+- Facebook Marketplace exige iniciar sesión y no se lee de forma automática. Los coches de ahí se añaden con el formulario.
+
+## Añadir un coche o una foto a mano
+
+En la web, toca «Añadir». Se abre un formulario de GitHub (pestaña Issues). Pega el enlace y adjunta la foto.
+Si el coche ya está en la web, solo se le pone la foto. Para quitarlo, cierra el aviso.
+Solo cuentan los del dueño del repositorio y sus colaboradores (Settings > Collaborators). Los avisos son públicos.

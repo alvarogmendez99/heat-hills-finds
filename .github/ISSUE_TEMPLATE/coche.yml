@@ -1,0 +1,39 @@
+name: Añadir un coche o una foto
+description: Para coches de Facebook Marketplace o de cualquier portal. Sale en la web en un par de minutos.
+title: "Coche: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esto es público. No pongas el nombre ni el teléfono del vendedor.
+        Para poner la foto de un coche que ya está en la web, basta con su enlace y la foto.
+        Para quitar un coche, cierra este aviso.
+  - type: input
+    id: enlace
+    attributes: {label: Enlace del anuncio, placeholder: "https://www.facebook.com/marketplace/item/..."}
+    validations: {required: true}
+  - type: dropdown
+    id: mercado
+    attributes: {label: Mercado, options: [Reino Unido, Europa], default: 0}
+    validations: {required: true}
+  - type: input
+    id: coche
+    attributes: {label: Coche, placeholder: "MINI Cooper S R53"}
+  - type: input
+    id: precio
+    attributes: {label: Precio, description: "En libras si es Reino Unido, en euros si es Europa", placeholder: "3500"}
+  - type: input
+    id: anio
+    attributes: {label: Año, placeholder: "2004"}
+  - type: input
+    id: distancia
+    attributes: {label: Millas o kilómetros, description: "Millas si es Reino Unido, kilómetros si es Europa", placeholder: "86000"}
+  - type: input
+    id: lugar
+    attributes: {label: Ciudad y país, placeholder: "Leeds"}
+  - type: textarea
+    id: foto
+    attributes: {label: Foto, description: "Toca aquí y adjunta la foto del anuncio"}
+  - type: textarea
+    id: notas
+    attributes: {label: Notas, description: "MOT o ITV, óxido, facturas, averías"}
