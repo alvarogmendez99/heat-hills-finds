@@ -393,12 +393,16 @@ def montar_uk(coches, mano, hoy):
     t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); fx, real = cambio_libra()
     cab = t[:t.index('<div id="bus">')].replace('<a href="./" aria-current="page">', '<a href="./">').replace('<a href="uk.html">', '<a href="uk.html" aria-current="page">')
     cab = cab.replace("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Finds UK</title>").replace("en la Europa continental", "en Reino Unido")
+    for a, b in (('content="Heat Hills Club | Finds"', 'content="Heat Hills Club | Finds UK"'), ("Clásicos, JDM y coches de rally en venta en Europa, con lo que cuesta traerlos y el margen que dejan.", "Unicornios en venta en Reino Unido: Evo, Impreza, S2000, NSX, Supra, M3, Lotus y similares."),
+                 ('heat-hills-finds/">', 'heat-hills-finds/uk.html">')):
+        assert a in cab, a; cab = cab.replace(a, b)
     est = "\n".join(re.findall(r"<style>.*?</style>", t[t.index('<main'):], re.S))
     s = (AQUI / "plantilla_uk.html").read_text(encoding="utf-8")
     for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
                  "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
+    if (AQUI / "miniatura.png").exists(): (AQUI / "web" / "miniatura.png").write_bytes((AQUI / "miniatura.png").read_bytes())
     print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
 
 def con_historial(coches, hoy):
