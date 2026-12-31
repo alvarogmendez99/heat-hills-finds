@@ -16,6 +16,12 @@ PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="Españ
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
+ ("Volkswagen Golf 7 R", "Golf 7 R", "golf 7 r 300", r"golf", r"^(?!.*(variant|r[- ]?line)).*golf (7|vii)?.*\br\b", 2013, 2017, 0),
+ ("Hyundai i20 N", "i20 N", "hyundai i20 n performance", r"\bi20 ?n\b", r"^(?!.*n[- ]?line).*i20 ?n", 2021, 2025, 0),
+ ("Ford Fiesta ST", "Fiesta ST", "ford fiesta st 182", r"fiesta", r"^(?!.*st[- ]?line).*\bst\b", 2013, 2017, 0),
+ ("Opel Astra OPC", "Astra OPC", "opel astra opc", r"astra", r"\bopc\b(?!.?line)", 2012, 2018, 0),
+ ("Porsche Boxster 987 2.7", "Boxster 987", "porsche boxster 987", r"boxster", r"^(?!.*boxster s\b).*boxster", 2005, 2011, 0),
+ ("Toyota GT86", "GT86", "toyota gt86", r"gt ?86", r"gt ?86", 2012, 2021, 0),
  ("Hyundai i30 N Performance", "i30 N", "hyundai i30 n performance", r"\bi30 ?n\b", r"^(?!.*n[- ]?line).*i30 ?n", 2017, 2021, 0),
  ("BMW M135i F20", "M135i F20", "bmw m135i", r"\bm ?135", r"m ?135 ?i", 2012, 2016, 0),
  ("Audi S3 8V", "Audi S3 8V", "audi s3 8v", r"\bs3\b", r"\bs3\b", 2013, 2017, 0),
