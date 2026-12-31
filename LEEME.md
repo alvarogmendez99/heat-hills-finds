@@ -1,0 +1,44 @@
+# Heat Hills Club | Finds
+
+Cada seis horas pide a eBay (Alemania, Francia, Italia y España) los coches buscados, con la foto del anuncio, y rehace la web.
+
+## Puesta en marcha
+
+1. **eBay.** Date de alta en https://developer.ebay.com y crea unas claves de **Production**. Antes de activarlas, eBay pregunta por los avisos de cierre de cuentas: lee esa pantalla y pide la exención solo si cumples lo que dice. Este programa no guarda datos de vendedores ni de compradores, solo el número de cada anuncio, su precio y sus fechas.
+2. **GitHub.** Crea un repositorio **público** llamado `heat-hills-finds` y sube todos estos archivos, incluida la carpeta oculta `.github`.
+3. **Claves.** En el repositorio: Settings > Secrets and variables > Actions > New repository secret. Crea dos: `EBAY_ID` (App ID) y `EBAY_SECRET` (Cert ID). No las pongas en ningún archivo ni las mandes por chat.
+   **Alertas por correo, para tener fotos de más portales.** Crea una cuenta de Gmail solo para esto, activa la verificación en dos pasos y saca una contraseña de aplicación. Guarda dos secretos más: `CORREO` (la dirección) y `CORREO_CLAVE` (esa contraseña). Después crea en cada portal una alerta por modelo con esa cuenta y activa los avisos por correo. No uses tu correo personal: el programa lee toda la bandeja de entrada.
+4. **Web.** Settings > Pages > Source: **GitHub Actions**.
+5. **Primera vez.** Actions > Actualizar Finds > Run workflow.
+
+La dirección será `https://TU-USUARIO.github.io/heat-hills-finds/`. La puede abrir cualquiera que la tenga; los buscadores no deberían mostrarla.
+
+## Valor de venta en España
+
+La tabla `VENTA` de `plantilla.html` tiene los precios que se pedían en anuncios españoles el 31/12/2026. No se actualiza sola: repásala cada pocos meses. Al precio pedido se le quita un 10 % de regateo (`REGATEO`) y se ajusta por kilómetros: desde 200.000 km un 10 % menos, desde 250.000 un 20 % y desde 300.000 un 30 %, con más presupuesto de puesta a punto. Son porcentajes estimados, no medidos.
+
+## Qué coches se enseñan
+
+De entrada salen solo los coches con margen: precio de venta estimado en España menos lo que cuesta traerlos, matricularlos y ponerlos a punto. Verde fuerte, hay margen hasta en el cálculo prudente. Verde claro, margen justo: puede salir a cero. Tres por modelo como mucho; de Peugeot, Renault y Citroën, uno por modelo y dos por marca. Al buscar por texto sale todo. Los topes están en `plantilla.html`: `TOPE_FRANCES` y `TOPE_MODELO`.
+
+## Viabilidad
+
+Cada ficha hace dos cuentas, prudente y favorable, hasta el beneficio neto. Incluyen el IRPF del ahorro (19 % hasta 6.000 € y 21 % después) y, en la prudente, un año de impuesto de circulación. La viabilidad mira siete condiciones, en `V.ck` dentro de `plantilla.html`. «Viable» exige las siete; «Prometedor», ganar también en el caso prudente; «Muy justo», ganar solo de media. Si el modelo se vendió mucho con volante a la derecha y el anuncio no lo aclara, el coche va a «sin volante confirmado» y no sale en verde. No incluye el IVA ni la cuota de autónomo de quien revende como negocio.
+
+## Coste puesto en Barcelona
+
+La valoración compara lo que cuesta cada coche ya matriculado: transporte, impuesto de matriculación, ficha e ITV, histórico si tiene 30 años y es original, legalizar cambios, tasa de Tráfico y transmisiones. Las reglas son las de Cataluña en 2026 y están juntas en `plantilla.html`, en el bloque «Coste puesto en Barcelona». Revísalas cada enero. Los valores de coche nuevo (`NUEVO`) y los transportes son estimaciones.
+
+## Los cinco revisores
+
+Cada coche lleva un análisis plegable: precio y oferta, motor, papeles, coste real y letra pequeña. Son reglas fijas, no una inteligencia artificial, así que no cuestan nada. De los anuncios de eBay se lee el texto completo para buscar condiciones raras. No sustituyen a un mecánico.
+
+Los Golf GTI solo entran si cuestan como mucho el 80 % de lo habitual en su generación, hasta 15.000 € y 220.000 km. Se cambia en `GANGA`, `GANGA_MAX_EUR` y `GANGA_MAX_KM`.
+
+## Cambiar cosas
+
+- Modelos: lista `MODELOS` de `actualizar.py`.
+- Precio mínimo (quita piezas sueltas): `PRECIO_MIN`.
+- Cada cuánto se actualiza: `cron` en `.github/workflows/actualizar.yml`.
+
+Los coches de `guardados.json` son de otros portales y desaparecen a los 120 días. Algunos llevan en `i` la dirección de la foto del anuncio, servida por el propio portal: si el anuncio se borra, pasa a «Sin foto».

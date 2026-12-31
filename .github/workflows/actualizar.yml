@@ -1,0 +1,42 @@
+name: Actualizar Finds
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["historial.json", "correo.json"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: radar
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python actualizar.py
+        env:
+          EBAY_ID: ${{ secrets.EBAY_ID }}
+          EBAY_SECRET: ${{ secrets.EBAY_SECRET }}
+          CORREO: ${{ secrets.CORREO }}
+          CORREO_CLAVE: ${{ secrets.CORREO_CLAVE }}
+      - name: Guardar el historial de precios
+        run: |
+          git config user.name finds
+          git config user.email finds@users.noreply.github.com
+          git add historial.json correo.json
+          git diff --cached --quiet || (git commit -m "Historial" && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: pub
+        uses: actions/deploy-pages@v4
