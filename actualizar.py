@@ -124,6 +124,15 @@ SINIESTRO = re.compile(r"\b(siniestr\w*|accidentad\w*|accidente\w*|declarado con
 def siniestrado(c):
     return bool(SINIESTRO.search(norm(f"{c.get('n','')} {c.get('t','')}")) or any("golpe" in x or "papeles" in x and "Faltan" in x for x in c.get("lp") or []))
 
+# Sigue a la venta: lo dice comprobar.py. Si el portal no deja comprobarlo, el coche aguanta pocos días.
+ESTADO = json.loads((AQUI / "estado.json").read_text(encoding="utf-8")) if (AQUI / "estado.json").exists() else {}
+DIAS_VIVO, DIAS_SIN_COMPROBAR = 3, 5
+def vigente(c, hoy):
+    x = ESTADO.get(c["u"]); hace = lambda n: (date.fromisoformat(hoy) - timedelta(days=n)).isoformat()
+    if x and x["e"] == "fuera": return False
+    if x and x["d"][:10] >= hace(DIAS_VIVO): c["d"], c["z"] = x["d"][:10], 1; return True
+    return (c["d"] or "") >= hace(DIAS_SIN_COMPROBAR)
+
 def norm(t):
     t = "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
@@ -429,14 +438,14 @@ def a_js(v):
 
 def montar_uk(coches, mano, hoy):
     v = {c["u"]: c for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))
-         if c["d"] >= (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()}
+         if c["d"] >= (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat() or ESTADO.get(c["u"], {}).get("e") == "vivo"}
     for c in coches:
         v[c["u"]] = {**{k: c.get(k, "") for k in "nmfapltui"}, "d": c["d"], "mi": round(c["k"] / 1.609) if c["k"] else None, "s": "", "w": c.get("w", 0)}
     for x in mano:
         if x["u"] in v: v[x["u"]]["i"] = x["i"] or v[x["u"]]["i"]
         elif x["uk"] and x["n"]:
             v[x["u"]] = {**{k: x[k] for k in "nmfapltui"}, "d": x["dia"], "mi": x["d"], "s": "Añadido a mano"}
-    v = {u: c for u, c in v.items() if not siniestrado(c)}
+    v = {u: c for u, c in v.items() if not siniestrado(c) and vigente(c, hoy)}
     t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); fx, real = cambio_libra()
     cab = t[:t.index('<div id="bus">')].replace('<a href="./" aria-current="page">', '<a href="./">').replace('<a href="uk.html">', '<a href="uk.html" aria-current="page">')
     cab = cab.replace("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Finds UK</title>").replace("en la Europa continental", "en Reino Unido")
@@ -468,9 +477,9 @@ def con_historial(coches, hoy):
 
 def montar(coches, hoy, mano=()):
     lim = (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()
-    viejos = [c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")) if (c["d"] or "2026-12-31") >= lim]
+    viejos = [c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")) if (c["d"] or "2026-12-31") >= lim or ESTADO.get(c["u"], {}).get("e") == "vivo"]
     foto = {c["u"]: c for c in coches}; viejos = [c for c in viejos if c["u"] not in foto]
-    todos = [c for c in coches + viejos if c["c"] != "España" and not siniestrado(c)]; ya = {c["u"]: c for c in todos}
+    todos = [c for c in coches + viejos if c["c"] != "España" and not siniestrado(c) and vigente(c, hoy)]; ya = {c["u"]: c for c in todos}
     for x in mano:
         if x["u"] in ya: ya[x["u"]]["i"] = x["i"] or ya[x["u"]].get("i", "")
         elif not x["uk"] and x["n"] and x["p"]:
