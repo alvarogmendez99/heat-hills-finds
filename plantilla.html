@@ -333,14 +333,14 @@ $("pais").innerHTML='<option value="">Todos</option>'+[...new Set(COCHES.map(c=>
 // ---------- Selección: qué coches se enseñan de entrada ----------
 // Una sola regla: que deje beneficio. Sin topes por marca ni por modelo, y todo en una sola lista.
 const vale=c=>!!(c.p&&c.V&&c.V.r>=.5&&!(c.j&&["Con cuidado","Evitar"].includes(c.v0))&&(c.j||c.b<60));
-const elige=v=>{const f={},s=[...v].sort((a,b)=>(b.V?b.V.r:-99)-(a.V?a.V.r:-99));for(const c of s){f[c.f]=(f[c.f]||0)+1;c.q=f[c.f]+(c.i?0:100)}return new Set(s)};
+const elige=v=>{const f={},s=[...v].sort((a,b)=>(b.V?b.V.r:-99)-(a.V?a.V.r:-99));for(const c of s){f[c.f]=(f[c.f]||0)+1;c.q=f[c.f]+(c.z?0:50)+(c.i?0:100)}return new Set(s)};
 const pinta=()=>{
  pon("radar-orden",E.ord);const max=TOPES[E.pre],pal=norm(E.q).split(" ").filter(Boolean);
  const pasa=(c,sinMarca)=>(!max||c.p&&c.p<=max)&&pasaSin(c,sinMarca),pasaSin=(c,sinMarca)=>(E.fav||vale(c))&&pal.every(w=>c.x.includes(w))&&(sinMarca||!E.mar||c.m===E.mar)&&(!E.pais||c.c===E.pais)&&(E.km==="0"||c.k&&c.k<=+E.km)&&(!E.izq||c.v)&&(!E.ral||c.r)&&(!E.pro||proy(c))&&(!E.fav||favs.has(c.u));
  const cmp={v:(a,b)=>a.q-b.q||(b.V?b.V.r:-1e9)-(a.V?a.V.r:-1e9),f:(a,b)=>(b.V?b.V.r:-1e9)-(a.V?a.V.r:-1e9),e:(a,b)=>(b.V?b.V.m:-1e9)-(a.V?a.V.m:-1e9),p:(a,b)=>(a.p||1e9)-(b.p||1e9),x:(a,b)=>(b.p||0)-(a.p||0),d:(a,b)=>b.d.localeCompare(a.d),k:(a,b)=>(a.k||1e9)-(b.k||1e9),b:(a,b)=>b.b-a.b,t:(a,b)=>(a.T||1e9)-(b.T||1e9),o:(a,b)=>b.s-a.s||!!b.j-!!a.j||b.b-a.b}[E.ord];
  const libre=!!(pal.length||E.ral||E.pro||E.fav);const base=COCHES.filter(c=>pasa(c,1)),muestra=elige(base),ve=c=>libre||muestra.has(c);
  const l=COCHES.filter(c=>pasa(c)&&ve(c)).sort(cmp),cu={};
- $("seg").hidden=true;$("seln").textContent="Todos dejan beneficio. Primero, el mejor de cada tipo. El % es lo que te queda limpio sobre todo lo que pones.";
+ $("seg").hidden=true;$("seln").textContent="Todos dejan beneficio. Primero, el mejor de cada tipo; al final, los que no se pueden comprobar. El % es lo que te queda limpio sobre todo lo que pones.";
  base.filter(ve).forEach(c=>cu[c.m]=(cu[c.m]||0)+1);
  $("preo").textContent=max?mil(max)+" €":"Sin límite";
  $("mar").innerHTML=["",...new Set(COCHES.map(c=>c.m))].filter(m=>!m||cu[m]||m===E.mar).sort((a,b)=>!a?-1:!b?1:(cu[b]||0)-(cu[a]||0)).map(m=>`<button data-m="${esc(m)}" aria-pressed="${E.mar===m}">${m?`${esc(m)} <i>${cu[m]||0}</i>`:"Todas"}</button>`).join("");

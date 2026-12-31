@@ -53,3 +53,10 @@ jobs:
           path: web
       - id: pub
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Esperar antes de reintentar
+        if: steps.pub.outcome == 'failure'
+        run: sleep 45
+      - name: Segundo intento de publicar
+        if: steps.pub.outcome == 'failure'
+        uses: actions/deploy-pages@v4
