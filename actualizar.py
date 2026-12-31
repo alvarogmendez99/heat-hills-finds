@@ -367,7 +367,9 @@ def montar_uk(coches, mano, hoy):
     for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
                  "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
-    (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8"); print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
+    (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
+    if (AQUI / "variantes.html").exists(): (AQUI / "web" / "variantes.html").write_bytes((AQUI / "variantes.html").read_bytes())
+   ; print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
 
 def con_historial(coches, hoy):
     """Recuerda el primer precio de cada anuncio para avisar de bajadas y novedades."""
