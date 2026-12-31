@@ -16,6 +16,9 @@ PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="Españ
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
+ ("Nissan 350Z", "350Z", "nissan 350z", r"\b350 ?z\b", r"^(?!.*(roadster|cabrio)).*350", 2003, 2009, 0),
+ ("Nissan 350Z Roadster", "350Z", "nissan 350z roadster", r"\b350 ?z\b", r"roadster|cabrio", 2004, 2009, 0),
+ ("Audi TT 1.8T quattro 225", "Audi TT 8N", "audi tt 225 quattro", r"\btt\b", r"\b225\b", 1999, 2006, 0),
  ("Abarth 595 1.4", "Abarth 595", "abarth 595", r"abarth", r"\b(595|500)\b", 2014, 2018, 0),
  ("Suzuki Jimny 1.3", "Jimny", "suzuki jimny", r"jimny", r"jimny(?!.*(ddis|diesel|1\.5))", 2004, 2016, 0),
  ("BMW Z4 2.5i", "BMW Z4 E85", "bmw z4 2.5", r"\bz4\b", r"\bz4\b.*2[ .,]5", 2003, 2008, 0),
@@ -127,10 +130,12 @@ def siniestrado(c):
 # Sigue a la venta: lo dice comprobar.py. Si el portal no deja comprobarlo, el coche aguanta pocos días.
 ESTADO = json.loads((AQUI / "estado.json").read_text(encoding="utf-8")) if (AQUI / "estado.json").exists() else {}
 DIAS_VIVO, DIAS_SIN_COMPROBAR = 3, 5
+COMPROBABLES = ("marktplaats.nl", "2dehands.be", "subito.it", "otomoto.pl", "kleinanzeigen.de", "ss.lv", "gumtree.com", "pistonheads.com", "dba.dk", "racemarket.net")
 def vigente(c, hoy):
     x = ESTADO.get(c["u"]); hace = lambda n: (date.fromisoformat(hoy) - timedelta(days=n)).isoformat()
     if x and x["e"] == "fuera": return False
-    if x and x["d"][:10] >= hace(DIAS_VIVO): c["d"], c["z"] = x["d"][:10], 1; return True
+    if x and "theparking" not in c["u"] and x["d"][:10] >= hace(DIAS_VIVO): c["d"], c["z"] = x["d"][:10], 1; return True
+    if any(p in c["u"] for p in COMPROBABLES): return False      # se puede comprobar y aún no está confirmado: no sale
     return (c["d"] or "") >= hace(DIAS_SIN_COMPROBAR)
 
 def norm(t):
