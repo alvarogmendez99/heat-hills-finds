@@ -52,6 +52,37 @@ MODELOS = [
  ("BMW 540i E39", "BMW E39 540i", "bmw e39 540i", r"\be39\b", r"540 ?i?a?\b", 1996, 2003, 0),
  ("Lotus Elise S1", "Elise S1", "lotus elise", r"elise", r".", 1996, 2000, 0),
 ]
+# Reino Unido: solo unicornios
+MODELOS_UK = [
+ ("Mitsubishi Lancer Evo X", "Evo X", "mitsubishi evo x", r"evo", r"evo(lution)? ?(x|10)\b", 2007, 2016, 1),
+ ("Mitsubishi Lancer Evo VII-IX", "Evo VII-IX", "mitsubishi lancer evolution", r"evo", r"evo(lution)? ?(vii|viii|ix|7|8|9)\b", 2001, 2007, 1),
+ ("Mitsubishi Lancer Evo V-VI", "Evo V-VI", "", r"evo", r"evo(lution)? ?(v|vi|5|6)\b|makinen", 1998, 2001, 1),
+ ("Mitsubishi Lancer Evo I-IV", "Evo I-IV", "", r"evo", r"evo(lution)? ?(i|ii|iii|iv|1|2|3|4)\b", 1992, 1998, 1),
+ ("Subaru Impreza WRX / STI", "Impreza WRX 2001-06", "subaru impreza wrx sti", r"impreza|wrx", r"(wrx|sti|turbo)\b.*\b200[1-7]\b|\b200[1-7]\b.*(wrx|sti|turbo)\b|blob ?eye|hawk ?eye|bug ?eye", 2001, 2007, 1),
+ ("Subaru Impreza Turbo", "Impreza GT / STI", "subaru impreza turbo", r"impreza", r"turbo|wrx|sti|\bp1\b|rb5|22b|gc8", 1992, 2000, 1),
+ ("Honda S2000", "S2000", "honda s2000", r"s ?2000", r"honda|ap1|ap2", 1999, 2009, 1),
+ ("Honda NSX", "NSX", "honda nsx", r"\bnsx\b", r".", 1990, 2005, 1),
+ ("Honda Integra Type R DC2", "Integra Type R DC2", "honda integra type r", r"integra", r"dc2|type ?r.*\b(199\d|200[01])\b|\b(199\d|200[01])\b.*type ?r", 1995, 2001, 1),
+ ("Honda Integra Type R DC5", "Integra Type R", "", r"integra", r"type ?r|dc5", 2001, 2006, 1),
+ ("Toyota Supra Mk4", "Supra Mk4 turbo", "toyota supra", r"supra", r"twin ?turbo|jza80|2jz ?gte|\brz\b", 1993, 2002, 1),
+ ("Toyota Supra", "Supra", "", r"supra", r"mk ?[34]|a70|a80|\b(198[6-9]|199\d)\b", 1986, 2002, 1),
+ ("Toyota Celica GT-Four", "Celica turbo 4WD", "toyota celica gt4", r"celica", r"gt ?four|gt ?4|st1[68]5|st205", 1986, 1999, 1),
+ ("Mazda RX-7", "RX-7", "mazda rx7", r"rx ?7", r".", 1978, 2002, 1),
+ ("Nissan Skyline GT-R", "Skyline GT-R", "nissan skyline gtr", r"skyline", r"gt ?r\b", 1989, 2002, 1),
+ ("Nissan Pulsar GTI-R", "Sunny GTI-R", "nissan pulsar gtir", r"pulsar|sunny", r"gti ?r\b", 1990, 1995, 1),
+ ("BMW M3 E30", "M3 E30", "bmw m3 e30", r"\bm3\b", r"\be30\b|\b(198[6-9]|199[01])\b", 1986, 1991, 1),
+ ("BMW M3 E36", "M3 E36", "bmw m3 e36", r"\bm3\b", r"\be36\b|\b199[2-9]\b", 1992, 1999, 1),
+ ("BMW M3 E46", "M3 E46", "bmw m3 e46", r"\bm3\b", r"\be46\b|\b200[0-6]\b", 2000, 2006, 1),
+ ("BMW M3 E92", "M3 E92", "bmw m3 e92", r"\bm3\b", r"\be9[023]\b|\b(200[7-9]|201[0-3])\b", 2007, 2013, 1),
+ ("Lotus Exige", "Exige", "lotus exige", r"exige", r".", 2000, 2021, 1),
+ ("Lotus Elise S1", "Elise S1", "lotus elise", r"elise", r"\bs1\b|series 1|\b(199[6-9]|2000)\b", 1996, 2001, 1),
+ ("Lotus Elise S2", "Elise S2", "", r"elise", r".", 2001, 2011, 1),
+ ("Lotus Esprit", "Esprit", "lotus esprit", r"esprit", r"lotus", 1976, 2004, 1),
+ ("Lancia Delta Integrale", "Delta Integrale", "lancia delta integrale", r"delta", r"integrale", 1986, 1995, 1),
+ ("Ford Sierra Cosworth", "Sierra Cosworth", "ford sierra cosworth", r"sierra|sapphire", r"cosworth", 1986, 1993, 1),
+ ("Ford Escort RS Cosworth", "Escort Cosworth", "ford escort cosworth", r"escort", r"cosworth", 1992, 1996, 1),
+]
+MIN_UK = 4000
 # Golf GTI: solo entran si son ganga
 GANGA = 0.80               # como mucho, el 80 % de lo habitual en su generación
 GANGA_MAX_EUR, GANGA_MAX_KM = 15000, 220000
@@ -83,17 +114,17 @@ def norm(t):
 
 LHD = re.compile(r"\b(lhd|linkslenker|linksgestuurd|left hand|volant a gauche|conduite a gauche|guida a sinistra|volante a sinistra|volante a la izquierda|volante a esquerda)\b")
 
-FUERA_UK = re.compile(r"\b(breaking|breaker|spares|for parts|parts only|body ?shell|engine only|gearbox only|seats|alloys|wheels only|bumper|diecast|model car|toy|poster|brochure|replica|wanted)\b")
+FUERA_UK = re.compile(r"\b(breaking|breaker|spares|for parts|parts only|body ?shell|we buy|buy yours|engine only|gearbox only|seats|alloys|wheels only|bumper|diecast|model car|toy|poster|brochure|replica|wanted)\b")
 
 def clasifica(titulo, uk=False):
     """Devuelve (nombre, familia, año, km, japonés) o None si no es uno de los coches buscados."""
     t = norm(titulo)
     if (FUERA_UK if uk else FUERA).search(t) or ESCALA.search(titulo): return None
     anios = [int(a) for a in re.findall(r"\b(19[789]\d|20[01]\d)\b", t)]
-    for nom, familia, _, a, b, desde, hasta, jap in MODELOS:
+    for nom, familia, _, a, b, desde, hasta, jap in (MODELOS_UK if uk else MODELOS):
         if not (re.search(a, t) and re.search(b, t)): continue
         if anios and not any(desde - 1 <= x <= hasta + 1 for x in anios): continue
-        if familia == "Elise S1" and not (re.search(r"\b(s1|mk ?1|serie 1|series 1)\b", t) or anios): continue
+        if not uk and familia == "Elise S1" and not (re.search(r"\b(s1|mk ?1|serie 1|series 1)\b", t) or anios): continue
         if familia in ("Golf GTI Mk5", "Golf GTI Mk6"):   # sin generación en el título, hace falta el año
             gen = r"\b(5|v|mk ?5)\b" if familia.endswith("5") else r"\b(6|vi|mk ?6)\b"
             if not (anios or re.search(gen, t)) or re.search(r"golf (3|4|7|8|iii|iv|vii|viii)\b", t): continue
@@ -113,7 +144,7 @@ def ficha(i, hoy):
     uk = pais == "Reino Unido"; r = clasifica(i.get("title", ""), uk)
     if not r or not pais or not url.startswith("https://") or p.get("currency") != ("GBP" if uk else "EUR"): return None
     precio = round(float(p.get("value", 0)))
-    if precio < (1000 if uk else PRECIO_MIN): return None
+    if precio < (MIN_UK if uk else PRECIO_MIN): return None
     nom, familia, anio, km, jap = r; t = norm(i["title"]); nota = [i["title"].strip()[:110]]
     if PROYECTO.search(t): nota.append("Proyecto o con daños")
     if "AUCTION" in i.get("buyingOptions", []): nota.append("Subasta: el precio puede subir")
@@ -159,11 +190,11 @@ def leer_ebay(cid, secreto, hoy):
         {"Authorization": "Basic " + cred, "Content-Type": "application/x-www-form-urlencoded"})["access_token"]
     coches, fallos, total = {}, 0, 0
     for sitio in SITIOS:
-        for m in MODELOS:
+        for m in (MODELOS_UK if sitio == "EBAY_GB" else MODELOS):
             if not m[2]: continue
             total += 1
             url = "https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode({"q": m[2], "limit": 200, "sort": "newlyListed", **({"category_ids": "9801"} if sitio == "EBAY_GB" else {}),
-                "filter": f"price:[{1000 if sitio == 'EBAY_GB' else PRECIO_MIN}..],priceCurrency:{'GBP' if sitio == 'EBAY_GB' else 'EUR'},buyingOptions:{{FIXED_PRICE|AUCTION|BEST_OFFER|CLASSIFIED_AD}}"})
+                "filter": f"price:[{MIN_UK if sitio == 'EBAY_GB' else PRECIO_MIN}..],priceCurrency:{'GBP' if sitio == 'EBAY_GB' else 'EUR'},buyingOptions:{{FIXED_PRICE|AUCTION|BEST_OFFER|CLASSIFIED_AD}}"})
             try: r = pedir(url, None, {"Authorization": "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": sitio})
             except (urllib.error.URLError, TimeoutError) as e:
                 fallos += 1; print("Fallo", sitio, m[2], e); continue
@@ -284,7 +315,7 @@ def coches_de_correo(cuerpo, hoy, resolver=destino):
     sale = []
     for u, j in junto.items():
         t = re.sub(r"\s+", " ", html.unescape(j["t"])).strip(); uk = PORTALES[j["d"]][0] == "Reino Unido"; r = clasifica(t, uk); precio = (libras_de if uk else precio_de)(t)
-        if not r or not precio or precio < (1000 if uk else PRECIO_MIN): continue
+        if not r or not precio or precio < (MIN_UK if uk else PRECIO_MIN): continue
         nom, familia, anio, km, jap = r
         if uk and (mi := millas_de(t)): km = round(mi * 1.609)
         nota = t[:110] + (". Proyecto o con daños" if PROYECTO.search(norm(t)) else "")
@@ -331,7 +362,7 @@ def de_formulario(avisos, hoy):
         if de(h.hostname, "facebook.com"): u = f"https://www.facebook.com{h.path}"
         num = lambda k: int(re.sub(r"\D", "", re.split(r"[,.]\d\d?$", c.get(k, "").strip())[0]) or 0) or None
         foto = re.search(r"https://(?:github\.com/user-attachments/assets/[\w-]+|user-images\.githubusercontent\.com/[\w./-]+)", c.get("foto", ""))
-        n = c.get("coche", "")[:60]; r = clasifica(n, True) if n else None; anio = num("ano")
+        n = c.get("coche", "")[:60]; r = clasifica(n, c.get("mercado") != "Europa") if n else None; anio = num("ano")
         sale.append(dict(uk=c.get("mercado") != "Europa", n=n, m=n.split()[0] if n else "", f=r[1] if r else n, a=anio, d=num("millas o kilometros"),
                          p=num("precio"), l=c.get("ciudad y pais", "")[:60], t=re.sub(r"\s+", " ", c.get("notas", ""))[:200], u=u, i=foto[0] if foto else "", dia=(a.get("created_at") or hoy)[:10]))
     return sale
