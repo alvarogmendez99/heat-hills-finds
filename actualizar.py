@@ -16,6 +16,10 @@ PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="Españ
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
+ ("Abarth 595 1.4", "Abarth 595", "abarth 595", r"abarth", r"\b(595|500)\b", 2014, 2018, 0),
+ ("Suzuki Jimny 1.3", "Jimny", "suzuki jimny", r"jimny", r"jimny(?!.*(ddis|diesel|1\.5))", 2004, 2016, 0),
+ ("BMW Z4 2.5i", "BMW Z4 E85", "bmw z4 2.5", r"\bz4\b", r"\bz4\b.*2[ .,]5", 2003, 2008, 0),
+ ("Mazda MX-5 NC 2.0", "MX-5 NC", "mazda mx-5 2.0", r"mx ?-?5", r"mx ?-?5.*2[ .,]0", 2005, 2015, 0),
  ("MINI Cooper S F56", "MINI F56 S", "mini cooper s f56", r"\bmini\b", r"cooper s\b.*(f5[56]|\b201[4-9])|(f5[56]|\b201[4-9])\b.*cooper s\b", 2014, 2019, 0),
  ("BMW 320d F30", "BMW F30 320d", "bmw 320d f30", r"\b320 ?d\b", r"\bf3[01]\b|\b201[5-8]\b", 2015, 2017, 0),
  ("BMW 318d F30", "BMW F30 318d", "bmw 318d f30", r"\b318 ?d\b", r"\bf3[01]\b|\b201[5-8]\b", 2015, 2017, 0),
@@ -442,6 +446,7 @@ def montar_uk(coches, mano, hoy):
     est = "\n".join(re.findall(r"<style>.*?</style>", t[t.index('<main'):], re.S))
     s = (AQUI / "plantilla_uk.html").read_text(encoding="utf-8")
     for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
+                 "@@MOTOR@@": t[t.index("const NUEVO="):t.index("const MOT=")] + t[t.index("const numeros="):t.index("const analiza=")],
                  "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
