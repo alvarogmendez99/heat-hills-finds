@@ -478,6 +478,7 @@ def montar_uk(coches, mano, hoy):
                  "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
+    if (AQUI / "muestra.html").exists(): (AQUI / "web" / "muestra.html").write_bytes((AQUI / "muestra.html").read_bytes())
     if (AQUI / "portada.png").exists(): (AQUI / "web" / "portada.png").write_bytes((AQUI / "portada.png").read_bytes())
     print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
 
