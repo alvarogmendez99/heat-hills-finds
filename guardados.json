@@ -3877,7 +3877,8 @@
 "Muy interesante",
 "He leído el anuncio entero y visto la foto principal, y se ve muy bien. Un dueño, pintura original, sin golpes ni óxido según el vendedor, dos llaves y libros. Pasó diez años en un garaje en España y dice que volvió a tener matrícula holandesa: si estuvo matriculado aquí, pide esa ficha técnica, porque puede simplificar la ITV. Solo reconoce un roce en el paragolpes trasero.",
 1
-]
+],
+"i": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a7de593a-6680-423e-920c-560e8881204a?rule=ecg_mp_eps$_85"
 },
 {
 "n": "MINI Cooper S R53",
@@ -3890,10 +3891,16 @@
 "c": "Países Bajos",
 "l": "Linne",
 "d": "2026-12-24",
-"t": "Compresor de origen. Lo vende porque le dan coche de empresa",
+"t": "Inspección hasta septiembre de 2027. Techo panorámico, frenos y neumáticos recientes",
 "u": "https://www.marktplaats.nl/v/auto-s/mini/m2448916569-mini-1-6-16v-cooper-s-164pk",
 "v": 2,
-"r": 0
+"r": 0,
+"i": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8bcc5cd9-f5a0-48b5-92e4-c758be6a734c?rule=ecg_mp_eps$_85",
+"j": [
+"Interesante",
+"He leído el anuncio, sin ver bien las fotos. Tiene el forro del techo descolgado, y el vendedor dice que es por edad y no por agua: compruébalo, porque lleva techo panorámico. Tapicería por limpiar. A favor: pinzas, discos y neumáticos cambiados hace poco. No dice nada del aceite del compresor ni de la bomba de agua: pregúntalo.",
+0
+]
 },
 {
 "n": "MINI Cooper S R53",
@@ -4047,10 +4054,11 @@
 "c": "Países Bajos",
 "l": "Huizen",
 "d": "2026-12-23",
-"t": "Versión americana Miata, con aire acondicionado",
+"t": "Versión americana Miata, con aire acondicionado. Inspección hasta agosto de 2027",
 "u": "https://www.marktplaats.nl/v/auto-s/mazda/m2480068959-mazda-mx-5-1-6-na-miata-sunlight-zilver-airco-koopje",
 "v": 2,
-"r": 0
+"r": 0,
+"i": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b97dc7d6-5116-4117-8065-b66bc597710a?rule=ecg_mp_eps$_85"
 },
 {
 "n": "Mazda MX-5 NA",
