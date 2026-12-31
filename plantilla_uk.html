@@ -47,7 +47,7 @@ const PESO={"Muy interesante":3,Interesante:2,"Con cuidado":-1,Evitar:-3};
 for(const c of COCHES){
  const v=COCHES.filter(x=>x!==c&&x.f===c.f&&x.p&&!raro(x)).map(x=>x.p);
  if(v.length>=3&&c.p&&!raro(c)){c.R=mediana(v);c.nR=v.length;c.b=Math.round(100*(1-c.p/c.R))}
- c.x=norm([c.n,c.f,c.a||"",c.l,c.t].join(" "));c.w0=c.j?PESO[c.j[0]]??0:0;c.o=c.w0*20+Math.max(-20,Math.min(20,c.b||0))-(c.mi>150000?10:0);
+ c.x=norm([c.n,c.f,c.a||"",c.l,c.t,c.s].join(" "));c.w0=c.j?PESO[c.j[0]]??0:0;c.o=c.w0*20+Math.max(-20,Math.min(20,c.b||0))-(c.mi>150000?10:0);
 }
 const analiza=c=>{const m=NOTA[c.f]??MOT[c.f],S=[];
  if(c.R)S.push(["El precio",`Otros ${c.nR} como este se anuncian por ${lib(red(c.R,50))} de mediana en Reino Unido. Este está ${c.b>0?`un ${c.b} % por debajo`:c.b<0?`un ${-c.b} % por encima`:"en la media"}. ${c.nR<5?"Son pocos coches: tómalo como orientación.":""}`]);else if(c.p)S.push(["El precio","No tengo suficientes coches iguales en Reino Unido para comparar."]);

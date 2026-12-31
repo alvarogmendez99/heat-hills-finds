@@ -60,7 +60,9 @@ def portal(host, urls):
 if __name__ == "__main__":
     ya = datetime.now(timezone.utc); hoy = ya.strftime("%Y-%m-%dT%H:%M"); por = {}
     for f in ("guardados.json", "guardados_uk.json"):
-        for c in json.loads((AQUI / f).read_text(encoding="utf-8")): por.setdefault(urllib.parse.urlparse(c["u"]).netloc, []).append(c["u"])
+        for c in json.loads((AQUI / f).read_text(encoding="utf-8")):
+            if "facebook.com" in c["u"]: continue   # Facebook no admite visitas automáticas
+            por.setdefault(urllib.parse.urlparse(c["u"]).netloc, []).append(c["u"])
     fich = AQUI / "estado.json"; est = json.loads(fich.read_text(encoding="utf-8")) if fich.exists() else {}
     def toca(h, u):
         x = est.get(u); lim = (ya - timedelta(hours=HORAS.get(h, 5))).strftime("%Y-%m-%dT%H:%M")
