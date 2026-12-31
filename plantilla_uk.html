@@ -1,12 +1,14 @@
 @@CABEZA@@
 <div id="bus"><div class="in"><input id="q" type="search" autocomplete="off" aria-label="Buscar" placeholder="Busca un coche o una ciudad"></div></div>
-<style>#agar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;background:#f4ee00;color:#0c0c0c;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-weight:700;font-size:17px;line-height:1.2;border-top:3px solid #0c0c0c}#agar[hidden]{display:none}#agar span{flex:1}#agar a{background:#0c0c0c;color:#fff;text-decoration:none;padding:14px;white-space:nowrap}#agar button{background:none;border:0;font-size:28px;line-height:1;min-width:40px;min-height:44px;color:inherit}@media(max-width:480px){.mer a,.mer a[aria-current]{font-size:16px;padding:13px 2px}}</style>
-<div id="agar" hidden><span></span><a id="agara" target="_blank" rel="noopener">Llevar al garaje</a><button id="agarx" aria-label="Cerrar">×</button></div>
+<style>@view-transition{navigation:auto}#agar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;background:#f4ee00;color:#0c0c0c;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-weight:700;font-size:17px;line-height:1.2;border-top:3px solid #0c0c0c}#agar[hidden]{display:none}#agar span{flex:1}#agar a{background:#0c0c0c;color:#fff;text-decoration:none;padding:14px;white-space:nowrap}#agar button{background:none;border:0;font-size:28px;line-height:1;min-width:40px;min-height:44px;color:inherit}@media(max-width:480px){.mer a,.mer a[aria-current]{font-size:16px;padding:13px 2px}}</style>
+<div id="agar" role="status" hidden><span></span><a href="garaje.html">Ver garaje</a><button id="agarx" aria-label="Cerrar">×</button></div>
+<script src="garaje.js"></script>
 <script>
-// Pasa los favoritos al garaje compartido: en el enlace si es uno, copiados si son varios
-const GARAJE="https://claude.ai/artifact/9yEh2AaZPz7JULDft1iNfo",codigo=l=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(l)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const alGaraje=(l,t)=>{const b=document.getElementById("agar"),a=document.getElementById("agara");b.hidden=!l.length;if(!l.length)return;const k=codigo(l.length===1?l[0]:l);b.firstChild.textContent=t;a.href=GARAJE+(l.length===1?"#add-"+k.replace(/-/g,"-m").replace(/_/g,"-u"):"#pegar");a.onclick=()=>{try{navigator.clipboard.writeText("HHC1."+k).catch(()=>{})}catch{}}};
-document.getElementById("agarx").onclick=()=>{document.getElementById("agar").hidden=true};
+// La estrella guarda el coche en el garaje compartido
+const dice=t=>{const b=document.getElementById("agar");b.hidden=!t;if(t)b.firstChild.textContent=t};
+const alGaraje=async(c,si)=>{if(!c)return;if(!si)dice("");try{const k=await Garaje.estrella(c,si);if(si)dice(k?"Guardado en el garaje":"Guardado aquí. Entra en el garaje para compartirlo")}catch{if(si)dice("Guardado aquí. Subirá al garaje cuando haya conexión")}};
+const misEstrellas=async(favs,cars,fin)=>{try{const ya=localStorage.getItem("garaje-pasados");if(!ya)for(const c of cars)if(favs.has(c.u)&&!await Garaje.estrella(c,true))return;if(!await Garaje.sube())return;localStorage.setItem("garaje-pasados","1");const m=new Map((await Garaje.lee()).filter(x=>x.col==="coches").map(x=>[x.datos.u,!!x.datos.fans?.[Garaje.yo()]]));let z=0;for(const c of cars)if(m.has(c.u)&&m.get(c.u)!==favs.has(c.u)){m.get(c.u)?favs.add(c.u):favs.delete(c.u);z=1}if(z)fin()}catch{}};
+document.getElementById("agarx").onclick=()=>dice("");
 </script>
 <main class="in">
 @@ESTILOS@@
@@ -77,9 +79,9 @@ $("maxs").innerHTML=DINO.map(([n,p,k,b])=>`<a class="mx" href="https://www.faceb
 $("fm").innerHTML=MOD.map((m,i)=>`<option value="${i}">${esc(m[0])}</option>`).join("");$("fm").onchange=enlaces;$("mascaro").onclick=()=>{E.pre=8;$("pre").value=8;pinta()};
 $("pre").value=E.pre;$("ord").value=E.ord;$("q").oninput=e=>{E.q=e.target.value;pinta()};$("pre").oninput=e=>{E.pre=+e.target.value;pinta()};$("ord").onchange=e=>{E.ord=e.target.value;pinta()};$("fav").onclick=()=>{E.fav=!E.fav;pinta()};
 $("mar").onclick=e=>{const b=e.target.closest("button");if(b){const x=$("mar").scrollLeft;E.mar=b.dataset.m;pinta();$("mar").scrollLeft=x}};
-const paraG=c=>{const V=EU.find(x=>x.u===c.u)?.V;return[c.n,c.a,c.mi||0,c.p,"£","Reino Unido",c.l||"",c.u,V?Math.round(V.inv):0,V?Math.round((V.lo+V.hi)/2):0,0]};$("fav").addEventListener("click",()=>{const l=E.fav?COCHES.filter(c=>favs.has(c.u)).map(paraG):[];alGaraje(l,l.length===1?"1 favorito":l.length+" favoritos")});
-$("lista").onclick=e=>{const b=e.target.closest(".est");if(b){const x=b.dataset.u;favs.has(x)?favs.delete(x):favs.add(x);pon("finds-uk-fav",[...favs]);const g=COCHES.find(c=>c.u===x);alGaraje(favs.has(x)&&g?[paraG(g)]:[],"Guardado en este móvil");if(E.fav)pinta();else b.setAttribute("aria-pressed",favs.has(x))}};
-pinta();
+const ficha=([n,a,k,p,mon,c,l,u,te,se,of,i])=>({n,a:a||0,k:k||0,p:p||0,mon,c,l,u,te,se,of,i}),paraG=c=>{const V=EU.find(x=>x.u===c.u)?.V;return ficha([c.n,c.a,c.mi||0,c.p,"£","Reino Unido",c.l||"",c.u,V?Math.round(V.inv):0,V?Math.round((V.lo+V.hi)/2):0,0,c.i||""])};
+$("lista").onclick=e=>{const b=e.target.closest(".est");if(b){const x=b.dataset.u;favs.has(x)?favs.delete(x):favs.add(x);pon("finds-uk-fav",[...favs]);const g=COCHES.find(c=>c.u===x);alGaraje(g&&paraG(g),favs.has(x));if(E.fav)pinta();else b.setAttribute("aria-pressed",favs.has(x))}};
+pinta();misEstrellas(favs,COCHES.map(paraG),()=>{pon("finds-uk-fav",[...favs]);pinta()});
 }
 </script>
 </body>

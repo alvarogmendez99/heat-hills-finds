@@ -1,0 +1,35 @@
+// Datos del garaje. Sin conexión configurada se guarda en este móvil; con ella, en la base de datos compartida (supabase.sql).
+// La clave «publishable» es pública a propósito: quien manda son los permisos de la base de datos. Aquí nunca va una clave secreta.
+(()=>{
+const SB="",KEY="";
+const lee=(k,x)=>{try{return JSON.parse(localStorage.getItem(k))??x}catch{return x}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const con=!!(SB&&KEY);let ses=con?lee("garaje-sesion",null):null;
+const falla=(code,message)=>Object.assign(new Error(message||code),{code});
+const mezcla=(a,d)=>{const r={...a,...d};for(const k of["fans","chk"])if(d[k])r[k]={...a[k],...d[k]};return r};
+// En este móvil
+const L=()=>lee("garaje-local",{}),guarda=o=>{if(!pon("garaje-local",o))throw falla("lleno")};
+const local={lee:async()=>Object.entries(L()).map(([p,datos])=>{const i=p.indexOf("/");return{col:p.slice(0,i),id:p.slice(i+1),datos}}),pon:async(c,i,d)=>{const o=L();o[c+"/"+i]=d;guarda(o)},cambia:async(c,i,d)=>{const o=L(),p=c+"/"+i;if(!o[p])throw falla("falta");o[p]=mezcla(o[p],d);guarda(o)},borra:async(c,i)=>{const o=L();delete o[c+"/"+i];guarda(o)}};
+// En la base de datos
+const token=async(tipo,b)=>{let r;try{r=await fetch(`${SB}/auth/v1/token?grant_type=${tipo}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(b)})}catch{throw falla("red")}if(!r.ok)throw falla(r.status<500?"clave":"red");const j=await r.json();ses={a:j.access_token,r:j.refresh_token,id:j.user.id,x:Date.now()+j.expires_in*1000};pon("garaje-sesion",ses);return ses};
+let ren;const renueva=()=>ren||(ren=(async()=>{const o=lee("garaje-sesion",null);if(o&&o.r!==ses.r&&o.x>Date.now()+6e4){ses=o;return}try{await token("refresh_token",{refresh_token:ses.r})}catch(e){if(e.code==="clave"){ses=null;pon("garaje-sesion",null);throw falla("sesion")}throw e}})().finally(()=>ren=null));
+const pide=async(ruta,o={},otra)=>{if(!ses)throw falla("sesion");if(ses.x<Date.now()+3e4)await renueva();let r;try{r=await fetch(SB+ruta,{...o,headers:{apikey:KEY,Authorization:"Bearer "+ses.a,...o.headers}})}catch{throw falla("red")}if(r.status===401&&!otra){await renueva();return pide(ruta,o,1)}if(!r.ok){const m=await r.text();throw falla(r.status===403||/row-level|42501/.test(m)?"permiso":r.status===413?"grande":"red",m)}return r};
+const js=(m,b,h={})=>({method:m,headers:{"Content-Type":"application/json",...h},body:JSON.stringify(b)});
+const nube={
+ lee:async()=>{const t=[];for(;;){const l=await(await pide(`/rest/v1/garaje?select=col,id,datos&order=col,id&limit=1000&offset=${t.length}`)).json();t.push(...l);if(l.length<1000)return t}},
+ pon:(col,id,datos)=>pide("/rest/v1/garaje",js("POST",{col,id,datos},{Prefer:"resolution=merge-duplicates,return=minimal"})),
+ cambia:async(c,i,d)=>{if(await(await pide("/rest/v1/rpc/garaje_cambia",js("POST",{c,i,d}))).json()!==true)throw falla("falta")},
+ borra:(c,i)=>pide(`/rest/v1/garaje?col=eq.${encodeURIComponent(c)}&id=eq.${encodeURIComponent(i)}`,{method:"DELETE"})};
+const B=()=>con?nube:local,yo=()=>con?ses?.id||"":"local";
+const idde=u=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of u){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return"c"+(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const mete=async(c,si=true)=>{const id=idde(c.u),f={fans:{[yo()]:si}};try{await B().cambia("coches",id,f)}catch(e){if(e.code!=="falta")throw e;if(si)await B().pon("coches",id,{...c,...f,fase:0,ts:Date.now(),por:yo()})}return id};
+// Estrellas pendientes: si no hay sesión o conexión, esperan aquí y suben al entrar
+let sub;const sube=()=>sub||(sub=(async()=>{if(!yo())return false;for(;;){const q=lee("garaje-cola",[]);if(!q.length)return true;await mete(q[0].c,q[0].si);const r=lee("garaje-cola",[]);pon("garaje-cola",r.filter(x=>!(x.c.u===q[0].c.u&&x.t===q[0].t)))}})().finally(()=>sub=null));
+window.Garaje={conectado:con,yo,idde,mete,lee:()=>B().lee(),pon:(c,i,d)=>B().pon(c,i,d),cambia:(c,i,d)=>B().cambia(c,i,d),borra:(c,i)=>B().borra(c,i),
+ entra:(email,password)=>token("password",{email,password}),sale:()=>{ses=null;pon("garaje-sesion",null)},
+ estrella:(c,si)=>{pon("garaje-cola",[...lee("garaje-cola",[]).filter(x=>x.c.u!==c.u),{c,si,t:Date.now()}]);return sube()},sube,
+ // Lo apuntado en el móvil antes de conectar pasa a la base de datos sin pisar lo que ya haya
+ muda:async()=>{if(!con||!ses)return;const o=L(),k=Object.keys(o);if(!k.length)return;const hay=new Set((await nube.lee()).map(x=>x.col+"/"+x.id));for(const p of k){const i=p.indexOf("/"),c=p.slice(0,i),id=p.slice(i+1)==="local"?ses.id:p.slice(i+1),d=JSON.parse(JSON.stringify(o[p]).replaceAll('"local"',JSON.stringify(ses.id)));if(!hay.has(c+"/"+id))await nube.pon(c,id,d);else if(c==="coches"&&d.fans)await nube.cambia(c,id,{fans:d.fans});const r=L();delete r[p];guarda(r)}},
+ archivo:async b=>{const n=crypto.randomUUID();await pide("/storage/v1/object/garaje/"+n,{method:"POST",headers:{"Content-Type":b.type||"application/octet-stream"},body:b});return{id:n,t:b.type}},
+ firma:async ids=>{const l=await(await pide("/storage/v1/object/sign/garaje",js("POST",{expiresIn:43200,paths:ids}))).json();return Object.fromEntries(l.filter(x=>x.signedURL).map(x=>[x.path,SB+"/storage/v1"+x.signedURL]))},
+ quita:ids=>pide("/storage/v1/object/garaje",js("DELETE",{prefixes:ids}))};
+})();

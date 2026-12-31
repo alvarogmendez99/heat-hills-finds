@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Heat Hills Club | Garaje</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+@@ICONO@@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@500;700&family=Mr+Dafoe&family=Share+Tech+Mono&display=swap">
+<!-- Datos: coches, diario, gastos y gente. Quién es quién va por id de usuario; el nombre está en gente. -->
+<style>
+:root,:root[data-theme]{color-scheme:light;--ink:#0c0c0c;--soft:#4a4a4e;--line:#0c0c0c33;--red:#d6003c;--ama:#f4ee00;--turq:#00b9bd}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+@view-transition{navigation:auto}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.35 "Barlow Semi Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3,.gor{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:2px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;text-align:center}
+.b.n{background:var(--ink);color:#fff}.b.r{background:var(--red);border-color:var(--red);color:#fff}.b[aria-pressed=true]{background:var(--ink);color:#fff}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:0;background:#fff;padding:8px 12px;font-size:17px}textarea{min-height:92px;resize:vertical;display:block}
+label{display:block;font-weight:700;font-size:16px}label input,label select,label textarea{margin-top:4px;font-weight:500}
+.s{color:var(--soft);font-size:16px;margin:0}.fila{display:flex;flex-wrap:wrap;gap:8px}.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.in{max-width:1100px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ink);color:#fff;overflow:hidden}header .in{padding-top:14px;text-align:center}header img{width:118px;height:auto;display:block;margin:auto}
+h1{font:400 clamp(76px,23vw,128px)/.95 "Mr Dafoe",cursive;text-transform:none;letter-spacing:0;color:var(--turq);text-shadow:3px 3px 0 var(--red);transform:rotate(-6deg);margin:-14px 0 0;padding:6px 20px 16px;height:calc(clamp(96px,29vw,150px)*.92 + 25px);display:grid;place-content:center}
+nav{display:flex;margin:4px -16px 0}nav a{flex:1;padding:13px 4px;font-weight:700;text-transform:uppercase;text-decoration:none}@media(max-width:480px){nav a{font-size:16px;padding:13px 2px}}nav [aria-current]{background:var(--ama);color:var(--ink)}
+</style>
+<header><div class="in"><img src="@@LOGO@@" alt="Heat Hills Club" width="420" height="152"><h1>Garaje</h1>
+<nav aria-label="Mercado"><a href="./">Europa</a><a href="uk.html">R. Unido</a><a href="./#buscar">Buscador</a><a href="garaje.html" aria-current="page">Garaje</a></nav></div></header>
+<style>
+#aviso{margin:0;background:var(--ama);padding:12px 16px;font-weight:700;text-align:center}
+#quien{background:var(--turq);padding:22px 0}#quien h2{font-size:32px;margin-bottom:8px}#quien .fila{margin:12px 0}#quien form{display:flex;gap:8px}
+#puerta{background:var(--turq);padding:26px 0 40px}#puerta h2{font-size:34px;margin-bottom:8px}#puerta form{display:grid;gap:12px;max-width:440px}#ente{margin:0;font-weight:700}
+</style>
+<p id="aviso" role="status">Abriendo el garaje…</p>
+<section id="puerta" hidden><div class="in"><h2>Entra al garaje</h2><p>Solo para los dos socios. En este móvil se pide una vez.</p><form id="fent"><label>Correo<input id="em" type="email" autocomplete="username" required></label><label>Contraseña<input id="cl" type="password" autocomplete="current-password" required></label><p id="ente" role="alert"></p><button class="b n">Entrar</button></form></div></section>
+<section id="quien" hidden><div class="in"><h2>¿Cómo te llamas?</h2><p>Para saber de quién es cada estrella, cada nota y cada gasto.</p><form id="soy"><input id="nombre" autocomplete="given-name" maxlength="20" placeholder="Tu nombre" aria-label="Tu nombre" required><button class="b n">Guardar</button></form></div></section>
+<style>
+#cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#cifras div{padding:18px 16px;background:var(--ink);color:#fff}#cifras div+div{background:var(--red)}#cifras b{display:block;font:400 clamp(28px,8.6vw,44px)/1 "Alfa Slab One",serif;letter-spacing:-.03em}#cifras span{font-size:16px}#cifras p{grid-column:1/-1;margin:0;padding:11px 16px;background:var(--ama);font-weight:700}
+#cab{padding-top:26px;padding-bottom:18px}#n{font-size:clamp(38px,11.6vw,60px);margin-bottom:14px}.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:3px 16px;scrollbar-width:none}.chips .b{flex:none;padding:0 12px}.chips i{font-style:normal;color:var(--red)}.chips [aria-pressed=true] i{color:var(--ama)}
+#cab details{border:2px solid var(--ink);margin-top:4px}#cab summary{padding:12px 14px;font-weight:700}#cab form{padding:4px 14px 16px;display:grid;gap:12px}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.car{--f:#fff;--x:#0c0c0c;--h:#d6003c;--ci:#0c0c0c;background:var(--f);color:var(--x);display:grid;grid-template-columns:38% minmax(0,1fr);text-decoration:none;border-bottom:2px solid var(--ink)}
+.car:nth-child(5n+1){--f:#0c0c0c;--x:#fff;--h:#f4ee00;--ci:#d6003c}.car:nth-child(5n+3){--f:#00b9bd;--h:#0c0c0c;--ci:#d6003c}.car:nth-child(5n+5){--f:#d6003c;--x:#fff;--h:#f4ee00}
+.foto{position:relative;min-height:150px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--x) 28%,var(--f)) 0 2px,transparent 2px 12px)}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx{padding:12px 12px 14px}.tx h3{font-size:25px;color:var(--h);overflow-wrap:break-word}.cin{display:inline-block;background:var(--ci);color:#fff;font:15px/1 "Share Tech Mono",monospace;text-transform:uppercase;padding:7px 9px 7px 22px;margin:9px 0 9px -20px;transform:rotate(-2.5deg);position:relative}.tx .gor{font-size:25px}.tx p{margin:5px 0 0;font-size:16px}
+.fa{display:inline-block;background:var(--x);color:var(--f);font-weight:700;padding:3px 8px;font-size:15px}
+#vacio{padding:30px 16px 60px;text-align:center}
+</style>
+<main id="casa" hidden>
+<div id="cifras"></div>
+<div class="in" id="cab"><h2 id="n"></h2><div class="chips" id="de" role="group" aria-label="De quién"></div><div class="chips" id="fases" role="group" aria-label="Fase"></div>
+<details id="mete"><summary>Añadir un coche</summary><form id="pega"><label>Enlace del anuncio<textarea id="enl" placeholder="Pega el enlace de un anuncio que no salga en Finds"></textarea></label><div id="mano" class="dos"><label>Coche<input id="mn" placeholder="BMW Z4 3.0i"></label><label>Precio (€)<input id="mp" inputmode="decimal"></label><label>Año<input id="ma" inputmode="numeric"></label><label>Kilómetros<input id="mk" inputmode="numeric"></label></div><p class="s" id="pegae" role="alert"></p><button class="b n">Añadir al garaje</button></form></details></div>
+<div id="lista"></div><p id="vacio" hidden></p><p class="in" style="padding-bottom:50px"><button class="lk" id="sale" hidden>Salir del garaje en este móvil</button></p>
+</main>
+<style>
+#ficha .alto{background:var(--ink);color:#fff}#ficha .alto .in{padding-top:12px;padding-bottom:20px}#vol{background:none;color:#fff;border-color:#fff;margin-bottom:14px}#ft{font-size:clamp(38px,11.5vw,72px);color:var(--ama);overflow-wrap:break-word}#ficha .cin{--ci:#d6003c;font-size:17px;margin:12px 0 10px -20px;padding:9px 12px 9px 24px}#fp{font-size:clamp(38px,11vw,60px);margin-bottom:8px}#ficha .alto .b{background:none;border-color:#fff;color:#fff}#ficha .alto .b[aria-pressed=true]{background:var(--ama);border-color:var(--ama);color:var(--ink)}
+#port{width:100%;max-height:440px;object-fit:cover;display:block}
+#ficha section{padding:28px 0}#ficha section h2{font-size:32px;margin-bottom:14px}.t{background:var(--turq)}.g{background:#f1f1ef}
+#fases2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#fvend{display:grid;gap:12px}#llam{margin-top:12px}
+.chk{display:grid;gap:6px;margin-top:18px}.chk button{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:2px solid var(--ink);background:#fff;text-align:left}.chk b{flex:none;padding:2px 8px}.chk [data-e="1"] b{background:#0c0c0c;color:#fff}.chk [data-e="2"] b{background:var(--red);color:#fff}
+#fnota,#fgas{display:grid;gap:12px}.ent{border-top:2px solid var(--ink);padding:14px 0 6px;margin-top:16px}.ent .txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 10px}.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.media img,.media video{width:100%;aspect-ratio:1;object-fit:cover;background:#0c0c0c;display:block}.media .b{width:100%;margin-top:4px;font-size:15px;min-height:44px}.lk{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;font-size:16px;color:var(--soft)}
+#cats{display:flex;flex-wrap:wrap;gap:6px}#cats .b{min-height:44px;padding:0 11px;font-size:16px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.ln b{font-size:20px;white-space:nowrap;text-align:right}.ln small{font-size:15px;color:var(--soft)}
+#tot{display:grid;gap:0;margin-bottom:18px}#tot .m{background:var(--ink);color:#fff;padding:16px}#tot .m b{display:block;font:400 clamp(36px,11vw,56px)/1 "Alfa Slab One",serif;letter-spacing:-.03em;color:var(--ama)}#deuda{background:var(--ama);padding:12px 16px;font-weight:700;margin:0}
+#fin{padding:26px 0 60px}
+@media(min-width:900px){#ficha .par{display:grid;grid-template-columns:1fr 1fr}#ficha .par .in{max-width:550px}#ficha .par section:first-child .in{margin-right:0}#ficha .par section:last-child .in{margin-left:0}}
+</style>
+<main id="ficha" hidden>
+<div class="alto"><div class="in"><button class="b" id="vol">← Garaje</button><h2 id="ft"></h2><span class="cin" id="fc"></span><div class="gor" id="fp"></div><p id="fl" style="margin:0 0 14px"></p><div class="fila"><button class="b" id="star"></button><a class="b" id="fu" target="_blank" rel="noopener">Ver anuncio</a></div></div></div>
+<img id="port" alt="Foto del coche" referrerpolicy="no-referrer" onerror="this.hidden=true" hidden>
+<section class="t"><div class="in"><h2>¿Cómo va?</h2><div id="fases2"></div></div></section>
+<div class="par">
+<section><div class="in"><h2>El vendedor</h2><form id="fvend"><div class="dos"><label>Nombre<input data-c="vnom"></label><label>Teléfono con prefijo<input data-c="vtel" type="tel" placeholder="+49…"></label></div><label>¿Qué nos ha dicho?<textarea data-c="feed" placeholder="Lo último que sabemos"></textarea></label><div class="dos"><label>Lo deja en (€)<input data-c="pactado" data-num inputmode="decimal"></label><label>Hablado el<input data-c="ult" type="date"></label></div><div class="dos"><label>Siguiente paso<input data-c="prox" placeholder="Pedir vídeo en frío"></label><label>Para el día<input data-c="proxf" type="date"></label></div></form><p class="s" id="guar" role="status">Se guarda solo.</p><div class="fila" id="llam"></div><div class="chk" id="chk"></div></div></section>
+<section class="g"><div class="in"><h2>Diario, fotos y vídeos</h2><form id="fnota"><textarea id="nota" aria-label="Nota" placeholder="Qué ha pasado, qué han contestado…"></textarea><label id="lsub">Fotos o vídeos de WhatsApp<input id="arch" type="file" multiple accept="image/*,video/*,application/pdf"></label><p class="s" id="nest" role="status">Vídeos de hasta 50 MB.</p><button class="b n">Guardar en el diario</button></form><div id="diario"></div></div></section>
+</div>
+<section><div class="in"><h2>Los números</h2><div id="tot"></div><form id="fgas"><div id="cats" role="group" aria-label="Tipo de gasto"></div><div class="dos"><label>Importe (€)<input id="gi" inputmode="decimal" required></label><label>Lo paga<select id="gp"></select></label></div><div class="dos"><label>Día<input id="gf" type="date"></label><label id="lgl" hidden>Litros<input id="gl" inputmode="decimal"></label></div><label>Nota<input id="gn" placeholder="Vuelo Barcelona–Ámsterdam"></label><p class="s" id="gest" role="alert"></p><button class="b n">Apuntar gasto</button></form><div id="gastos"></div><label style="margin-top:22px">Vendido por (€)<input data-c="venta" data-num inputmode="decimal" placeholder="Cuando se venda"></label></div></section>
+<div class="in" id="fin"><div id="borra"></div></div>
+</main>
+<script src="garaje.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mil=n=>String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+$)/g,"."),eu=n=>(n<0?"−":"")+mil(n)+" €",euc=n=>Number.isInteger(n)?eu(n):n.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+,)/g,".")+" €",sig=n=>(n>0?"+":"")+eu(n);
+const FASES=["Guardado","Contactado","Hablando","Vamos a verlo","Comprado","En venta","Vendido","Descartado"],CATS=["Compra","Billetes","Gasolina","Peajes","Hotel","Dietas","Transporte","Papeles e impuestos","Taller","Otros"],CHK=["Sin golpes ni siniestros","Facturas de mantenimiento","Papeles en regla y a su nombre","ITV o inspección en vigor","Vídeo del arranque en frío","Fotos de los bajos","Kilómetros con pruebas","Sin averías conocidas"];
+const lee=(k,x)=>{try{return localStorage.getItem(k)??x}catch{return x}},pon=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const hoy=()=>{const d=new Date;return[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")},dia=f=>f?f.split("-").reverse().slice(0,2).join("/"):"";
+const num=(s,lit)=>{s=String(s).replace(/[€£\s]/g,"");if(!s)return 0;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(!lit&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");const n=+s;return isFinite(n)&&n>=0?Math.round(n*100)/100:NaN};
+let C=[],D=[],G=[],P=[],listo=0,act="",de="",fase=-1,cat="Compra",seguro=false,U={};
+const falla=e=>{const c=e?.code;if(c==="sesion"){mira();return}$("aviso").textContent={permiso:"Tu correo no tiene permiso en este garaje.",lleno:"No queda sitio en este móvil.",falta:"Ese coche ya no está en el garaje.",grande:"El archivo es demasiado grande."}[c]||"No se ha guardado. Comprueba la conexión y repite.";$("aviso").hidden=false;scrollTo(0,0)};
+const local=!Garaje.conectado,bien=()=>{$("aviso").hidden=!local;$("aviso").textContent="De momento se guarda solo en este móvil. Falta conectarlo para verlo los dos."};
+const yo=()=>Garaje.yo(),gente=()=>P.map(p=>p.id),nom=i=>P.find(p=>p.id===i)?.n||(i===yo()?"Tú":"Tu socio"),fans=c=>Object.keys(c.fans||{}).filter(k=>c.fans[k]),gs=id=>G.filter(g=>g.coche===id),suma=l=>l.reduce((s,g)=>s+(+g.imp||0),0);
+const url=m=>U[m.id]||"",port=c=>c.foto&&U[c.foto]||(/^https:\/\//.test(c.i||"")?c.i:"");
+// Quién debe a quién, a partes iguales
+const deuda=l=>{const q=gente();if(q.length<2||!l.length)return"";const t=suma(l)/q.length,s=q.map(n=>[n,suma(l.filter(g=>g.por===n))-t]).sort((a,b)=>b[1]-a[1]);if(q.length===2)return Math.abs(s[1][1])<.5?"Gastos a medias: cada uno ha puesto lo mismo.":`${nom(s[1][0])} le debe ${eu(-s[1][1])} a ${nom(s[0][0])} para ir a medias en los gastos.`;return"Para ir a partes iguales: "+s.map(([n,x])=>`${nom(n)} ${sig(x)}`).join(", ")};
+const boton=(t,p,d,x="")=>`<button type="button" class="b" aria-pressed="${p}" ${d}>${t}${x!==""?` <i>${x}</i>`:""}</button>`;
+function casa(){
+ const C0=C.filter(c=>c.fase||fans(c).length||gs(c.id).length||D.some(d=>d.coche===c.id)),viva=C0.filter(c=>c.fase!==7),ven=C.filter(c=>+c.venta>0),q=gente(),ben=ven.reduce((s,c)=>s+c.venta-suma(gs(c.id)),0),puesto=suma(G.filter(g=>{const c=C.find(c=>c.id===g.coche);return c&&!(+c.venta>0)}));
+ const gv=G.filter(g=>C.some(c=>c.id===g.coche)),dd=deuda(gv);
+ $("cifras").innerHTML=`<div><b>${eu(puesto)}</b><span>metidos en coches sin vender</span></div><div><b>${sig(ben)}</b><span>ganados en ${ven.length===1?"1 venta":ven.length+" ventas"}</span></div>${dd?`<p>${esc(dd)}</p>`:""}`;
+ const deq=c=>!de||(de==="2"?fans(c).length>1:c.fans?.[de.slice(1)]),l0=C0.filter(deq),l=l0.filter(c=>fase<0?c.fase!==7:c.fase===fase).sort((a,b)=>(a.proxf||"9").localeCompare(b.proxf||"9")||(b.fase%7)-(a.fase%7)||b.ts-a.ts);
+ $("n").textContent=l.length===1?"1 coche":l.length+" coches";
+ $("de").innerHTML=boton("De todos",de==="",'data-de=""',viva.length)+q.map(n=>boton(n===yo()?"Míos":"De "+esc(nom(n)),de==="n"+n,`data-de="n${esc(n)}"`,viva.filter(c=>c.fans?.[n]).length)).join("")+(q.length>1?boton("Nos gustan a los dos",de==="2",'data-de="2"',viva.filter(c=>fans(c).length>1).length):"");
+ $("fases").innerHTML=boton("En marcha",fase<0,'data-f="-1"')+FASES.map((f,i)=>[f,i,l0.filter(c=>c.fase===i).length]).filter(x=>x[2]||x[1]===fase).map(([f,i,k])=>boton(f,fase===i,`data-f="${i}"`,k)).join("");
+ $("lista").innerHTML=l.map(c=>{const g=suma(gs(c.id));return`<a class="car" href="#${c.id}"><span class="foto">${port(c)?`<img src="${esc(port(c))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><span class="tx"><h3>${esc(c.n)}</h3><span class="cin">${[c.a,c.k?mil(c.k)+(c.mon==="£"?" millas":" km"):""].filter(Boolean).join(" · ")||"Sin datos"}</span><div class="gor">${c.p?mil(c.p)+" "+c.mon:"Sin precio"}</div><p><span class="fa">${FASES[c.fase]||FASES[0]}</span></p>${c.prox?`<p><b>${esc(c.prox)}</b>${c.proxf?", "+dia(c.proxf):""}</p>`:""}${g?`<p>Gastado: ${eu(g)}</p>`:""}<p>★ ${esc(fans(c).map(nom).join(" y "))||"Nadie"}</p></span></a>`}).join("");
+ $("vacio").hidden=!!l.length;$("vacio").textContent=C0.length?"No hay ninguno aquí. Prueba con otra fase.":"Todavía no hay coches. Toca la estrella de uno en Europa o en R. Unido y aparecerá aquí.";
+}
+const coche=()=>C.find(c=>c.id===act);
+function numeros(c){
+ const l=gs(c.id).sort((a,b)=>(b.f||"").localeCompare(a.f||"")||b.ts-a.ts),t=suma(l),v=+c.venta||0,compra=l.some(g=>g.cat==="Compra"),prev=c.se||0;
+ $("tot").innerHTML=`<div class="m">${v?`<b>${sig(v-t)}</b>${t?Math.round(100*(v-t)/t)+" % de beneficio, antes de impuestos por la ganancia":"Faltan los gastos por apuntar"}`:compra&&prev?`<b>${sig(prev-t)}</b>si se vende por ${eu(prev)} y no hubiera más gastos. Aún faltarán`:`<b>${eu(t)}</b>gastado en este coche`}</div><div class="ln"><span>Gastado hasta hoy</span><b>${euc(t)}</b></div>${c.te?`<div class="ln"><span>Finds calculó que costaría</span><b>${eu(c.te)}</b></div>`:""}${prev?`<div class="ln"><span>Finds calculó venderlo por</span><b>${eu(prev)}</b></div>`:""}${deuda(l)?`<p id="deuda">${esc(deuda(l))}</p>`:""}`;
+ $("gastos").innerHTML=l.map(g=>`<div class="ln"><span>${esc(g.cat)}${g.nota?": "+esc(g.nota):""}</span><b>${euc(+g.imp)}</b><small>${esc(nom(g.por))}${g.f?", "+dia(g.f):""}${g.litros?`, ${String(g.litros).replace(".",",")} l a ${(g.imp/g.litros).toFixed(3).replace(".",",")} €/l`:""}</small><button class="lk" data-bg="${esc(g.id)}">Borrar</button></div>`).join("");
+}
+function diario(c){
+ const l=D.filter(d=>d.coche===c.id).sort((a,b)=>b.ts-a.ts),h=l.map(d=>`<div class="ent"><p class="s">${esc(nom(d.por))}, ${new Date(d.ts).toLocaleString("es",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</p>${d.txt?`<p class="txt">${esc(d.txt)}</p>`:""}${d.media?.length?`<div class="media">${d.media.map(m=>`<div>${/^video/.test(m.t)?`<video src="${esc(url(m))}" controls playsinline preload="metadata"></video>`:/pdf/.test(m.t)?`<a class="b" href="${esc(url(m))}" target="_blank" rel="noopener">Abrir PDF</a>`:`<a href="${esc(url(m))}" target="_blank" rel="noopener"><img src="${esc(url(m))}" alt="Foto del diario" loading="lazy"></a>${c.foto===m.id?"":`<button class="b" data-port="${esc(m.id)}">De portada</button>`}`}</div>`).join("")}</div>`:""}<button class="lk" data-bd="${esc(d.id)}">Borrar</button></div>`).join("")||'<p class="s" style="margin-top:16px">Aún no hay nada apuntado.</p>';
+ if($("diario").dataset.h!==h){$("diario").innerHTML=h;$("diario").dataset.h=h}
+}
+const wa=t=>String(t||"").replace(/[^\d+]/g,"").replace(/^00/,"+");
+function ficha(){
+ const c=coche();if(!c)return;
+ $("ft").textContent=c.n;$("fc").textContent=[c.a,c.k?mil(c.k)+(c.mon==="£"?" millas":" km"):""].filter(Boolean).join(" · ")||"Sin datos";$("fp").textContent=c.p?mil(c.p)+" "+c.mon:"Sin precio";
+ $("fl").textContent=[[c.l,c.c].filter(Boolean).join(", "),fans(c).length?"★ "+fans(c).map(nom).join(" y "):"",c.of?`Ofrece ${eu(c.of)} como mucho`:""].filter(Boolean).join(" · ");
+ $("fu").hidden=!/^https:\/\//.test(c.u||"");$("fu").href=/^https:\/\//.test(c.u||"")?c.u:"#";const m=!!c.fans?.[yo()];$("star").textContent=m?"★ Me gusta":"☆ Me gusta";$("star").setAttribute("aria-pressed",m);
+ const pt=port(c);$("port").hidden=!pt;if(pt&&$("port").getAttribute("src")!==pt)$("port").src=pt;
+ $("fases2").innerHTML=FASES.map((f,i)=>boton(f,c.fase===i,`data-fa="${i}"`)).join("");
+ for(const e of document.querySelectorAll("#ficha [data-c]"))if(e!==document.activeElement&&!pend[e.dataset.c]){const v=c[e.dataset.c]??"";e.value=e.dataset.num!==undefined&&v?String(v).replace(".",","):v}
+ const t=wa(c.vtel),d=t.replace("+","");$("llam").innerHTML=/^\+\d{8,15}$/.test(t)?`<a class="b n" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a><a class="b" href="tel:${t}">${t}</a>`:"";
+ $("chk").innerHTML=CHK.map((x,i)=>{const e=c.chk?.["k"+i]||0;return`<button type="button" data-k="${i}" data-e="${e}">${x}<b>${["Sin saber","Bien","Mal"][e]}</b></button>`}).join("");
+ numeros(c);diario(c);
+}
+function pinta(){
+ if(!listo)return;const c=act&&coche();$("quien").hidden=local||P.some(p=>p.id===yo());$("ficha").hidden=!c;$("casa").hidden=!!c;$("sale").hidden=local;c?ficha():casa();
+}
+let hace=0;const escribe=async(f,ok)=>{hace++;try{await f();bien();ok?.();return true}catch(e){falla(e);return false}finally{hace--;await trae()}};
+const nuevo=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),cambia=(o,id=act)=>{const c=C.find(x=>x.id===id);if(c){for(const k in o)c[k]=k==="fans"||k==="chk"?{...c[k],...o[k]}:o[k];pinta()}return escribe(()=>Garaje.cambia("coches",id,o))};
+function ruta(){
+ const h=location.hash.slice(1);
+ const n=/^c[0-9a-z]+$/.test(h)?h:"";if(n!==act){vacia();act=n;seguro=false;$("borra").innerHTML="";$("nota").value="";$("arch").value="";$("gi").value=$("gn").value=$("gl").value="";scrollTo(0,0);if(n)prepara()}pinta();
+}
+// Los campos del vendedor se guardan solos al parar de escribir
+let pend={},rel;const vacia=()=>{clearTimeout(rel);const o=pend,id=act;pend={};if(!Object.keys(o).length)return;$("guar").textContent="Guardando…";cambia(o,id).then(k=>$("guar").textContent=k?"Guardado.":"No se ha guardado.")};
+$("ficha").addEventListener("input",e=>{const k=e.target.dataset.c;if(!k)return;let v=e.target.value;if(e.target.dataset.num!==undefined){v=num(v);if(isNaN(v)){$("guar").textContent="Escribe solo el número.";return}}pend[k]=v;clearTimeout(rel);rel=setTimeout(vacia,900)});
+$("ficha").addEventListener("focusout",e=>{if(e.target.dataset.c)vacia()});$("fvend").onsubmit=e=>{e.preventDefault();vacia()};
+const cats=()=>{$("cats").innerHTML=CATS.map(x=>boton(x,x===cat,`data-cat="${x}"`)).join("");$("lgl").hidden=cat!=="Gasolina"};
+function prepara(){cats();$("gf").value=hoy();const q=gente().length?gente():[yo()];$("gp").innerHTML=q.map(n=>`<option value="${esc(n)}"${n===yo()?" selected":""}>${esc(nom(n))}</option>`).join("");$("nest").textContent="Vídeos de hasta 50 MB.";$("gest").textContent=""}
+$("cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;cats()}};
+$("fgas").onsubmit=async e=>{e.preventDefault();const i=num($("gi").value),l=cat==="Gasolina"?num($("gl").value,1):0;if(!i||isNaN(l)){$("gest").textContent=isNaN(l)?"Revisa los litros.":"Pon el importe en euros.";return}const g={coche:act,cat,imp:i,por:$("gp").value||yo(),f:$("gf").value,nota:$("gn").value.trim(),ts:Date.now()};if(l)g.litros=l;const b=e.submitter;if(b)b.disabled=true;if(await escribe(()=>Garaje.pon("gastos",nuevo(),g))){$("gi").value=$("gn").value=$("gl").value="";$("gest").textContent=`Apuntado: ${cat}, ${euc(i)}.`}if(b)b.disabled=false};
+// Las fotos se encogen antes de subirlas; los vídeos van tal cual
+const encoge=async f=>{if(!/^image\/(jpe?g|png|webp|heic|heif)/.test(f.type))return f;try{const b=await createImageBitmap(f,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*k;c.height=b.height*k;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise((s,n)=>c.toBlob(x=>x?s(x):n(),"image/jpeg",.84))}catch{return f}};
+$("fnota").onsubmit=async e=>{e.preventDefault();const id=act,txt=$("nota").value.trim(),fs=[...$("arch").files],media=[],mal=[];if(!txt&&!fs.length){$("nest").textContent="Escribe algo o elige una foto.";return}const b=e.submitter;if(b)b.disabled=true;
+ for(const[i,f]of fs.entries()){$("nest").textContent=`Subiendo ${i+1} de ${fs.length}…`;if(f.size>50*1048576){mal.push(f.name+" pasa de 50 MB");continue}try{const x=await encoge(f),r=await Garaje.archivo(x);media.push({id:r.id,t:r.t||f.type})}catch(z){mal.push(f.name+": "+(z?.code==="grande"?"es demasiado grande":"no se ha podido subir"))}}
+ if(txt||media.length){const ok=await escribe(()=>Garaje.pon("diario",nuevo(),{coche:id,por:yo(),ts:Date.now(),txt,media}));if(ok){if(act===id){$("nota").value="";$("arch").value=""}const p=media.find(m=>/^image/.test(m.t));if(p&&!C.find(c=>c.id===id)?.foto)await cambia({foto:p.id},id)}else mal.push("La nota no se ha guardado")}
+ $("nest").textContent=mal.length?"Falta: "+mal.join(". "):"Guardado en el diario.";if(b)b.disabled=false};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,c=coche();
+ if(d.de!==undefined){de=d.de;casa()}else if(d.f!==undefined){fase=+d.f;casa()}
+ else if(d.fa!==undefined)cambia({fase:+d.fa});
+ else if(d.k!==undefined)cambia({chk:{["k"+d.k]:((c.chk?.["k"+d.k]||0)+1)%3}});
+ else if(d.port)cambia({foto:d.port});
+ else if(d.bg||d.bd){if(!d.si){d.si=1;b.textContent="¿Seguro? Borrar";return}const m=d.bd&&D.find(x=>x.id===d.bd)?.media?.map(m=>m.id);if(await escribe(()=>Garaje.borra(d.bg?"gastos":"diario",d.bg||d.bd))&&m?.length)Garaje.quita(m).catch(()=>{})}
+});
+$("star").onclick=()=>{cambia({fans:{[yo()]:!coche().fans?.[yo()]}})};
+$("vol").onclick=()=>{location.hash="garaje"};
+const borra=()=>{$("borra").innerHTML='<button class="lk">Borrar este coche del garaje</button>'};
+$("borra").onclick=async e=>{if(!e.target.closest("button"))return;if(!seguro){seguro=true;$("borra").innerHTML='<p>Se borran también sus notas y sus gastos, para los dos. No se puede deshacer.</p><button class="b r">Sí, borrar</button>';return}const id=act,ds=D.filter(d=>d.coche===id),m=ds.flatMap(d=>(d.media||[]).map(x=>x.id));if(await escribe(async()=>{for(const d of ds)await Garaje.borra("diario",d.id);for(const g of gs(id))await Garaje.borra("gastos",g.id);await Garaje.borra("coches",id)})){if(m.length)Garaje.quita(m).catch(()=>{});location.hash="garaje"}};
+$("soy").onsubmit=e=>{e.preventDefault();const n=$("nombre").value.trim().replace(/\s+/g," ");if(n)escribe(()=>Garaje.pon("gente",yo(),{n}))};
+$("pega").onsubmit=async e=>{e.preventDefault();const u=$("enl").value.match(/https:\/\/[^\s"<>]+/);if(!u||!$("mn").value.trim()){$("pegae").textContent=u?"Ponle nombre al coche.":"Falta el enlace del anuncio.";return}
+ if(await escribe(()=>Garaje.mete({n:$("mn").value.trim().slice(0,80),a:num($("ma").value,1)||0,k:num($("mk").value)||0,p:num($("mp").value)||0,mon:"€",c:"",l:"",u:u[0],te:0,se:0,of:0,i:""}))){for(const i of["enl","mn","mp","ma","mk"])$(i).value="";$("mete").open=false;$("pegae").textContent=""}};
+addEventListener("hashchange",()=>{ruta();if(act&&!seguro)borra()});addEventListener("pagehide",vacia);
+// Se relee al volver a la página y cada 20 segundos: así se ve lo que apunta el otro
+let ult="";const trae=async()=>{if(hace||!yo())return;let l;try{l=await Garaje.lee()}catch(e){if(e.code==="sesion")mira();else if(!listo||e.code==="permiso"){$("aviso").textContent=e.code==="permiso"?"Tu correo no tiene permiso en este garaje.":"No llego al garaje. Comprueba la conexión.";$("aviso").hidden=false}return}
+ if(hace)return;const v=k=>l.filter(x=>x.col===k).map(x=>({...x.datos,id:x.id}));
+ const f=l.flatMap(x=>(x.col==="diario"?(x.datos.media||[]).map(m=>m.id):x.col==="coches"&&x.datos.foto?[x.datos.foto]:[])).filter(i=>!U[i]);if(f.length&&!local)try{Object.assign(U,await Garaje.firma([...new Set(f)]))}catch{}
+ const h=JSON.stringify(l)+Object.keys(U).length;if(h===ult&&listo)return;ult=h;const pri=!listo;C=v("coches").map(c=>({...c,fase:+c.fase||0}));D=v("diario");G=v("gastos");P=v("gente").filter(p=>p.n);listo=1;if(pri){bien();if(act)prepara()}else if(act&&$("gp").options.length<gente().length)prepara();pinta()};
+const mira=async()=>{const f=!yo();$("puerta").hidden=!f;if(f){$("aviso").hidden=true;$("casa").hidden=$("ficha").hidden=$("quien").hidden=true;listo=0;return}try{await Garaje.muda();await Garaje.sube()}catch(e){if(e.code==="sesion")return mira()}await trae()};
+$("fent").onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;$("ente").textContent="";try{await Garaje.entra($("em").value.trim(),$("cl").value);$("cl").value="";await mira()}catch(z){$("ente").textContent=z.code==="clave"?"El correo o la contraseña no coinciden.":"No hay conexión. Prueba otra vez."}if(b)b.disabled=false};
+$("sale").onclick=()=>{Garaje.sale();C=D=G=P=[];ult="";mira()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)trae()});setInterval(()=>{if(!document.hidden)trae()},20000);
+if(local){$("arch").disabled=true;$("nest").textContent="Las fotos y los vídeos se podrán subir cuando esté conectado."}
+ruta();if(act)borra();mira();
+}
+</script>
+</body>
+</html>
