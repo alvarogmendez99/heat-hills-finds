@@ -16,6 +16,10 @@ PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="Españ
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
+ ("MINI Cooper S F56", "MINI F56 S", "mini cooper s f56", r"\bmini\b", r"cooper s\b.*(f5[56]|\b201[4-9])|(f5[56]|\b201[4-9])\b.*cooper s\b", 2014, 2019, 0),
+ ("BMW 320d F30", "BMW F30 320d", "bmw 320d f30", r"\b320 ?d\b", r"\bf3[01]\b|\b201[5-8]\b", 2015, 2017, 0),
+ ("BMW 318d F30", "BMW F30 318d", "bmw 318d f30", r"\b318 ?d\b", r"\bf3[01]\b|\b201[5-8]\b", 2015, 2017, 0),
+ ("Volkswagen Golf 7 GTI", "Golf 7 GTI", "golf 7 gti", r"golf", r"golf (7|vii) .*gti|golf gti (7|vii|mk ?7)\b|\bgti\b.*\b201[3-7]\b|\b201[3-7]\b.*\bgti\b", 2013, 2017, 0),
  ("Toyota Celica GT-Four", "Celica turbo 4WD", "toyota celica", r"celica|st1[68]5|st205", r"gt ?four|gt ?4|4wd|turbo|sainz|st1[68]5|st205", 1986, 1999, 1),
  ("Subaru Impreza GT", "Impreza GT / STI", "subaru impreza", r"impreza", r"\bgt\b|wrx|sti|turbo|gc8|gf8", 1993, 2000, 1),
  ("Nissan Sunny GTI-R", "Sunny GTI-R", "nissan gti-r", r"sunny|pulsar|nissan", r"gti ?r\b", 1990, 1995, 1),
@@ -107,6 +111,14 @@ FUERA = re.compile(r"\b(miniatur\w*|maqueta|modellauto|modellino|diecast|scalext
 ESCALA = re.compile(r"\b1\s?[:/]\s?(5|8|10|12|18|24|32|43|64|87)\b")
 RALLY = re.compile(r"\b(rally|rallyauto|gruppe [an]|groupe [an]|gruppo [an]|grupo [an]|gr ?[an]|ringtool|tracktool|trackday|uberrollkafig|roll ?cage|arceau)\b")
 PROYECTO = re.compile(r"\b(proyecto|projekt|projet|progetto|restaur\w+|restaurier\w+|bastler\w*|defekt|unfall\w*|epave|en panne|incidentat\w+|sin itv|ohne tuv)\b")
+
+# Siniestrados y proyectos: no entran en ninguna de las dos ventanas
+SINIESTRO = re.compile(r"\b(siniestr\w*|accidentad\w*|accidente\w*|declarado con danos|con danos|danad\w*|golpead\w*|para piezas|proyecto\w*|sin acabar|"
+    r"unfallwagen|unfallschaden|unfallfahrzeug|beschadigt|totalschaden|bastler\w*|defekt|epave|vge|vei|hs|en panne|pour pieces|"
+    r"incidentat\w*|sinistrat\w*|da riparare|motore fuso|schade ?auto|met schade|schadeauto|uszkodzon\w*|powypadkow\w*|bourane|havarovan\w*|"
+    r"skadad|skadet|kolari\w*|avarij\w*|sists|damaged|salvage|write ?off|cat(egory)? [scdn]|spares or repairs?|non runner|project)\b")
+def siniestrado(c):
+    return bool(SINIESTRO.search(norm(f"{c.get('n','')} {c.get('t','')}")) or any("golpe" in x or "papeles" in x and "Faltan" in x for x in c.get("lp") or []))
 
 def norm(t):
     t = "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
@@ -420,6 +432,7 @@ def montar_uk(coches, mano, hoy):
         if x["u"] in v: v[x["u"]]["i"] = x["i"] or v[x["u"]]["i"]
         elif x["uk"] and x["n"]:
             v[x["u"]] = {**{k: x[k] for k in "nmfapltui"}, "d": x["dia"], "mi": x["d"], "s": "Añadido a mano"}
+    v = {u: c for u, c in v.items() if not siniestrado(c)}
     t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); fx, real = cambio_libra()
     cab = t[:t.index('<div id="bus">')].replace('<a href="./" aria-current="page">', '<a href="./">').replace('<a href="uk.html">', '<a href="uk.html" aria-current="page">')
     cab = cab.replace("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Finds UK</title>").replace("en la Europa continental", "en Reino Unido")
@@ -452,7 +465,7 @@ def montar(coches, hoy, mano=()):
     lim = (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()
     viejos = [c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")) if (c["d"] or "2026-12-31") >= lim]
     foto = {c["u"]: c for c in coches}; viejos = [c for c in viejos if c["u"] not in foto]
-    todos = [c for c in coches + viejos if c["c"] != "España"]; ya = {c["u"]: c for c in todos}
+    todos = [c for c in coches + viejos if c["c"] != "España" and not siniestrado(c)]; ya = {c["u"]: c for c in todos}
     for x in mano:
         if x["u"] in ya: ya[x["u"]]["i"] = x["i"] or ya[x["u"]].get("i", "")
         elif not x["uk"] and x["n"] and x["p"]:
