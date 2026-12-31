@@ -1424,7 +1424,7 @@
 "p": 13000,
 "o": "",
 "c": "España",
-"l": "Zamora",
+"l": "Cabañas de Sayago, Zamora",
 "d": "2026-12-18",
 "t": "",
 "u": "https://www.theparking.eu/used-cars-detail/renault-r5-gt-turbo/renault-r5/A29LUSWZ.html",
@@ -2165,7 +2165,7 @@
 "p": 5900,
 "o": "",
 "c": "Bélgica",
-"l": "",
+"l": "Zaventem",
 "d": "2026-12-27",
 "t": "",
 "u": "https://www.theparking.eu/used-cars-detail/peugeot-106-rallye/rallye-phase-deux-1-6-8s/0J15ADA8.html",
@@ -2293,7 +2293,7 @@
 "p": 4950,
 "o": "",
 "c": "Bélgica",
-"l": "",
+"l": "Kapelle-op-den-Bos",
 "d": "2026-12-23",
 "t": "",
 "u": "https://www.theparking.eu/used-cars-detail/citroen-saxo/1-6i-16v-vts/1S1S622W.html",
@@ -2580,12 +2580,18 @@
 "p": 4500,
 "o": "",
 "c": "Francia",
-"l": "",
+"l": "Losne",
 "d": "2026-11-29",
-"t": "",
-"u": "https://www.theparking.eu/used-cars-detail/peugeot-306-s16/306-s16-bv6/QC8WIOXG.html",
+"t": "Ruido de cigüeñal y sin inspección técnica en vigor",
+"u": "https://www.leboncoin.fr/ad/voitures/3318774099",
 "v": 2,
-"r": 0
+"r": 0,
+"i": "https://img.leboncoin.fr/api/v1/lbcpb1/images/4c/6a/e7/4c6ae769a462af0e650c652e6f6d604326248dab.jpg?rule=ad-large",
+"j": [
+"Evitar",
+"El propio anuncio reconoce un ruido de cigüeñal, que suele acabar en motor abierto o motor nuevo. Además no tiene la inspección en vigor y le han quitado el depósito de GLP que llevaba. Por eso es tan barato: solo tiene sentido como proyecto o para piezas.",
+0
+]
 },
 {
 "n": "Peugeot 306 S16",
@@ -2964,12 +2970,18 @@
 "p": 10850,
 "o": "",
 "c": "Bélgica",
-"l": "",
+"l": "Diegem",
 "d": "2026-12-18",
-"t": "",
-"u": "https://www.theparking.eu/used-cars-detail/honda-civic-type-r/honda-civic-type-r-ep3/0J1VDVV8.html",
+"t": "Llantas doradas de Mitsubishi Evo 8, con las Honda originales incluidas. Precio negociable",
+"u": "https://www.2dehands.be/v/auto-s/honda/m2478148313-honda-civic-type-r-ep3",
 "v": 2,
-"r": 0
+"r": 0,
+"i": "https://images.2dehands.com/api/v1/hz-twh-pro-listing/images/432fa3e9-981a-4f39-a762-d0218db5bbc0?rule=ecg_mp_eps$_85",
+"j": [
+"Interesante",
+"He leído el anuncio, sin ver bien las fotos. De serie salvo el silencioso, y entrega el original. Se vende con la inspección belga para la venta y tiene libro, pero no detalla ningún mantenimiento: pide facturas y pregunta por la cadena de distribución y el consumo de aceite. Sigue en uso, así que los kilómetros subirán. No dice de qué lado va el volante.",
+0
+]
 },
 {
 "n": "Honda Civic Type R EP3",
