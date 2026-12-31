@@ -369,7 +369,7 @@ def montar_uk(coches, mano, hoy):
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
     if (AQUI / "variantes.html").exists(): (AQUI / "web" / "variantes.html").write_bytes((AQUI / "variantes.html").read_bytes())
-   ; print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
+    print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
 
 def con_historial(coches, hoy):
     """Recuerda el primer precio de cada anuncio para avisar de bajadas y novedades."""
