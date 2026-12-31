@@ -16,6 +16,14 @@ PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="Españ
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
+ ("Hyundai i30 N Performance", "i30 N", "hyundai i30 n performance", r"\bi30 ?n\b", r"^(?!.*n[- ]?line).*i30 ?n", 2017, 2021, 0),
+ ("BMW M135i F20", "M135i F20", "bmw m135i", r"\bm ?135", r"m ?135 ?i", 2012, 2016, 0),
+ ("Audi S3 8V", "Audi S3 8V", "audi s3 8v", r"\bs3\b", r"\bs3\b", 2013, 2017, 0),
+ ("Mercedes A 45 AMG", "A 45 AMG", "mercedes a45 amg", r"\ba ?45\b", r"\ba ?45\b", 2013, 2018, 0),
+ ("Opel Speedster 2.2", "Opel Speedster", "opel speedster", r"speedster", r"^(?!.*(turbo|kompressor)).*speedster", 2000, 2006, 0),
+ ("Ford Focus ST 250 familiar", "Focus ST 250", "ford focus turnier st 250", r"focus", r"^(?!.*st[- ]?line).*(turnier|familiar|sw|wagon).*\bst\b", 2012, 2018, 0),
+ ("Ford Focus ST 250", "Focus ST 250", "ford focus st 250", r"focus", r"^(?!.*(st[- ]?line|turnier|familiar|wagon)).*\bst\b.*250", 2012, 2018, 0),
+ ("BMW Z4 3.0i", "BMW Z4 3.0 E85", "bmw z4 3.0i", r"\bz4\b", r"^(?!.*(coup|3[.,]0 ?si)).*3[.,]0 ?i\b", 2003, 2005, 0),
  ("Nissan 350Z", "350Z", "nissan 350z", r"\b350 ?z\b", r"^(?!.*(roadster|cabrio)).*350", 2003, 2009, 0),
  ("Nissan 350Z Roadster", "350Z", "nissan 350z roadster", r"\b350 ?z\b", r"roadster|cabrio", 2004, 2009, 0),
  ("Audi TT 1.8T quattro 225", "Audi TT 8N", "audi tt 225 quattro", r"\btt\b", r"\b225\b", 1999, 2006, 0),
