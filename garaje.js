@@ -1,7 +1,7 @@
 // Datos del garaje. Sin conexión configurada se guarda en este móvil; con ella, en la base de datos compartida (supabase.sql).
 // La clave «publishable» es pública a propósito: quien manda son los permisos de la base de datos. Aquí nunca va una clave secreta.
 (()=>{
-const SB="",KEY="";
+const SB="https://aphccgragrioganeuvvy.supabase.co",KEY="sb_publishable_olrtBCEQXYPBbe_E7zuwng_-5NgdB7P";
 const lee=(k,x)=>{try{return JSON.parse(localStorage.getItem(k))??x}catch{return x}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const con=!!(SB&&KEY);let ses=con?lee("garaje-sesion",null):null;
 const falla=(code,message)=>Object.assign(new Error(message||code),{code});
