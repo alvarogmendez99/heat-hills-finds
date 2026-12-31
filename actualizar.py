@@ -9,10 +9,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 PRECIO_MIN = 2500          # por debajo casi todo son piezas
 DIAS_GUARDADOS = 120       # los coches de otros portales caducan a los 120 días
-SITIOS = ["EBAY_DE", "EBAY_FR", "EBAY_IT", "EBAY_ES", "EBAY_GB"]
+SITIOS = ["EBAY_DE", "EBAY_FR", "EBAY_IT", "EBAY_GB"]
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 PAIS = dict(DE="Alemania", AT="Austria", BE="Bélgica", CZ="Chequia", ES="España", FR="Francia", GR="Grecia", HU="Hungría",
-            IT="Italia", LT="Lituania", LU="Luxemburgo", NL="Países Bajos", PL="Polonia", PT="Portugal", CH="Suiza", GB="Reino Unido")
+            IT="Italia", LT="Lituania", LU="Luxemburgo", NL="Países Bajos", PL="Polonia", PT="Portugal", CH="Suiza", GB="Reino Unido", DK="Dinamarca", SE="Suecia", NO="Noruega", FI="Finlandia", EE="Estonia", LV="Letonia", SK="Eslovaquia", SI="Eslovenia")
 
 # nombre | familia en la web | búsqueda | palabras que deben salir todas | desde | hasta | 1 si es japonés (preguntar volante)
 MODELOS = [
@@ -237,6 +237,18 @@ PORTALES = {
  "standvirtual.com": ("Portugal", r"/carros/anuncio/", ("olxcdn.com",)),
  "automobile.it": ("Italia", r"/\d{8,}", ("automobile.it",)),
  "willhaben.at": ("Austria", r"/iad/gebrauchtwagen/.*-\d{6,}", ("willhaben.at",)),
+ "nettiauto.com": ("Finlandia", r"/\d{7,}", ("nettiauto.com",)),
+ "ss.lv": ("Letonia", r"/msg/", ("ss.lv", "ss.com")), "ss.com": ("Letonia", r"/msg/", ("ss.lv", "ss.com")),
+ "autoplius.lt": ("Lituania", r"-\d{7,}\.html", ("autoplius.lt",)),
+ "auto24.ee": ("Estonia", r"/(used|soidukid)/\d+", ("auto24.ee",)),
+ "otomoto.pl": ("Polonia", r"/oferta/", ("olxcdn.com",)),
+ "dba.dk": ("Dinamarca", r"/item/\d+", ("dbastatic.dk",)),
+ "bilbasen.dk": ("Dinamarca", r"/\d{6,}", ("bilbasen.dk",)),
+ "blocket.se": ("Suecia", r"/item/\d+", ("blocket.se", "blocketcdn.se")),
+ "finn.no": ("Noruega", r"/item/\d+", ("finncdn.no",)),
+ "tutti.ch": ("Suiza", r"/vi/", ("tutti.ch",)),
+ "sauto.cz": ("Chequia", r"/detail/", ("sauto.cz", "sdn.cz")),
+ "hasznaltauto.hu": ("Hungría", r"-\d{7,}", ("hasznaltauto.hu",)),
  "gumtree.com": ("Reino Unido", r"/p/.+/\d+", ("gumtree.com",)),
  "autotrader.co.uk": ("Reino Unido", r"/car-details/\d+", ("autotrader.co.uk",)),
  "pistonheads.com": ("Reino Unido", r"/listing/\d+", ("pistonheads.com",)),
@@ -299,6 +311,24 @@ def millas_de(t):
     m = re.search(r"\b(\d{1,3},\d{3}|\d{4,6}|\d{2,3}k)\s?(?:miles|mi)\b", t, re.I)
     return int(re.sub(r"\D", "", m[1])) * (1000 if m[1][-1] in "kK" else 1) if m else None
 
+MONEDA = {"Polonia": ("PLN", r"PLN|z[łl]"), "Dinamarca": ("DKK", r"DKK|kr"), "Suecia": ("SEK", r"SEK|kr"), "Noruega": ("NOK", r"NOK|kr"),
+          "Chequia": ("CZK", r"CZK|K[čc]"), "Suiza": ("CHF", r"CHF|Fr"), "Hungría": ("HUF", r"HUF|Ft")}
+CAMBIOS = {"PLN": 4.25, "DKK": 7.46, "SEK": 11.0, "NOK": 11.6, "CZK": 24.5, "CHF": 0.93, "HUF": 385.0}   # por euro; se actualizan solos
+
+def cambios_bce():
+    try:
+        with urllib.request.urlopen("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", timeout=20) as f:
+            CAMBIOS.update({m: float(v) for m, v in re.findall(r"currency='([A-Z]{3})' rate='([\d.]+)'", f.read().decode()) if m in CAMBIOS})
+    except (OSError, ValueError): print("Sin cambios del BCE: uso los aproximados")
+
+def precio_local(t, pais):
+    """Precio en euros de un anuncio en otra moneda, y el texto original."""
+    if precio_de(t): return precio_de(t), ""
+    cod, r = MONEDA[pais]; n = r"\d{1,3}(?:[.\s\u00a0\u202f'’]\d{3})+|\d{4,8}"
+    m = re.search(rf"(?:{r})\.?\s?({n})|({n})(?:,\d\d|,-|\.-)?\s?(?:{r})", t)
+    if not m: return None, ""
+    v = int(re.sub(r"\D", "", m[1] or m[2])); return round(v / CAMBIOS[cod]), f"Piden {v:,} {cod}".replace(",", ".")
+
 def precio_de(t):
     m = re.search(r"(?:€|EUR)\s?(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{4,6})|(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{4,6})(?:,\d\d|,-)?\s?(?:€|EUR)", t)
     return int(re.sub(r"\D", "", m[1] or m[2])) if m else None
@@ -314,11 +344,11 @@ def coches_de_correo(cuerpo, hoy, resolver=destino):
             if not j["i"] and i.startswith("https://") and any(de(h, x) for x in PORTALES[r[1]][2]): j["i"] = i
     sale = []
     for u, j in junto.items():
-        t = re.sub(r"\s+", " ", html.unescape(j["t"])).strip(); uk = PORTALES[j["d"]][0] == "Reino Unido"; r = clasifica(t, uk); precio = (libras_de if uk else precio_de)(t)
+        t = re.sub(r"\s+", " ", html.unescape(j["t"])).strip(); uk = PORTALES[j["d"]][0] == "Reino Unido"; r = clasifica(t, uk); pais = PORTALES[j["d"]][0]; precio, orig = precio_local(t, pais) if pais in MONEDA else ((libras_de if uk else precio_de)(t), "")
         if not r or not precio or precio < (MIN_UK if uk else PRECIO_MIN): continue
         nom, familia, anio, km, jap = r
         if uk and (mi := millas_de(t)): km = round(mi * 1.609)
-        nota = t[:110] + (". Proyecto o con daños" if PROYECTO.search(norm(t)) else "")
+        nota = (orig + ". " if orig else "") + t[:110] + (". Proyecto o con daños" if PROYECTO.search(norm(t)) else "")
         sale.append(dict(id="correo:" + u, n=nom, m=nom.split()[0], f=familia, a=anio, k=km, p=precio, o="", c=PORTALES[j["d"]][0],
                          l="", d=hoy, t=nota, u=u, v=1 if LHD.search(norm(t)) else 0 if jap else 2, r=1 if RALLY.search(norm(t)) else 0, i=j["i"], lp=letra_pequena(t)))
     return sale
@@ -326,7 +356,7 @@ def coches_de_correo(cuerpo, hoy, resolver=destino):
 def leer_correo(usuario, clave, hoy, servidor="imap.gmail.com"):
     """Lee las alertas de los últimos 3 días y las suma a las guardadas en correo.json."""
     f = AQUI / "correo.json"; g = {c["u"]: c for c in json.loads(f.read_text(encoding="utf-8"))} if f.exists() else {}
-    M = imaplib.IMAP4_SSL(servidor, timeout=40)
+    cambios_bce(); M = imaplib.IMAP4_SSL(servidor, timeout=40)
     try:
         M.login(usuario, clave); M.select("INBOX", readonly=True)
         desde = date.fromisoformat(hoy) - timedelta(days=3)
@@ -402,7 +432,7 @@ def montar_uk(coches, mano, hoy):
                  "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
-    if (AQUI / "miniatura.png").exists(): (AQUI / "web" / "miniatura.png").write_bytes((AQUI / "miniatura.png").read_bytes())
+    if (AQUI / "portada.png").exists(): (AQUI / "web" / "portada.png").write_bytes((AQUI / "portada.png").read_bytes())
     print(f"Reino Unido: {len(v)} coches, {sum(1 for c in v.values() if c['i'])} con foto")
 
 def con_historial(coches, hoy):
@@ -422,7 +452,7 @@ def montar(coches, hoy, mano=()):
     lim = (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()
     viejos = [c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")) if (c["d"] or "2026-12-31") >= lim]
     foto = {c["u"]: c for c in coches}; viejos = [c for c in viejos if c["u"] not in foto]
-    todos = coches + viejos; ya = {c["u"]: c for c in todos}
+    todos = [c for c in coches + viejos if c["c"] != "España"]; ya = {c["u"]: c for c in todos}
     for x in mano:
         if x["u"] in ya: ya[x["u"]]["i"] = x["i"] or ya[x["u"]].get("i", "")
         elif not x["uk"] and x["n"] and x["p"]:
