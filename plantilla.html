@@ -6,7 +6,7 @@
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEX////d29zvvtD4tsmxlJ30WIaMjIxkZGTtTHrvD032BUdmS1NMTEwkJCQHBwfEAzUDAwMCAwP/AUb/AEj/AEf/AEb/AUX/AET/AEP/AUL/AEL/AEH/AD8JAgQAAgEAAACraTKfAAABq0lEQVR42u2ZfY+CMAyHRV5ETgh0WzcHwe//LW8c0eR0w4k0d4l9/jY+k9lfW93tGIaJIr2yJ3r/I1RVhQBwpDGklZbKGqU0mUAKhSAkmQA0gBOAPaZEAouolcShSsnuQCoppCG8ZBawgAUs+AcCEEKCi2sqgTs+gNKGruFIQIOa8BEptGdE815HS/MAJSK4409ts8wj8Z2kHPreejDu8HLqyQLPxtgohtwrMOgDtNHukpWYRguJUYQE7uu+DSz4XMHQ2/4RYzQqhVNcoPG9wINXkJchEMUkcDVQxpK+Or6DdsWmqaZrcRPs6QSIhJ+gmrIIhCLraGBAupaMPdUCAnPTJ+zJPBfNZMWVbFGQFM9JfILD5cppWXB5zsEvaGeeCZquXaajFrQsYEG8YKSug6b20xSbCMYmS0JsJEheCruboKtPv/gKPqJTiGxRcH93NaiAYGXY3SXXWG8ddne8LmhZwIKHOggKVtbBGFnJXbiSNwm7bnUWxYZd12S0gratQxQbCf5qsuOpggWPAthKENxwBmt79+vj8N6GE9zRktvfvT97+OodjWE+lm/+8+2ikfZM3QAAAABJRU5ErkJggg==">
 <meta name="claude:search" content="Buscador de coches clásicos y de rally en venta en la Europa continental. Se filtra por texto, precio, marca, país, kilómetros y volante a la izquierda, se ordena y se guardan favoritos. Cada coche abre su anuncio. Marca Heat Hills Club, en blanco, negro y rojo. También: buscador de clásicos, JDM, cazador de chollos.">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Mr+Dafoe&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f5f5f6);--soft:light-dark(#5c5c62,#a9a9b0);--line:light-dark(#d9d9dd,#36363a);--pan:light-dark(#f3f3f5,#19191b);--red:#ff0046;--hot:#d9003c;--link:light-dark(#c90038,#ff6f94);--ok:light-dark(#ffe3ea,#4a0a1c);--okt:light-dark(#a8002f,#ffb3c6);--amb:#ffb000}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -67,7 +67,9 @@ footer{padding:28px 0 40px}[hidden]{display:none!important}
 /* Estética: mucho aire, tipografía ancha como el logo, rojo solo donde importa */
 h1,h2,h3,.pr{font-stretch:115%;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 header{background:var(--bg);color:var(--ink)}header .in{padding-top:14px;padding-bottom:6px}
-h1{flex-direction:column;justify-content:center;gap:0}h1 img{width:128px}h1 span{border:0;padding:0;font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft)}
+h1{flex-direction:column;justify-content:center;gap:0}h1 img{width:150px}
+/* Finds: rótulo de neón turquesa, trazo de pincel de los 80 */
+h1 span{border:0;font:400 58px/1 "Mr Dafoe","Brush Script MT",cursive;letter-spacing:0;padding:6px 18px 8px;margin:-16px 0 -6px 34px;transform:rotate(-7deg);color:#009fae;background:linear-gradient(178deg,light-dark(#13d3c3,#8bfff2) 22%,light-dark(#00a9b8,#1fe6da) 52%,light-dark(#0083b0,#00b4d8) 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(1.5px 1.5px 0 light-dark(#0b0b0b,#ff004680)) drop-shadow(0 0 9px light-dark(#12cfc266,#12e6d8aa))}
 .lo{display:none!important}:root[data-theme=dark] .lc{display:none!important}:root[data-theme=dark] .lo{display:block!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lc{display:none!important}:root:not([data-theme=light]) .lo{display:block!important}}
 #bus{background:none;padding:10px 0 0}#q{min-height:50px;font-size:16px;font-weight:400;border-radius:25px;padding:0 20px;background:var(--pan);color:var(--ink)}#q::placeholder{color:var(--soft)}
