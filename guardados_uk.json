@@ -1220,7 +1220,7 @@
 {
 "n": "BMW M3 E46 Cabrio",
 "m": "BMW",
-"f": "BMW M3 E46 Cabrio",
+"f": "M3 E46",
 "a": 2005,
 "p": 13000,
 "l": "Stourbridge",
@@ -1238,7 +1238,7 @@
 {
 "n": "BMW M3 E46",
 "m": "BMW",
-"f": "BMW M3 E46",
+"f": "M3 E46",
 "a": 2004,
 "p": 16995,
 "l": "Dudley",
@@ -1256,7 +1256,7 @@
 {
 "n": "Subaru Impreza Turbo UK 2000",
 "m": "Subaru",
-"f": "Subaru Impreza Turbo UK 2000",
+"f": "Impreza WRX 2001-06",
 "a": 2001,
 "p": 4895,
 "l": "Burton upon Trent",
@@ -1274,7 +1274,7 @@
 {
 "n": "Subaru Impreza Turbo",
 "m": "Subaru",
-"f": "Subaru Impreza Turbo",
+"f": "Impreza GT / STI",
 "a": 2000,
 "p": 9995,
 "l": "Stratford-upon-Avon",
@@ -1292,7 +1292,7 @@
 {
 "n": "Honda S2000",
 "m": "Honda",
-"f": "Honda S2000",
+"f": "S2000",
 "a": 2004,
 "p": 9995,
 "l": "Derby",
@@ -1310,7 +1310,7 @@
 {
 "n": "Honda S2000",
 "m": "Honda",
-"f": "Honda S2000",
+"f": "S2000",
 "a": 2002,
 "p": 13950,
 "l": "Coventry",
@@ -1328,7 +1328,7 @@
 {
 "n": "Honda S2000",
 "m": "Honda",
-"f": "Honda S2000",
+"f": "S2000",
 "a": 2001,
 "p": 8499,
 "l": "Nottingham",
@@ -1346,7 +1346,7 @@
 {
 "n": "Honda S2000",
 "m": "Honda",
-"f": "Honda S2000",
+"f": "S2000",
 "a": 2004,
 "p": 20000,
 "l": "Ellesmere Port",
@@ -1360,7 +1360,7 @@
 {
 "n": "Honda S2000",
 "m": "Honda",
-"f": "Honda S2000",
+"f": "S2000",
 "a": 2007,
 "p": 18800,
 "l": "Dudley",
@@ -1374,7 +1374,7 @@
 {
 "n": "Vauxhall VX220 2.2",
 "m": "Vauxhall",
-"f": "Vauxhall VX220 2.2",
+"f": "Opel Speedster",
 "a": 2001,
 "p": 11995,
 "l": "Newbury",
@@ -1392,7 +1392,7 @@
 {
 "n": "Honda Integra Type R DC2",
 "m": "Honda",
-"f": "Honda Integra Type R DC2",
+"f": "Integra Type R DC2",
 "a": 1997,
 "p": 12500,
 "l": "Nottingham",
@@ -1410,7 +1410,7 @@
 {
 "n": "Honda Integra Type R DC5",
 "m": "Honda",
-"f": "Honda Integra Type R DC5",
+"f": "Integra Type R",
 "a": 2005,
 "p": 15000,
 "l": "Leicester",
@@ -1428,7 +1428,7 @@
 {
 "n": "Honda Integra Type R DC5 turbo",
 "m": "Honda",
-"f": "Honda Integra Type R DC5 turbo",
+"f": "Integra Type R",
 "a": 2002,
 "p": 14995,
 "l": "Cannock",
@@ -1442,7 +1442,7 @@
 {
 "n": "Honda Integra DC2 K20 turbo",
 "m": "Honda",
-"f": "Honda Integra DC2 K20 turbo",
+"f": "Integra Type R DC2",
 "a": 0,
 "p": 14995,
 "l": "Birmingham",
@@ -1456,7 +1456,7 @@
 {
 "n": "Toyota Celica GT-Four ST205 WRC",
 "m": "Toyota",
-"f": "Toyota Celica GT-Four ST205 WRC",
+"f": "Celica turbo 4WD",
 "a": 1994,
 "p": 23995,
 "l": "Derby",
@@ -1474,7 +1474,7 @@
 {
 "n": "Mazda RX-7 FD",
 "m": "Mazda",
-"f": "Mazda RX-7 FD",
+"f": "RX-7",
 "a": 1993,
 "p": 25000,
 "l": "Holywell",
@@ -1510,7 +1510,7 @@
 {
 "n": "Toyota Supra Mk4 con turbo añadido",
 "m": "Toyota",
-"f": "Toyota Supra Mk4 con turbo añadido",
+"f": "Supra Mk4 atmosférico",
 "a": 1995,
 "p": 32000,
 "l": "Cheltenham",
@@ -1556,7 +1556,7 @@
 {
 "n": "Mitsubishi Lancer Evo VII GSR",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VII GSR",
+"f": "Evo VII-IX",
 "a": 2001,
 "p": 17500,
 "l": "Wolverhampton",
@@ -1574,7 +1574,7 @@
 {
 "n": "Mitsubishi Lancer Evo VI GSR",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VI GSR",
+"f": "Evo V-VI",
 "a": 1999,
 "p": 21995,
 "l": "Buckingham",
@@ -1592,7 +1592,7 @@
 {
 "n": "Mitsubishi Lancer Evo V GSR",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo V GSR",
+"f": "Evo V-VI",
 "a": 1998,
 "p": 22995,
 "l": "Buckingham",
@@ -1610,7 +1610,7 @@
 {
 "n": "Mitsubishi Lancer Evo X FQ-330",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo X FQ-330",
+"f": "Evo X",
 "a": 2009,
 "p": 15795,
 "l": "Aylesbury",
@@ -1624,7 +1624,7 @@
 {
 "n": "Mitsubishi Lancer Evo VII",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VII",
+"f": "Evo VII-IX",
 "a": 2001,
 "p": 26000,
 "l": "Wrexham",
@@ -1638,7 +1638,7 @@
 {
 "n": "Mitsubishi Lancer Evo VIII 2.3",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VIII 2.3",
+"f": "Evo VII-IX",
 "a": 2003,
 "p": 25000,
 "l": "Stafford",
@@ -1652,7 +1652,7 @@
 {
 "n": "Mitsubishi Lancer Evo VIII",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VIII",
+"f": "Evo VII-IX",
 "a": 2003,
 "p": 40000,
 "l": "Weedon, Northamptonshire",
@@ -1666,7 +1666,7 @@
 {
 "n": "Mitsubishi Lancer Evo IX MR",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo IX MR",
+"f": "Evo VII-IX",
 "a": 2006,
 "p": 32495,
 "l": "Birmingham",
@@ -1680,7 +1680,7 @@
 {
 "n": "Mitsubishi Lancer Evo VI Mäkinen",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VI Mäkinen",
+"f": "Evo V-VI",
 "a": 2001,
 "p": 45000,
 "l": "Walsall",
@@ -1694,7 +1694,7 @@
 {
 "n": "Mitsubishi Lancer Evo VI Mäkinen",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo VI Mäkinen",
+"f": "Evo V-VI",
 "a": 2001,
 "p": 57500,
 "l": "Atherstone",
@@ -1708,7 +1708,7 @@
 {
 "n": "Mitsubishi Lancer Evo",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo",
+"f": "Evo VII-IX",
 "a": 2003,
 "p": 19500,
 "l": "Stourbridge",
@@ -1722,7 +1722,7 @@
 {
 "n": "Mitsubishi Lancer Evo",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo",
+"f": "Evo VII-IX",
 "a": 2003,
 "p": 32500,
 "l": "Solihull",
@@ -1736,7 +1736,7 @@
 {
 "n": "Mitsubishi Lancer Evo",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo",
+"f": "Evo VII-IX",
 "a": 2003,
 "p": 36500,
 "l": "Loughborough",
@@ -1750,7 +1750,7 @@
 {
 "n": "Mitsubishi Lancer Evo",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo",
+"f": "Evo VII-IX",
 "a": 2000,
 "p": 34995,
 "l": "Birmingham",
@@ -1764,7 +1764,7 @@
 {
 "n": "Mitsubishi Lancer Evo",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo",
+"f": "Evo VII-IX",
 "a": 2004,
 "p": 43000,
 "l": "Rugeley",
@@ -1778,7 +1778,7 @@
 {
 "n": "Mitsubishi Lancer Evo",
 "m": "Mitsubishi",
-"f": "Mitsubishi Lancer Evo",
+"f": "Evo VII-IX",
 "a": 1998,
 "p": 56500,
 "l": "Stourbridge",
@@ -1792,7 +1792,7 @@
 {
 "n": "Lotus Elise S2",
 "m": "Lotus",
-"f": "Lotus Elise S2",
+"f": "Elise S2",
 "a": 2001,
 "p": 16995,
 "l": "Poole, Dorset",
@@ -1810,7 +1810,7 @@
 {
 "n": "Lotus Elise S1",
 "m": "Lotus",
-"f": "Lotus Elise S1",
+"f": "Elise S1",
 "a": 1998,
 "p": 27999,
 "l": "Mansfield",
@@ -1824,7 +1824,7 @@
 {
 "n": "Lotus Elise S2",
 "m": "Lotus",
-"f": "Lotus Elise S2",
+"f": "Elise S2",
 "a": 2002,
 "p": 17495,
 "l": "Bolton",
@@ -1838,7 +1838,7 @@
 {
 "n": "Lotus Elise S2",
 "m": "Lotus",
-"f": "Lotus Elise S2",
+"f": "Elise S2",
 "a": 2002,
 "p": 16000,
 "l": "Grimsby",
@@ -1852,7 +1852,7 @@
 {
 "n": "Lotus Elise 111R",
 "m": "Lotus",
-"f": "Lotus Elise 111R",
+"f": "Elise 111R",
 "a": 2004,
 "p": 19750,
 "l": "Eye, Norfolk",
@@ -1866,7 +1866,7 @@
 {
 "n": "Lotus Elise S2",
 "m": "Lotus",
-"f": "Lotus Elise S2",
+"f": "Elise S2",
 "a": 2006,
 "p": 20000,
 "l": "Waltham Abbey",
@@ -1880,7 +1880,7 @@
 {
 "n": "Lotus Elise S1",
 "m": "Lotus",
-"f": "Lotus Elise S1",
+"f": "Elise S1",
 "a": 1998,
 "p": 16500,
 "l": "Blackwood, Gales",
@@ -1894,7 +1894,7 @@
 {
 "n": "Lotus Elise S1",
 "m": "Lotus",
-"f": "Lotus Elise S1",
+"f": "Elise S1",
 "a": 1997,
 "p": 16000,
 "l": "Radstock",
@@ -1908,7 +1908,7 @@
 {
 "n": "Lotus Elise S1",
 "m": "Lotus",
-"f": "Lotus Elise S1",
+"f": "Elise S1",
 "a": 1999,
 "p": 16500,
 "l": "Newcastle",
@@ -1922,7 +1922,7 @@
 {
 "n": "Lotus Esprit 2.2 Turbo",
 "m": "Lotus",
-"f": "Lotus Esprit 2.2 Turbo",
+"f": "Esprit",
 "a": 1989,
 "p": 15995,
 "l": "Romford",
@@ -1936,7 +1936,7 @@
 {
 "n": "Lotus Exige S2",
 "m": "Lotus",
-"f": "Lotus Exige S2",
+"f": "Exige",
 "a": 2006,
 "p": 39900,
 "l": "Bristol",
@@ -1950,7 +1950,7 @@
 {
 "n": "Lotus Exige",
 "m": "Lotus",
-"f": "Lotus Exige",
+"f": "Exige",
 "a": 2015,
 "p": 45000,
 "l": "Daventry",
@@ -2006,7 +2006,7 @@
 {
 "n": "Toyota MR2 GT Turbo",
 "m": "Toyota",
-"f": "Toyota MR2 GT Turbo",
+"f": "MR2",
 "a": 1993,
 "p": 8000,
 "l": "Solihull",
@@ -2020,7 +2020,7 @@
 {
 "n": "Toyota MR2 con motor turbo",
 "m": "Toyota",
-"f": "Toyota MR2 con motor turbo",
+"f": "MR2",
 "a": 1998,
 "p": 9995,
 "l": "Melton Mowbray",
@@ -2034,7 +2034,7 @@
 {
 "n": "Toyota MR2",
 "m": "Toyota",
-"f": "Toyota MR2",
+"f": "MR2",
 "a": 1989,
 "p": 12000,
 "l": "Birmingham",
@@ -2048,7 +2048,7 @@
 {
 "n": "Subaru Impreza GB270",
 "m": "Subaru",
-"f": "Subaru Impreza GB270",
+"f": "Impreza WRX 2001-06",
 "a": 2007,
 "p": 6250,
 "l": "Derby",
@@ -2118,7 +2118,7 @@
 {
 "n": "BMW M3 E92",
 "m": "BMW",
-"f": "BMW M3 E92",
+"f": "M3 E92",
 "a": 2008,
 "p": 19995,
 "l": "Birmingham",
@@ -2146,7 +2146,7 @@
 {
 "n": "BMW M5 E39",
 "m": "BMW",
-"f": "BMW M5 E39",
+"f": "M5 E39",
 "a": 2002,
 "p": 35000,
 "l": "Solihull",
@@ -2160,7 +2160,7 @@
 {
 "n": "Honda Civic Type R EP3 JDM",
 "m": "Honda",
-"f": "Honda Civic Type R EP3 JDM",
+"f": "Civic Type R EP3",
 "a": 2002,
 "p": 10995,
 "l": "Birmingham",
@@ -2174,7 +2174,7 @@
 {
 "n": "Honda Civic Type R EP3 JDM",
 "m": "Honda",
-"f": "Honda Civic Type R EP3 JDM",
+"f": "Civic Type R EP3",
 "a": 2002,
 "p": 12999,
 "l": "Findern",
@@ -2188,7 +2188,7 @@
 {
 "n": "Honda Civic Type R EP3",
 "m": "Honda",
-"f": "Honda Civic Type R EP3",
+"f": "Civic Type R EP3",
 "a": 2004,
 "p": 10500,
 "l": "Witney",
@@ -2202,7 +2202,7 @@
 {
 "n": "Honda Civic Type R EP3 Premier",
 "m": "Honda",
-"f": "Honda Civic Type R EP3 Premier",
+"f": "Civic Type R EP3",
 "a": 2006,
 "p": 7500,
 "l": "Rushden",
@@ -2216,7 +2216,7 @@
 {
 "n": "Honda Civic Type R EP3",
 "m": "Honda",
-"f": "Honda Civic Type R EP3",
+"f": "Civic Type R EP3",
 "a": 2003,
 "p": 4750,
 "l": "Tamworth",
@@ -2230,7 +2230,7 @@
 {
 "n": "Subaru Impreza WRX STI",
 "m": "Subaru",
-"f": "Subaru Impreza WRX STI",
+"f": "Impreza WRX 2001-06",
 "a": 2004,
 "p": 16695,
 "l": "Derby",
@@ -2248,7 +2248,7 @@
 {
 "n": "Mercedes SL65 AMG",
 "m": "Mercedes",
-"f": "Mercedes SL65 AMG",
+"f": "SL65 AMG",
 "a": 2009,
 "p": 48995,
 "l": "Birmingham",
@@ -2266,7 +2266,7 @@
 {
 "n": "Lancia Delta Integrale 16V",
 "m": "Lancia",
-"f": "Lancia Delta Integrale 16V",
+"f": "Delta Integrale",
 "a": 1990,
 "p": 35495,
 "l": "Chippenham, Wiltshire",
@@ -2284,7 +2284,7 @@
 {
 "n": "Lancia Delta Integrale 1989",
 "m": "Lancia",
-"f": "Lancia Delta Integrale 1989",
+"f": "Delta Integrale",
 "a": 1989,
 "p": 31195,
 "l": "Coalville, Leicester",
@@ -2320,7 +2320,7 @@
 {
 "n": "Nissan Pulsar GTI-R",
 "m": "Nissan",
-"f": "Nissan Pulsar GTI-R",
+"f": "Sunny GTI-R",
 "a": 1991,
 "p": 15950,
 "l": "Oxford",
@@ -2338,7 +2338,7 @@
 {
 "n": "Nissan Skyline R32 GT-R para montar",
 "m": "Nissan",
-"f": "Nissan Skyline R32 GT-R para montar",
+"f": "Skyline GT-R",
 "a": 1989,
 "p": 25100,
 "l": "Brierley Hill",
@@ -2356,7 +2356,7 @@
 {
 "n": "Peugeot 205 GTI 1.9",
 "m": "Peugeot",
-"f": "Peugeot 205 GTI 1.9",
+"f": "205 GTI",
 "a": 1987,
 "p": 6950,
 "l": "Nottingham",
@@ -2392,7 +2392,7 @@
 {
 "n": "Nissan Skyline R32 GT-R",
 "m": "Nissan",
-"f": "Nissan Skyline R32 GT-R",
+"f": "Skyline GT-R",
 "a": 1991,
 "p": 41450,
 "l": "Leamington Spa",
@@ -2476,7 +2476,7 @@
 {
 "n": "Nissan 300ZX",
 "m": "Nissan",
-"f": "Nissan 300ZX",
+"f": "300ZX",
 "a": 1995,
 "p": 8500,
 "l": "Lichfield",
@@ -2490,7 +2490,7 @@
 {
 "n": "Nissan 300ZX T-bar",
 "m": "Nissan",
-"f": "Nissan 300ZX T-bar",
+"f": "300ZX",
 "a": 1986,
 "p": 14995,
 "l": "Dinnington",
@@ -2504,7 +2504,7 @@
 {
 "n": "Nissan GT-R R35",
 "m": "Nissan",
-"f": "Nissan GT-R R35",
+"f": "GT-R R35",
 "a": 2010,
 "p": 41450,
 "l": "Stone, Stoke-on-Trent",
@@ -2518,7 +2518,7 @@
 {
 "n": "Nissan GT-R R35 740 CV",
 "m": "Nissan",
-"f": "Nissan GT-R R35 740 CV",
+"f": "GT-R R35",
 "a": 2009,
 "p": 42000,
 "l": "Birmingham",
@@ -2560,7 +2560,7 @@
 {
 "n": "Peugeot 205 1990",
 "m": "Peugeot",
-"f": "Peugeot 205 1990",
+"f": "205 GTI",
 "a": 1990,
 "p": 23750,
 "l": "Leicester",
@@ -2574,7 +2574,7 @@
 {
 "n": "Peugeot 205 1989",
 "m": "Peugeot",
-"f": "Peugeot 205 1989",
+"f": "205 GTI",
 "a": 1989,
 "p": 25000,
 "l": "Sandycroft",
@@ -2588,7 +2588,7 @@
 {
 "n": "Peugeot 205 GTI",
 "m": "Peugeot",
-"f": "Peugeot 205 GTI",
+"f": "205 GTI",
 "a": 1988,
 "p": 12500,
 "l": "Oswestry",
@@ -2602,7 +2602,7 @@
 {
 "n": "Peugeot 106 GTI",
 "m": "Peugeot",
-"f": "Peugeot 106 GTI",
+"f": "106 GTI / S16",
 "a": 1997,
 "p": 8950,
 "l": "Stoke-on-Trent",
@@ -2630,7 +2630,7 @@
 {
 "n": "Subaru Impreza Turbo Terzo",
 "m": "Subaru",
-"f": "Subaru Impreza Turbo Terzo",
+"f": "Impreza GT / STI",
 "a": 1998,
 "p": 35000,
 "l": "Hale",
@@ -2646,7 +2646,7 @@
 {
 "n": "Subaru Impreza Type R",
 "m": "Subaru",
-"f": "Subaru Impreza Type R",
+"f": "Impreza GT / STI",
 "a": 1997,
 "p": 39995,
 "l": "Dungiven",
@@ -2662,7 +2662,7 @@
 {
 "n": "Lotus Elise S2 111S",
 "m": "Lotus",
-"f": "Lotus Elise S2 111S",
+"f": "Elise S2",
 "a": 2003,
 "p": 19995,
 "l": "North Lincolnshire",
@@ -2678,7 +2678,7 @@
 {
 "n": "Lotus Exige S2",
 "m": "Lotus",
-"f": "Lotus Exige S2",
+"f": "Exige",
 "a": 2006,
 "p": 46995,
 "l": "Bishops Stortford",
@@ -2694,7 +2694,7 @@
 {
 "n": "Lotus 2-Eleven",
 "m": "Lotus",
-"f": "Lotus 2-Eleven",
+"f": "Exige",
 "a": 2008,
 "p": 39995,
 "l": "Bishops Stortford",

@@ -458,6 +458,10 @@ def cambio_libra():
 def a_js(v):
     return json.dumps(v, ensure_ascii=False, separators=(",", ":"))[1:-1].replace("<", "\\u003c").replace("\u2028", " ").replace("\u2029", " ")
 
+def BUSQUEDA():
+    """Resumen de la última búsqueda automática, para la línea de arriba de la web."""
+    f = AQUI / "busqueda.json"; return f.read_text(encoding="utf-8") if f.exists() else "null"
+
 def montar_uk(coches, mano, hoy):
     v = {c["u"]: c for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))
          if c["d"] >= (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat() or ESTADO.get(c["u"], {}).get("e") == "vivo"}
@@ -477,8 +481,8 @@ def montar_uk(coches, mano, hoy):
     est = "\n".join(re.findall(r"<style>.*?</style>", t[t.index('<main'):], re.S))
     s = (AQUI / "plantilla_uk.html").read_text(encoding="utf-8")
     for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
-                 "@@MOTOR@@": t[t.index("const NUEVO="):t.index("const MOT=")] + t[t.index("const numeros="):t.index("const analiza=")],
-                 "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
+                 "@@MOTOR@@": t[t.index("const NUEVO="):t.index("const MOT=")] + re.search(r"^const PAP=.*$", t, re.M)[0] + "\n" + re.search(r"^const ran=.*?;$", t, re.M)[0] + "\n" + t[t.index("const numeros="):t.index("const BAN=")],
+                 "@@BUSQUEDA@@": BUSQUEDA(), "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
     g = (AQUI / "plantilla_garaje.html").read_text(encoding="utf-8")
@@ -512,7 +516,7 @@ def montar(coches, hoy, mano=()):
             pais = next((p for p in PAIS.values() if norm(p) in norm(x["l"])), "España")
             todos.append(dict(n=x["n"], m=x["m"], f=x["f"], a=x["a"], k=x["d"], p=x["p"], o="", c=pais, l=x["l"], d=x["dia"], t=x["t"], u=x["u"], v=0, r=0, i=x["i"]))
     js = a_js(todos)
-    t = (AQUI / "plantilla.html").read_text(encoding="utf-8").replace("@@HOY@@", hoy).replace("@@DATOS@@", js)
+    t = (AQUI / "plantilla.html").read_text(encoding="utf-8").replace("@@HOY@@", hoy).replace("@@DATOS@@", js).replace("@@BUSQUEDA@@", BUSQUEDA())
     (AQUI / "web").mkdir(exist_ok=True); (AQUI / "web" / "index.html").write_text(t, encoding="utf-8")
     print(f"{len(coches)} coches nuevos, {sum(1 for c in coches if c.get('i'))} con foto, {len(viejos)} guardados de otros portales")
 
