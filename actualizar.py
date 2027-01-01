@@ -504,6 +504,9 @@ def montar_otras(hoy):
     lim = (date.fromisoformat(hoy) - timedelta(days=12)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
     for v, n in ((GANGAS, "gangas.json"), (MOTOS, "motos.json")):
         v[:] = [{k: x for k, x in c.items() if k not in ("gr", "id", "h", "no", "rt", "q")} for c in con_foto(lee(n)) if not any(x in c["u"] for x in fuera) and c["d"] >= lim and (ESTADO.get(c["u"]) or {}).get("e") != "fuera"]
+    for c in GANGAS:
+        for k in ("n", "f"): c[k] = re.sub(r"\b(\d{3}) (\1\w+)", r"\2", c[k])
+        c["t"] = c["t"].replace("averiado. no dice", "averiado, no dice")
     i = AQUI / "gangas_info.json"; (AQUI / "web").mkdir(exist_ok=True)
     comun = [('<a href="./" aria-current="page">', '<a href="./">'), ("He analizado @@ANALIZADOS@@ coches de @@FAMILIASN@@ modelos. ", ""), ("@@HOY@@", hoy), ("E={...BASE,ord:E.ord}", "E={...BASE,ord:E.ord}")]
     if GANGAS:

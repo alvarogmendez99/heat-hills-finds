@@ -113,6 +113,7 @@ def nombre(x):
     m = x["mt"] or (re.search(r"\b\d[.,]\d ?(?:TDI|TSI|TFSI|FSI|HDI|BlueHDi|dCi|TCe|CDTI|CRDi|T-GDI|GDI|JTDm?|Multijet|MJT|TDCi|EcoBoost|EcoBlue|PureTech|D-4D|CDI|VTi|THP|T-Jet|TwinAir|VVT-i)\b", x["x"], re.I) or [""])[0].replace(",", ".")
     if not m and x["cc"] and not re.search(r"\d{2,3}", x["mo"]): m = f'{x["cc"] / 1000:.1f}' + (" diésel" if x["fu"] == "d" else "")
     m = "" if m.lower() in x["mo"].lower() else m
+    if m.lower().startswith(x["mo"].lower()): return f'{x["ma"]} {m}'      # «420» y «420d»
     return f'{x["ma"]} {x["mo"]} {m}'.strip()
 
 def cuentas(x, es, arreglo):
@@ -134,7 +135,7 @@ def evalua(x, M, E):
     n = nombre(x); w = mercado.parecidos([y[:4] for y in E.get("|".join(grupo(x).split("|")[:3]), [])], x["a"], x["k"], x["cv"])
     t = [f'{x["cv"]} CV', COMB[x["fu"]][0]] + (["automático"] if x["au"] else []) + (["vende un particular"] if x["pt"] else [])
     fi = dict(n=nuevo(x, es), t=tipo(x), iv=circulacion(x), m=n.replace(f'{x["ma"]} ', "", 1) + f', {COMB[x["fu"]][0]}'); fi.update(d=1) if x["fu"] in "d3" else fi.update(e=1) if x["fu"] == "e" else None
-    r = dict(n=n, m=x["ma"], f=f'{n} {x["cv"]} CV {x["a"]}', a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY.isoformat(), t=", ".join(t) + (f'. {av}. Arreglo estimado: {arr:,} €'.replace(",", ".") if av else ""), u=x.get("u") or f'https://www.autoscout24.de/angebote/{x["sm"]}-{x["id"]}', v=2, r=0, i=x["i"], q=HOY.isoformat(), es=es, fi=fi, gr=grupo(x), id=x["id"], h=AHORA.isoformat(timespec="minutes"), rt=round(100 * m / c))
+    r = dict(n=n, m=x["ma"], f=f'{n} {x["cv"]} CV {x["a"]}', a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY.isoformat(), t=", ".join(t) + (f". {av}. Arreglo estimado: {f'{arr:,}'.replace(',', '.')} €" if av else ""), u=x.get("u") or f'https://www.autoscout24.de/angebote/{x["sm"]}-{x["id"]}', v=2, r=0, i=x["i"], q=HOY.isoformat(), es=es, fi=fi, gr=grupo(x), id=x["id"], h=AHORA.isoformat(timespec="minutes"), rt=round(100 * m / c))
     if av: r["av"] = arr
     if w: r["g"] = round(mercado.pct(w, .5))
     r.update({y: x[y] for y in ("wa", "tl", "vd") if x.get(y)}); return r
