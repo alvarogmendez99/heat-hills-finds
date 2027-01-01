@@ -6,14 +6,14 @@ AQUI = Path(__file__).parent; F = json.loads((AQUI / ".tarjetas.json").read_text
 if SOLO: F = [f for f in F if f["id"] in SOLO.split(",")]
 HTML = """<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@500;700&family=Share+Tech+Mono&display=block"><style>
 *{box-sizing:border-box;margin:0}body{width:1200px;height:900px;background:#0c0c0c;color:#fff;font:500 44px/1.1 "Barlow Semi Condensed",Arial Narrow,Arial,sans-serif;overflow:hidden;position:relative}
-#f{position:absolute;inset:0 0 auto;height:440px;background:repeating-linear-gradient(135deg,#0c0c0c 0 26px,#3a3a3e 26px 29px)}#f img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+#f{position:absolute;inset:0 0 auto;height:500px;background:repeating-linear-gradient(135deg,#0c0c0c 0 26px,#3a3a3e 26px 29px)}#f img{width:100%;height:100%;object-fit:cover;object-position:50% 54%;display:block}
 #b{position:absolute;right:36px;top:34px;width:236px;height:236px;border-radius:50%;background:#d6003c;display:grid;place-content:center;text-align:center;transform:rotate(-7deg);font-size:33px;font-weight:700}#b b{font:400 72px/1 "Alfa Slab One",serif;display:block}#b.no{background:#3a3a3e}
-#t{position:absolute;left:44px;right:44px;top:396px}#m{display:inline-block;background:#0c0c0c;padding:12px 20px 0;margin-left:-20px;font:400 46px/1 "Alfa Slab One",serif;color:#f4ee00;text-transform:uppercase}
+#t{position:absolute;left:44px;right:44px;top:454px}#m{display:inline-block;background:#0c0c0c;padding:12px 20px 0;margin-left:-20px;font:400 46px/1 "Alfa Slab One",serif;color:#f4ee00;text-transform:uppercase}
 #n{font:400 96px/1 "Alfa Slab One",serif;color:#f4ee00;text-transform:uppercase;white-space:nowrap;transform-origin:0 50%;width:max-content}
-#k{display:flex;align-items:center;gap:30px;margin-top:20px;white-space:nowrap}#k i{font:400 47px/1 "Share Tech Mono",monospace;text-transform:uppercase;background:#d6003c;padding:13px 22px 13px 44px;margin-left:-44px;transform:rotate(-1.500deg)}#k b{font:400 66px/1 "Alfa Slab One",serif}
-#l{margin-top:16px;color:#c9c9ce;font-size:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#c{position:absolute;left:0;right:0;bottom:0;height:172px;border-top:5px solid #fff;display:grid;grid-template-columns:1fr 1fr 1.18fr;align-items:stretch}#c div{padding:24px 0 0 44px;font-size:39px;color:#c9c9ce}#c b{display:block;color:#fff;font-size:68px;line-height:1.08;font-weight:700;white-space:nowrap}
-#c .q{background:#f4ee00;color:#0c0c0c;padding-left:34px}#c .q b{color:#0c0c0c;font-size:76px}#c .q.no{background:#d6003c;color:#fff}#c .q.no b{color:#fff}#c .una{grid-column:1/-1;font-size:46px;padding-top:54px}#c .avi{grid-column:1/-1;background:#d6003c;color:#fff;font-weight:700}
+#k{display:flex;align-items:center;gap:30px;margin-top:16px;white-space:nowrap}#k i{font:400 47px/1 "Share Tech Mono",monospace;text-transform:uppercase;background:#d6003c;padding:13px 22px 13px 44px;margin-left:-44px;transform:rotate(-1.500deg)}#k b{font:400 66px/1 "Alfa Slab One",serif}
+#l{margin-top:12px;color:#c9c9ce;font-size:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#c{position:absolute;left:0;right:0;bottom:0;height:146px;border-top:5px solid #fff;display:grid;grid-template-columns:1fr 1fr 1.18fr;align-items:stretch}#c div{padding:12px 0 0 44px;font-size:37px;color:#c9c9ce}#c b{display:block;color:#fff;font-size:68px;line-height:1.08;font-weight:700;white-space:nowrap}
+#c .q{background:#f4ee00;color:#0c0c0c;padding-left:34px}#c .q b{color:#0c0c0c;font-size:76px}#c .q.no{background:#d6003c;color:#fff}#c .q.no b{color:#fff}#c .una{grid-column:1/-1;font-size:46px;padding-top:42px}#c .avi{grid-column:1/-1;background:#d6003c;color:#fff;font-weight:700}
 #s{position:absolute;left:36px;top:34px;background:#f4ee00;color:#0c0c0c;font-weight:700;font-size:46px;padding:14px 22px}[hidden]{display:none!important}
 </style><div id="f"></div><div id="b"></div><div id="s" hidden>Precio sospechoso</div><div id="t"><div id="m"></div><div id="n"></div><div id="k"><i></i><b></b></div><div id="l"></div></div><div id="c"></div>"""
 PINTA = """async f=>{const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),V=f.V,mil=n=>String(Math.abs(n)).replace(/\\B(?=(\\d{3})+$)/g,'.');
@@ -33,7 +33,7 @@ async def main():
             while not cola.empty() and time.time() - t0 < 420:
                 f = cola.get_nowait(); h = AQUI / "web" / "c" / f"{f['id']}.html"
                 try:
-                    hechas[1] += await g.evaluate(PINTA, f); await g.screenshot(path=str(h.with_suffix(".jpg")), type="jpeg", quality=80)
+                    ok = await g.evaluate(PINTA, f); hechas[1] += ok; await g.screenshot(path=str(h.with_suffix(".jpg")), type="jpeg", quality=80)
                     s = h.read_text(encoding="utf-8"); a = s.index('<meta property="og:image" content="'); b = s.index(">", a) + 1; url = f"https://alvarogmendez99.github.io/heat-hills-finds/c/{f['id']}.jpg?v={VER}"
                     h.write_text(s[:a] + f'<meta property="og:image" content="{url}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="900">' + s[b:], encoding="utf-8"); hechas[0] += 1
                 except Exception as x: print("Sin tarjeta", f["id"], str(x)[:120])
