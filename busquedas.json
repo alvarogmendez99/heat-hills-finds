@@ -1,0 +1,582 @@
+{
+ "europa": [
+  {
+   "id": "golf-gti",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/volkswagen/golf-gti?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2017&kmto=170000",
+   "a": [
+    2013,
+    2017
+   ],
+   "km": 170000,
+   "cv": [
+    218,
+    232
+   ],
+   "n": [
+    [
+     "perf",
+     "Volkswagen Golf 7 GTI Performance"
+    ],
+    [
+     ".",
+     "Volkswagen Golf 7 GTI"
+    ]
+   ],
+   "f": "Golf 7 GTI",
+   "slug": "volkswagen-golf-gti-benzin",
+   "no": "clubsport",
+   "probada": true
+  },
+  {
+   "id": "mini-f56",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/mini/cooper-s?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2014&fregto=2018&kmto=130000",
+   "a": [
+    2014,
+    2018
+   ],
+   "km": 130000,
+   "cv": [
+    190,
+    194
+   ],
+   "n": [
+    [
+     ".",
+     "MINI Cooper S F56"
+    ]
+   ],
+   "f": "MINI F56",
+   "slug": "mini-cooper-s-benzin",
+   "no": "cabrio|countryman|clubman|paceman|coup",
+   "probada": true
+  },
+  {
+   "id": "i30n",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/hyundai/i30?version0=N%20Performance&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2017&fregto=2021&kmto=150000&powerfrom=180&powerto=210&powertype=kw",
+   "a": [
+    2017,
+    2021
+   ],
+   "km": 150000,
+   "cv": [
+    270,
+    282
+   ],
+   "n": [
+    [
+     "fastback",
+     "Hyundai i30 N Fastback"
+    ],
+    [
+     ".",
+     "Hyundai i30 N Performance"
+    ]
+   ],
+   "f": "i30 N",
+   "slug": "hyundai-i30-n-performance-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "focus-st",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/ford/focus?version0=ST&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2018&kmto=170000&powerfrom=180&powerto=190&powertype=kw",
+   "a": [
+    2012,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    248,
+    252
+   ],
+   "n": [
+    [
+     "turnier|wagon|break|clipper|\\bsw\\b|kombi",
+     "Ford Focus ST 250 familiar"
+    ],
+    [
+     ".",
+     "Ford Focus ST 250"
+    ]
+   ],
+   "f": "Focus ST",
+   "slug": "ford-focus-st-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "m135i",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/bmw/135?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2016&kmto=170000",
+   "a": [
+    2012,
+    2016
+   ],
+   "km": 170000,
+   "cv": [
+    300,
+    330
+   ],
+   "n": [
+    [
+     "m135",
+     "BMW M135i F20"
+    ]
+   ],
+   "f": "M135i",
+   "slug": "bmw-m135i-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "350z",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/nissan/350z?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2003&fregto=2009&kmto=200000",
+   "a": [
+    2003,
+    2009
+   ],
+   "km": 200000,
+   "cv": [
+    276,
+    315
+   ],
+   "n": [
+    [
+     "roadster|cabrio",
+     "Nissan 350Z Roadster"
+    ],
+    [
+     ".",
+     "Nissan 350Z"
+    ]
+   ],
+   "f": "350Z",
+   "slug": "nissan-350z-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "z4",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/bmw/z4?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2003&fregto=2008&kmto=200000&powerfrom=130&powerto=200&powertype=kw",
+   "a": [
+    2003,
+    2008
+   ],
+   "km": 200000,
+   "cv": [
+    175,
+    266
+   ],
+   "n": [
+    [
+     "3\\.0 ?i(?!s)|3\\.0ia",
+     "BMW Z4 3.0i"
+    ],
+    [
+     "2\\.5 ?s?i",
+     "BMW Z4 2.5i"
+    ]
+   ],
+   "f": "BMW Z4 E85",
+   "slug": "bmw-z4-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "tt-225",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/audi/tt?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1999&fregto=2006&kmto=190000&powerfrom=164&powerto=168&powertype=kw",
+   "a": [
+    1999,
+    2006
+   ],
+   "km": 190000,
+   "cv": [
+    220,
+    228
+   ],
+   "n": [
+    [
+     ".",
+     "Audi TT 1.8T quattro 225"
+    ]
+   ],
+   "f": "Audi TT 8N",
+   "slug": "audi-tt-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "mini-r53",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/mini/cooper-s?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2002&fregto=2006&kmto=170000",
+   "a": [
+    2002,
+    2006
+   ],
+   "km": 170000,
+   "cv": [
+    160,
+    215
+   ],
+   "n": [
+    [
+     ".",
+     "MINI Cooper S R53"
+    ]
+   ],
+   "f": "MINI R53",
+   "slug": "mini-cooper-s-benzin",
+   "no": "cabrio|cabriolet",
+   "probada": true
+  },
+  {
+   "id": "mx5-nc",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/mazda/mx-5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2005&fregto=2014&kmto=150000&powerfrom=117&powerto=126&powertype=kw",
+   "a": [
+    2005,
+    2014
+   ],
+   "km": 150000,
+   "cv": [
+    158,
+    172
+   ],
+   "n": [
+    [
+     ".",
+     "Mazda MX-5 NC 2.0"
+    ]
+   ],
+   "f": "MX-5 NC",
+   "slug": "mazda-mx-5-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "clio-rs",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/renault/clio?version0=RS&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2000&fregto=2012&kmto=170000&powerfrom=124&powerto=152&powertype=kw",
+   "a": [
+    2000,
+    2012
+   ],
+   "km": 170000,
+   "cv": [
+    165,
+    206
+   ],
+   "n": [
+    [
+     "iii|\\b3\\b|20[03]|197|gordini",
+     "Renault Clio RS 200"
+    ],
+    [
+     "\\b182",
+     "Renault Clio RS 182"
+    ],
+    [
+     ".",
+     "Renault Clio RS 172"
+    ]
+   ],
+   "f": "Clio RS",
+   "slug": "renault-clio-rs-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "a45",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/a-45-amg?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=150000",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    355,
+    385
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes A 45 AMG"
+    ]
+   ],
+   "f": "A 45 AMG",
+   "slug": "mercedes-benz-a-45-amg-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "golf-r",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/volkswagen/golf-r?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2017&kmto=170000",
+   "a": [
+    2013,
+    2017
+   ],
+   "km": 170000,
+   "cv": [
+    295,
+    312
+   ],
+   "n": [
+    [
+     ".",
+     "Volkswagen Golf 7 R"
+    ]
+   ],
+   "f": "Golf 7 R",
+   "slug": "volkswagen-golf-r-benzin",
+   "no": "variant|sportscombi",
+   "probada": false
+  },
+  {
+   "id": "s3",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/audi/s3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2017&kmto=170000",
+   "a": [
+    2013,
+    2017
+   ],
+   "km": 170000,
+   "cv": [
+    295,
+    312
+   ],
+   "n": [
+    [
+     ".",
+     "Audi S3 8V"
+    ]
+   ],
+   "f": "Audi S3 8V",
+   "slug": "audi-s3-benzin",
+   "no": "cabrio",
+   "probada": false
+  },
+  {
+   "id": "fiesta-st",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/ford/fiesta?version0=ST&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2017&kmto=150000&powerfrom=132&powerto=149&powertype=kw",
+   "a": [
+    2013,
+    2017
+   ],
+   "km": 150000,
+   "cv": [
+    180,
+    202
+   ],
+   "n": [
+    [
+     ".",
+     "Ford Fiesta ST"
+    ]
+   ],
+   "f": "Fiesta ST",
+   "slug": "ford-fiesta-st-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "i20n",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/hyundai/i20?version0=N&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2021&fregto=2024&kmto=120000&powerfrom=148&powerto=153&powertype=kw",
+   "a": [
+    2021,
+    2024
+   ],
+   "km": 120000,
+   "cv": [
+    200,
+    208
+   ],
+   "n": [
+    [
+     ".",
+     "Hyundai i20 N"
+    ]
+   ],
+   "f": "i20 N",
+   "slug": "hyundai-i20-n-performance-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "astra-opc",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/opel/astra?version0=OPC&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2018&kmto=170000&powerfrom=200&powerto=212&powertype=kw",
+   "a": [
+    2012,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    275,
+    285
+   ],
+   "n": [
+    [
+     ".",
+     "Opel Astra OPC"
+    ]
+   ],
+   "f": "Astra OPC",
+   "slug": "opel-astra-opc-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "speedster",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/opel/speedster?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2001&fregto=2005&kmto=200000",
+   "a": [
+    2001,
+    2005
+   ],
+   "km": 200000,
+   "cv": [
+    140,
+    205
+   ],
+   "n": [
+    [
+     "turbo",
+     "Opel Speedster Turbo"
+    ],
+    [
+     ".",
+     "Opel Speedster 2.2"
+    ]
+   ],
+   "f": "Speedster",
+   "slug": "opel-speedster-2-2-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "boxster-987",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/porsche/boxster?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2005&fregto=2011&kmto=180000",
+   "a": [
+    2005,
+    2011
+   ],
+   "km": 180000,
+   "cv": [
+    235,
+    315
+   ],
+   "n": [
+    [
+     "\\bs\\b|3\\.[24]",
+     "Porsche Boxster 987 S"
+    ],
+    [
+     ".",
+     "Porsche Boxster 987 2.7"
+    ]
+   ],
+   "f": "Boxster 987",
+   "slug": "porsche-boxster-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "gt86",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/toyota/gt86?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2020&kmto=170000",
+   "a": [
+    2012,
+    2020
+   ],
+   "km": 170000,
+   "cv": [
+    195,
+    205
+   ],
+   "n": [
+    [
+     ".",
+     "Toyota GT86"
+    ]
+   ],
+   "f": "GT86",
+   "slug": "toyota-gt86-benzin",
+   "no": "(?!)",
+   "probada": false
+  }
+ ],
+ "uk": [
+  {
+   "id": "s2000",
+   "url": "https://www.pistonheads.com/buy/honda/s2000",
+   "probada": true
+  },
+  {
+   "id": "integra",
+   "url": "https://www.pistonheads.com/buy/honda/integra",
+   "probada": false
+  },
+  {
+   "id": "evo",
+   "url": "https://www.pistonheads.com/buy/mitsubishi/lancer-evolution",
+   "probada": false
+  },
+  {
+   "id": "impreza",
+   "url": "https://www.pistonheads.com/buy/subaru/impreza",
+   "probada": false
+  },
+  {
+   "id": "supra",
+   "url": "https://www.pistonheads.com/buy/toyota/supra",
+   "probada": false
+  },
+  {
+   "id": "rx7",
+   "url": "https://www.pistonheads.com/buy/mazda/rx-7",
+   "probada": false
+  },
+  {
+   "id": "elise",
+   "url": "https://www.pistonheads.com/buy/lotus/elise",
+   "probada": false
+  },
+  {
+   "id": "nsx",
+   "url": "https://www.pistonheads.com/buy/honda/nsx",
+   "probada": false
+  },
+  {
+   "id": "m3",
+   "url": "https://www.pistonheads.com/buy/bmw/m3",
+   "probada": false
+  },
+  {
+   "id": "skyline",
+   "url": "https://www.pistonheads.com/buy/nissan/skyline",
+   "probada": false
+  },
+  {
+   "id": "celica",
+   "url": "https://www.pistonheads.com/buy/toyota/celica",
+   "probada": false
+  },
+  {
+   "id": "integrale",
+   "url": "https://www.pistonheads.com/buy/lancia/delta",
+   "probada": false
+  }
+ ]
+}

@@ -54,3 +54,7 @@ Los coches de `guardados.json` son de otros portales y desaparecen a los 120 dí
 En la web, toca «Añadir». Se abre un formulario de GitHub (pestaña Issues). Pega el enlace y adjunta la foto.
 Si el coche ya está en la web, solo se le pone la foto. Para quitarlo, cierra el aviso.
 Solo cuentan los del dueño del repositorio y sus colaboradores (Settings > Collaborators). Los avisos son públicos.
+
+## Búsqueda de coches nuevos
+
+`busquedas.json` tiene las búsquedas, en cuatro grupos. Una tarea programada lee cada seis horas las páginas de un grupo y apunta los anuncios en un texto; `anadir.py` los filtra, añade los nuevos, baja precios y retira los que faltan dos veces seguidas. Facebook se queda fuera: no admite visitas automáticas.
