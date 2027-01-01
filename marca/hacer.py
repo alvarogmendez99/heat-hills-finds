@@ -7,17 +7,21 @@ from PIL import Image
 from scipy.ndimage import label, binary_dilation, find_objects
 from skimage.measure import find_contours, approximate_polygon
 from playwright.sync_api import sync_playwright
-M = Path(__file__).parent; R = M.parent / "raiz"; I = M.parent / "iconos"; ROJO, BLANCO, NEGRO = "#ef0037", "#ffffff", "#080808"
+M = Path(__file__).parent; R = M.parent / "raiz"; I = M.parent / "iconos"; S = 3; ROJO, BLANCO, NEGRO = "#fc053c", "#ffffff", "#080808"
+
+def abre(f):
+    """Los originales son pequeños (862 px): se amplían antes de calcar para que las curvas salgan limpias."""
+    i = Image.open(M / f).convert("RGB"); return i.resize((i.width * S, i.height * S), Image.LANCZOS)
 
 def capas(f):
-    a = np.asarray(Image.open(M / f).convert("RGB")).astype(float); todo, blanco = a[..., 0], a[..., 1].copy()
+    a = np.asarray(abre(f)).astype(float); todo, blanco = a[..., 0], a[..., 1].copy()
     l, n = label(blanco > 127)                       # restos blancos de 1-3 px pegados a la barra: son ruido del recorte, no logo
     for k, s in enumerate(find_objects(l), 1):
         if s[0].stop - s[0].start < 12 or (l[s] == k).sum() < 400: blanco[s][l[s] == k] = 0
     l, n = label(a[..., 0] - a[..., 1] > 120); t = np.bincount(l.ravel()); rojo = (t[l] > 400) & (l > 0)
     return todo, blanco, np.where(binary_dilation(rojo, iterations=3), todo, 0)      # el rojo solo asoma bajo el blanco donde se tocan
 
-def camino(campo, nivel=127, tol=.7):
+def camino(campo, nivel=127, tol=1):
     d = ""
     for c in find_contours(np.pad(campo, 1), nivel):
         if len(c) < 24: continue
@@ -41,11 +45,10 @@ if __name__ == "__main__":
     t, b, r = capas("heat-hills-corto-nocturno.png"); c = caja(t); corto = dibujo(t, b, r); ys, xs = np.where(t > 127)
     radio = np.hypot(xs - (c[0] + c[2]) / 2, ys - (c[1] + c[3]) / 2).max() / (c[2] - c[0]); print("corto", c, "radio/ancho", round(radio, 3))
     seguro = .4 / radio * .97                        # Android garantiza un círculo del 80 %: todo el logo cabe dentro
-    # Pestaña: la H con su cruz, recortada del logo corto. La barra se corta con su misma inclinación
-    l, _ = label(b > 127); h = l == l[690, 480]; yy, xx = np.mgrid[:t.shape[0], :t.shape[1]]
-    roja = (t > 127) & (b <= 127); l2, _ = label(roja); cruz = (l2 == l2[510, 300]) & (xx < 655 - (yy - 480) * .17)
-    zona = lambda m: np.where(binary_dilation(m, iterations=2), 1, 0); tt = t * np.maximum(zona(cruz) * (xx < 655 - (yy - 480) * .17), zona(h)); tt[(~binary_dilation(h, iterations=2)) & ~binary_dilation(cruz, iterations=2)] = 0
-    bb = b * zona(h); ch = caja(tt); hache = dibujo(tt, bb, np.where(tt > 0, r, 0) * (xx < 655 - (yy - 480) * .17)); print("H", ch)
+    # Pestaña: la H con su cruz, recortada del logo corto. La barra se corta un poco pasada la cruz
+    l, _ = label(b > 127); h = l == l[200 * S, 200 * S]; yy, xx = np.mgrid[:t.shape[0], :t.shape[1]]; corte = xx < 327 * S
+    l2, _ = label((t > 127) & (b <= 127) & corte); cruz = l2 == l2[80 * S, 283 * S]; cerca = lambda m: binary_dilation(m, iterations=2)
+    tt = t * (cerca(h) | cerca(cruz) & corte); hache = dibujo(tt, b * cerca(h), r * (cerca(cruz) & corte)); ch = caja(tt); print("H", ch)
     (R / "favicon.svg").write_text(cuadrado(hache, ch, .8, .16))
     with sync_playwright() as p:
         n = p.chromium.launch()
@@ -59,6 +62,6 @@ if __name__ == "__main__":
             png(cuadrado(corto, c, an), lado).convert("RGB").save(R / f, optimize=True)
         # Fidelidad: cuánto coincide el calco con el original
         for f, s in (("heat-hills-corto-nocturno.png", corto), ("heat-hills-largo-nocturno.png", dibujo(*capas("heat-hills-largo-nocturno.png")))):
-            o = Image.open(M / f).convert("RGB"); g = n.new_page(viewport={"width": o.width, "height": o.height}); g.set_content(f'<style>*{{margin:0}}body{{background:{NEGRO}}}svg{{display:block}}</style><svg width="{o.width}" height="{o.height}">{s}</svg>')
+            o = abre(f); g = n.new_page(viewport={"width": o.width, "height": o.height}); g.set_content(f'<style>*{{margin:0}}body{{background:{NEGRO}}}svg{{display:block}}</style><svg width="{o.width}" height="{o.height}">{s}</svg>')
             r = np.asarray(Image.open(io.BytesIO(g.screenshot())).convert("RGB")).astype(int); o = np.asarray(o).astype(int)
             for k, q in (("rojo", lambda a: (a[..., 0] > 127) & (a[..., 1] < 127)), ("blanco", lambda a: a[..., 1] > 127)): x, y = q(o), q(r); print(f, k, f"coincide {(x & y).sum() / (x | y).sum():.4f}")
