@@ -9,10 +9,10 @@ import json, os, re, sys, time, urllib.error, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-import anadir
+import anadir, mercado
 from actualizar import clasifica, siniestrado
 from comprobar import AGENTE, PAUSA, leer
-AQUI = Path(__file__).resolve().parent; PAGINAS = 3; HORAS = .33; POR_PASADA = (5, 3)     # búsquedas de Europa y de UK en cada pasada
+AQUI = Path(__file__).resolve().parent; PAGINAS = 3; HORAS = .33; POR_PASADA = (9, 3); DIAS_ES = 4; TOPE_S = 2100     # búsquedas de Europa y de UK en cada pasada
 
 class Normas:
     """robots.txt como lo define la RFC 9309: gana la regla más larga. El de Python confunde «/lst/?» con «/lst/»."""
@@ -52,11 +52,12 @@ def coche(x):
     v, tr, lu = x["vehicle"], x.get("tracking") or {}, x.get("location") or {}
     t = " ".join(str(y) for y in (v.get("make"), v.get("model"), v.get("modelVersionInput")) if y)
     cv = next((re.search(r"(\d+)\s*(PS|CV|ch|pk)", d.get("data", ""), re.I) for d in x.get("vehicleDetails", []) if re.search(r"\d\s*(PS|CV|ch|pk)", d.get("data", ""), re.I)), None)
-    fecha = re.search(r"(\d{4})$", str(tr.get("firstRegistration") or "")); pais = anadir.PAIS.get(lu.get("countryCode"))
+    fecha = re.search(r"(\d{4})$", str(tr.get("firstRegistration") or "")); pais = "España" if lu.get("countryCode") == "ES" else anadir.PAIS.get(lu.get("countryCode"))
     num = lambda k: int(re.sub(r"\D", "", str(tr.get(k) or "")) or 0)
     if not fecha or not pais or not num("price"): return None
     f = next((re.sub(r"\.jpg/.*$", ".jpg/720x540.webp", i) for i in x.get("images") or [] if "listing-images" in i), "")
     r = dict(t=t, a=int(fecha[1]), k=num("mileage"), p=num("price"), cv=int(cv[1]) if cv else 0, c=pais, l=re.split(r",| - ", lu.get("city") or "")[0].strip().title()[:30], id=x["id"], i=f)
+    if re.fullmatch(r"/angebote/[\w%.-]+", x.get("url") or "") and x["url"].endswith(x["id"]): r["u"] = "https://www.autoscout24.de" + x["url"]
     s = x.get("seller") or {}
     if s.get("type") == "Dealer" and s.get("companyName"):       # solo teléfonos de concesionarios, los que publican en el anuncio
         r["vd"] = s["companyName"][:60]
@@ -70,19 +71,32 @@ def tanda(cual, turno, n):
     B = json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))[cual]
     return B if not n else [B[(turno * n + i) % len(B)] for i in range(min(n, len(B)))]
 
+def espana(b, normas, M):
+    """Anuncios españoles del mismo modelo, repartidos por todo el listado para no quedarse solo con los baratos."""
+    hoy = datetime.now(timezone.utc).date(); m = M.get(b["id"])
+    if m and (hoy - datetime.fromisoformat(m["d"]).date()).days < DIAS_ES: return m["l"]
+    url = re.sub(r"cy=[^&]+", "cy=E", b["url"]); p = datos(url, normas); t = p.get("numberOfPages") or 1; l = list(p.get("listings") or [])
+    for n in sorted({round(1 + i * (t - 1) / 4) for i in range(1, 5)} - {1}): l += datos(url + f"&page={n}", normas).get("listings") or []
+    v = {(x["a"], x["k"], x["p"], x["cv"]) for x in map(coche, l) if x and x["k"] > 1000 and x["p"] > 1500 and b["a"][0] <= x["a"] <= b["a"][1] and not anadir.MAL.search(x["t"])}
+    M[b["id"]] = {"d": hoy.isoformat(), "n": p.get("numberOfResults") or 0, "l": sorted(v)}; mercado.F.write_text(json.dumps(M, separators=(",", ":")), encoding="utf-8"); return M[b["id"]]["l"]
+
 def europa(fallos, B):
-    fuera = {}
+    fuera = {}; M = mercado.carga(); t0 = time.time()
     try: normas = Normas("www.autoscout24.de")
     except Exception as e: fallos.append(f"AutoScout24: {e}"); return fuera
     for b in B:
-        l = []; seguido = 0
+        l = []; seguido = 0; url = b["url"]
+        if time.time() - t0 > TOPE_S: fallos.append("sin tiempo para todas"); break
         try:
+            if b.get("ficha"):      # sin los que cuestan menos de la mitad que en España: casi siempre son averiados o falsos
+                es = espana(b, normas, M)
+                if len(es) >= mercado.MIN: url += f"&pricefrom={int(mercado.pct([x[2] for x in es], .1) * .45 / 500) * 500}"
             for n in range(1, PAGINAS + 1):
-                p = datos(b["url"] + (f"&page={n}" if n > 1 else ""), normas); l += [y for y in map(coche, p.get("listings") or []) if y]
+                p = datos(url + (f"&page={n}" if n > 1 else ""), normas); l += [y for y in map(coche, p.get("listings") or []) if y]
                 if n >= (p.get("numberOfPages") or 1): break
             # El mismo listado con el filtro del portal «Rechtslenker»: esos no entran, y si ya estaban, salen
-            malos = set(); total = p.get("numberOfResults") or 0
-            for n in (1, 2, 3):
+            malos = set(); total = p.get("numberOfResults") or 0; print(f"{b['id']}: {total} en Europa, {len(l)} leídos" + (f", {M[b['id']]['n']} en España" if b.get("ficha") else ""))
+            for n in () if b.get("ficha") else (1, 2, 3):
                 q = datos(b["url"] + "&eq=48" + (f"&page={n}" if n > 1 else ""), normas)
                 if (q.get("numberOfResults") or 0) >= max(total, 1): break      # el filtro no ha hecho nada: no me fío
                 malos |= {x["id"] for x in q.get("listings") or []}
@@ -91,7 +105,7 @@ def europa(fallos, B):
         except Cerrado as e: fallos.append(f"AutoScout24: {e}"); break
         except Exception as e:
             fallos.append(f"{b['id']}: {type(e).__name__} {str(e)[:80]}"); seguido += 1
-            if len(fallos) > 6: break
+            if len(fallos) > 12: break
     return fuera
 
 ROMANO = re.compile(r"\b(?:evo(?:lution)?) ?(viii|vii|vi|v|ix|x|iv|iii|ii|i|[1-9]|10)\b", re.I); DIG = dict(zip("1 2 3 4 5 6 7 8 9 10".split(), "I II III IV V VI VII VIII IX X".split()))

@@ -9,6 +9,7 @@ Honda S2000 | 2006 | 70000 | 19999 | Peterborough | https://www.pistonheads.com/
 import json, re, statistics, sys
 from datetime import date, timedelta
 from pathlib import Path
+import mercado
 AQUI = Path(__file__).parent; HOY = date.today().isoformat()
 PAIS = {"DE": "Alemania", "NL": "Países Bajos", "BE": "Bélgica", "FR": "Francia", "IT": "Italia", "AT": "Austria", "LU": "Luxemburgo"}
 MAL = re.compile(r"schaden|defekt|bastler|unfall|ersatzteil|ausschlacht|schade|accident|sinistr|en panne|\bhs\b|ricambi|incidentat|rechtslenker|\brhd\b|volante a destra|motorprobleem|projekt|lees tekst|ohne t[uü]v|export only", re.I)
@@ -72,8 +73,9 @@ def mete(fuera, derecha=()):
                 c["p"] = x["p"] or c["p"]; c["d"] = HOY; c["i"] = x["i"] or c["i"]; c.update({y: x[y] for y in ("wa", "tl", "vd") if x.get(y)}); continue
             if not n or not x["c"] or not 1500 <= x["p"] <= b.get("pmax", 40000) or not 1000 < x["k"] < 250000: continue
             t = ", ".join([f"{x['cv']} CV"] + [v for pat, v in DETALLE if re.search(pat, x["t"], re.I)])
-            if x["p"] < .62 * statistics.median(grupos[n]): t += ". Precio sospechoso, mucho más bajo que los demás: puede ser una estafa. No pagues señal sin verlo"
-            c = dict(n=n, m=n.split()[0], f=b.get("fs", {}).get(n, b["f"]), a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY, t=t, u=f"https://www.autoscout24.de/angebote/{b['slug']}-{x['id']}", v=2, r=0, i=x["i"], q=HOY); c.update({y: x[y] for y in ("wa", "tl", "vd") if x.get(y)})
+            ref = mercado.parecidos([[y["a"], y["k"], y["p"], y["cv"]] for y in r["l"]], x["a"], x["k"], x["cv"]) if b.get("ficha") else grupos[n]
+            if ref and x["p"] < .62 * statistics.median(ref): t += ". Precio sospechoso, mucho más bajo que los demás: puede ser una estafa. No pagues señal sin verlo"
+            c = dict(n=n, m=n.split()[0], f=b.get("fs", {}).get(n, b["f"]), a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY, t=t, u=x.get("u") or f"https://www.autoscout24.de/angebote/{b['slug']}-{x['id']}", v=2, r=0, i=x["i"], q=HOY); c.update({y: x[y] for y in ("wa", "tl", "vd") if x.get(y)})
             if clave(c) in ya: continue
             ya.add(clave(c)); d.append(c); por[x["id"]] = c; nuevos.append(c); cuenta["nuevos"] += 1
         # Página entera y por precio: si uno más barato que el último no sale dos veces seguidas, se ha vendido

@@ -4,6 +4,7 @@ Usa la API oficial de eBay (Browse). Solo necesita Python, sin instalar nada."""
 import subprocess, base64, email, email.policy, html, imaplib, json, os, re, statistics, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import date, timedelta
 from html.parser import HTMLParser
+import mercado
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -462,6 +463,32 @@ def BUSQUEDA():
     """Resumen de la última búsqueda automática, para la línea de arriba de la web."""
     f = AQUI / "busqueda.json"; return f.read_text(encoding="utf-8") if f.exists() else "null"
 
+ALIAS = {"Focus ST": "Focus ST 250", "M135i": "M135i F20", "MINI F56": "MINI F56 S", "MINI R53": "Mini Cooper S R53", "Speedster": "Opel Speedster", "Celica GT-Four": "Celica turbo 4WD", "Impreza WRX 2001-07": "Impreza WRX 2001-06"}
+def familia(c):
+    """Las búsquedas automáticas llamaban a algunas familias de otra forma y se quedaban sin sus datos."""
+    c["f"] = ALIAS.get(c["f"], c["f"])
+    c["m"] = "Land Rover" if c["n"].startswith(("Range Rover", "Land Rover")) else "Alfa Romeo" if c["n"].startswith("Alfa Romeo") else c["m"]
+    if c["f"] == "Clio RS": c["f"] = "Clio RS 197/200" if re.search(r"197|200", c["n"]) else "Clio RS 172/182"
+
+FICHAS = {b["f"]: {**b["ficha"], "id": b["id"]} for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"] if b.get("ficha")}
+def plantilla():
+    """plantilla.html con los datos de los modelos que solo están en busquedas.json."""
+    t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); j = lambda k: "".join(f"{json.dumps(f, ensure_ascii=False)}:{json.dumps(x[k], ensure_ascii=False)}," for f, x in FICHAS.items())
+    for a, b in (("const NUEVO={", j("nuevo")), ("const CO2={", j("tipo")), ("const MOT={", j("mot")), ("const IVT={", j("iv"))): assert t.count(a) == 1, a; t = t.replace(a, a + b)
+    return t.replace("new Set([/*DIESEL*/])", "new Set(" + json.dumps([f for f, x in FICHAS.items() if x["die"]], ensure_ascii=False) + ")").replace("new Set([/*ELECTRICO*/])", "new Set(" + json.dumps([f for f, x in FICHAS.items() if x["ele"]], ensure_ascii=False) + ")")
+
+def precios(todos):
+    """Pone a cada coche de esos modelos su precio de venta en España (es) y lo que cuestan los parecidos en Europa (g)."""
+    M = mercado.carga(); eu = {}
+    for c in todos:
+        if c["f"] in FICHAS: eu.setdefault(c["f"], []).append([c["a"], c["k"], c["p"], int((re.match(r"(\d+) CV", c["t"]) or [0, 0])[1])])
+    for c in todos:
+        if c["f"] not in FICHAS: continue
+        cv = int((re.match(r"(\d+) CV", c["t"]) or [0, 0])[1]); v = mercado.parecidos((M.get(FICHAS[c["f"]]["id"]) or {}).get("l", []), c["a"], c["k"], cv)
+        if v: c["es"] = [round(mercado.pct(v, .25)), round(mercado.pct(v, .5)), len(v)]
+        v = mercado.parecidos(eu[c["f"]], c["a"], c["k"], cv)
+        if v: c["g"] = round(mercado.pct(v, .5))
+
 EUROPA = []   # lo que sale en Europa, para la ficha del garage
 
 def montar_uk(coches, mano, hoy):
@@ -474,7 +501,7 @@ def montar_uk(coches, mano, hoy):
         elif x["uk"] and x["n"]:
             v[x["u"]] = {**{k: x[k] for k in "nmfapltui"}, "d": x["dia"], "mi": x["d"], "s": "Añadido a mano"}
     v = {u: c for u, c in v.items() if not siniestrado(c) and vigente(c, hoy)}
-    t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); fx, real = cambio_libra()
+    t = plantilla(); fx, real = cambio_libra()
     cab = t[:t.index('<div id="bus">')].replace('<a href="./" aria-current="page">', '<a href="./">').replace('<a href="uk.html">', '<a href="uk.html" aria-current="page">')
     cab = cab.replace("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Finds UK</title>").replace("en la Europa continental", "en Reino Unido")
     for a, b in (('content="Heat Hills Club | Finds"', 'content="Heat Hills Club | Finds UK"'), ("Clásicos, JDM y coches de rally en venta en Europa, con lo que cuesta traerlos y el margen que dejan.", "Unicornios en venta en Reino Unido: Evo, Impreza, S2000, NSX, Supra, M3, Lotus y similares."),
@@ -495,7 +522,7 @@ def montar_uk(coches, mano, hoy):
     motor += re.search(r"^const MOT=.*$", t, re.M)[0] + "\n" + re.search(r"^const NOTA=.*$", s, re.M)[0] + "\n" + corte("const PAP=", "const BAN=") + corte("const CL=", "const proy=")
     for a, b in {"@@MOTOR@@": motor, "@@HOY@@": hoy, "@@CAMBIO@@": str(fx)}.items(): assert a in g, a; g = g.replace(a, b)
     # Todos los coches conocidos, también los retirados (x), para que un coche guardado no pierda su ficha
-    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
+    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv", "es") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
     eu = {c["u"]: c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8"))}; act = {c["u"]: c for c in EUROPA}
     datos = [lin(c, 0, 0) for c in act.values()] + [lin(c, 0, 1) for u, c in eu.items() if u not in act and not siniestrado(c)]
     datos += [lin(c, 1, 0) for c in v.values()] + [lin(c, 1, 1) for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8")) if c["u"] not in v]
@@ -528,8 +555,12 @@ def montar(coches, hoy, mano=()):
         elif not x["uk"] and x["n"] and x["p"]:
             pais = next((p for p in PAIS.values() if norm(p) in norm(x["l"])), "España")
             todos.append(dict(n=x["n"], m=x["m"], f=x["f"], a=x["a"], k=x["d"], p=x["p"], o="", c=pais, l=x["l"], d=x["dia"], t=x["t"], u=x["u"], v=0, r=0, i=x["i"]))
-    js = a_js(todos); EUROPA[:] = todos
-    t = (AQUI / "plantilla.html").read_text(encoding="utf-8").replace("@@HOY@@", hoy).replace("@@DATOS@@", js).replace("@@BUSQUEDA@@", BUSQUEDA())
+    for c in todos: familia(c)
+    precios(todos); EUROPA[:] = todos
+    # De los modelos corrientes solo viajan al móvil los que pueden dejar algo, aunque sea negociando; el resto se ha mirado igual
+    sale = [c for c in todos if c["f"] not in FICHAS or c.get("es") and c["p"] * .85 + 1200 < c["es"][1] * .9]
+    js = a_js(sale); print(f"{len(todos)} analizados, {len(sale)} en la página, {sum(1 for c in todos if c.get('es'))} con precio español automático")
+    t = plantilla().replace("@@ANALIZADOS@@", str(len(todos))).replace("@@FAMILIASN@@", str(len({c["f"] for c in todos}))).replace("@@HOY@@", hoy).replace("@@DATOS@@", js).replace("@@BUSQUEDA@@", BUSQUEDA())
     (AQUI / "web").mkdir(exist_ok=True); (AQUI / "web" / "index.html").write_text(t, encoding="utf-8")
     print(f"{len(coches)} coches nuevos, {sum(1 for c in coches if c.get('i'))} con foto, {len(viejos)} guardados de otros portales")
 

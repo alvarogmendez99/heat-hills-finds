@@ -61,3 +61,7 @@ Solo cuentan los del dueño del repositorio y sus colaboradores (Settings > Coll
 
 ## Búsqueda automática
 `buscar.py` lo lanza GitHub cada 30 minutos: lee por turnos las búsquedas de `busquedas.json` en AutoScout24 y PistonHeads, añade lo nuevo, actualiza precios y retira lo que falta dos veces seguidas. Respeta robots.txt, va despacio y para si un portal lo rechaza. El resumen queda en `busqueda.json`. Facebook no se lee solo.
+
+## Modelos corrientes (Audi, BMW, Mercedes, Range Rover…)
+
+Están en `busquedas.json`, los que llevan `ficha`: valor de nuevo, tipo de matriculación, circulación y motor. Son cifras orientativas puestas a mano. Su precio de venta en España no: `buscar.py` lee cada 4 días los anuncios españoles de AutoScout24, los guarda en `mercado.json` y cada coche se compara con los de año, kilómetros y potencia parecidos (`mercado.py`; hacen falta 5). Se usa el tramo del 25 % al 50 % más barato, menos el 10 % de regateo.

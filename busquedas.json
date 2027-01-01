@@ -1,6 +1,88 @@
 {
  "europa": [
   {
+   "id": "bmw-118d",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/bmw/118?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=150000&fuel=D&powerfrom=100&powerto=112&powertype=kw",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    136,
+    152
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 118d F20"
+    ]
+   ],
+   "f": "BMW 118d F20",
+   "slug": "bmw-118-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 30000,
+    "tipo": 0.0,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel N47/B47",
+     "cadena",
+     0,
+     0,
+     2,
+     "Hasta 2014 lleva el N47: la cadena va detrás y puede costar miles. Escucha el arranque en frío. Mejor de 2015 en adelante, con el B47.",
+     700,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-120d",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/bmw/120?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2019&kmto=150000&fuel=D&powerfrom=132&powerto=142&powertype=kw",
+   "a": [
+    2013,
+    2019
+   ],
+   "km": 150000,
+   "cv": [
+    180,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 120d F20"
+    ]
+   ],
+   "f": "BMW 120d F20",
+   "slug": "bmw-120-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 33000,
+    "tipo": 0.0,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel N47/B47",
+     "cadena",
+     0,
+     0,
+     2,
+     "Hasta 2014 lleva el N47, con la cadena delicada. Mejor de 2015 en adelante. Mira EGR y filtro de partículas.",
+     700,
+     0
+    ]
+   }
+  },
+  {
    "id": "golf-gti",
    "grupo": 0,
    "url": "https://www.autoscout24.de/lst/volkswagen/golf-gti?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2017&kmto=170000",
@@ -29,6 +111,88 @@
    "probada": true
   },
   {
+   "id": "bmw-320d-f30",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/bmw/320?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2018&kmto=170000&fuel=D&powerfrom=132&powerto=142&powertype=kw",
+   "a": [
+    2012,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    180,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 320d F30"
+    ]
+   ],
+   "f": "BMW 320d F30",
+   "slug": "bmw-320-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 38000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel N47/B47",
+     "cadena",
+     0,
+     0,
+     2,
+     "Hasta 2014 lleva el N47, con la cadena delicada. Mejor de 2015 en adelante. Pide facturas de aceite y mira fugas de EGR.",
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-330d-f30",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/bmw/330?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2018&kmto=170000&fuel=D&powerfrom=183&powerto=193&powertype=kw",
+   "a": [
+    2012,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    250,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 330d F30"
+    ]
+   ],
+   "f": "BMW 330d F30",
+   "slug": "bmw-330-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 48000,
+    "tipo": 0.0475,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 diésel N57",
+     "cadena",
+     0,
+     0,
+     3,
+     "De los mejores diésel de BMW. Mira fugas de aceite, colector de admisión y el aceite de la caja automática.",
+     900,
+     0
+    ]
+   }
+  },
+  {
    "id": "mini-f56",
    "grupo": 0,
    "url": "https://www.autoscout24.de/lst/mini/cooper-s?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2014&fregto=2018&kmto=130000",
@@ -51,6 +215,88 @@
    "slug": "mini-cooper-s-benzin",
    "no": "cabrio|countryman|clubman|paceman|coup",
    "probada": true
+  },
+  {
+   "id": "bmw-335d-f30",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/bmw/335?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=170000&fuel=D&powerfrom=224&powerto=232&powertype=kw",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    305,
+    315
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 335d F30"
+    ]
+   ],
+   "f": "BMW 335d F30",
+   "slug": "bmw-335-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 55000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 biturbo diésel N57",
+     "cadena",
+     0,
+     0,
+     2,
+     "Muy buscado. Comprueba que no esté reprogramado, los turbos y la caja de transferencia del xDrive.",
+     1100,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-420d",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/bmw/420?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2019&kmto=150000&fuel=D&powerfrom=132&powerto=142&powertype=kw",
+   "a": [
+    2013,
+    2019
+   ],
+   "km": 150000,
+   "cv": [
+    180,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 420d F32"
+    ]
+   ],
+   "f": "BMW 420d F32",
+   "slug": "bmw-420-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 42000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel N47/B47",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mejor de 2015 en adelante, con el B47. Mira la EGR, el filtro de partículas y las llantas.",
+     800,
+     0
+    ]
+   }
   },
   {
    "id": "i30n",
@@ -81,6 +327,88 @@
    "probada": true
   },
   {
+   "id": "bmw-430d",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/bmw/430?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2019&kmto=160000&fuel=D&powerfrom=183&powerto=193&powertype=kw",
+   "a": [
+    2013,
+    2019
+   ],
+   "km": 160000,
+   "cv": [
+    250,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 430d F32"
+    ]
+   ],
+   "f": "BMW 430d F32",
+   "slug": "bmw-430-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 51000,
+    "tipo": 0.0475,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 diésel N57",
+     "cadena",
+     0,
+     0,
+     3,
+     "Motor muy sólido. Mira fugas de aceite y el aceite de la caja automática.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-520d-f10",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/bmw/520?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2016&kmto=180000&fuel=D&powerfrom=132&powerto=142&powertype=kw",
+   "a": [
+    2011,
+    2016
+   ],
+   "km": 180000,
+   "cv": [
+    180,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 520d F10"
+    ]
+   ],
+   "f": "BMW 520d F10",
+   "slug": "bmw-520-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 46000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel N47/B47",
+     "cadena",
+     0,
+     0,
+     2,
+     "Hasta 2014 lleva el N47, con la cadena delicada. Mira la suspensión trasera neumática en el Touring.",
+     900,
+     0
+    ]
+   }
+  },
+  {
    "id": "focus-st",
    "grupo": 0,
    "url": "https://www.autoscout24.de/lst/ford/focus?version0=ST&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2018&kmto=170000&powerfrom=180&powerto=190&powertype=kw",
@@ -109,6 +437,88 @@
    "probada": true
   },
   {
+   "id": "bmw-530d-f10",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/bmw/530?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2017&kmto=180000&fuel=D&powerfrom=178&powerto=193&powertype=kw",
+   "a": [
+    2011,
+    2017
+   ],
+   "km": 180000,
+   "cv": [
+    243,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 530d F10"
+    ]
+   ],
+   "f": "BMW 530d F10",
+   "slug": "bmw-530-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 58000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 diésel N57",
+     "cadena",
+     0,
+     0,
+     3,
+     "Motor muy sólido. Mira fugas, turbo, caja automática y, en el Touring, las balonas traseras.",
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-520d-g30",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/bmw/520?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2017&fregto=2020&kmto=160000&fuel=D&powerfrom=135&powerto=143&powertype=kw",
+   "a": [
+    2017,
+    2020
+   ],
+   "km": 160000,
+   "cv": [
+    184,
+    194
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 520d G30"
+    ]
+   ],
+   "f": "BMW 520d G30",
+   "slug": "bmw-520-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 53000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel B47",
+     "cadena",
+     0,
+     0,
+     3,
+     "Comprueba la campaña de la EGR y el historial de aceite.",
+     800,
+     0
+    ]
+   }
+  },
+  {
    "id": "m135i",
    "grupo": 0,
    "url": "https://www.autoscout24.de/lst/bmw/135?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2016&kmto=170000",
@@ -131,6 +541,88 @@
    "slug": "bmw-m135i-benzin",
    "no": "(?!)",
    "probada": false
+  },
+  {
+   "id": "bmw-x1-18d",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/bmw/x1?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2020&kmto=140000&fuel=D&powerfrom=108&powerto=112&powertype=kw",
+   "a": [
+    2015,
+    2020
+   ],
+   "km": 140000,
+   "cv": [
+    147,
+    152
+   ],
+   "n": [
+    [
+     ".",
+     "BMW X1 18d F48"
+    ]
+   ],
+   "f": "BMW X1 18d F48",
+   "slug": "bmw-x1-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 38000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel B47",
+     "cadena",
+     0,
+     0,
+     3,
+     "Comprueba la campaña de la EGR y ruidos del tren delantero.",
+     700,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-x3-20d",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/bmw/x3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2017&kmto=170000&fuel=D&powerfrom=132&powerto=142&powertype=kw",
+   "a": [
+    2011,
+    2017
+   ],
+   "km": 170000,
+   "cv": [
+    180,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "BMW X3 20d F25"
+    ]
+   ],
+   "f": "BMW X3 20d F25",
+   "slug": "bmw-x3-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 46000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel N47/B47",
+     "cadena",
+     0,
+     0,
+     2,
+     "Hasta 2014 lleva el N47, con la cadena delicada. Escucha la caja de transferencia al maniobrar.",
+     900,
+     0
+    ]
+   }
   },
   {
    "id": "350z",
@@ -161,6 +653,88 @@
    "probada": true
   },
   {
+   "id": "bmw-x5-30d-e70",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/bmw/x5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2008&fregto=2013&kmto=200000&fuel=D&powerfrom=169&powerto=184&powertype=kw",
+   "a": [
+    2008,
+    2013
+   ],
+   "km": 200000,
+   "cv": [
+    230,
+    250
+   ],
+   "n": [
+    [
+     ".",
+     "BMW X5 30d E70"
+    ]
+   ],
+   "f": "BMW X5 30d E70",
+   "slug": "bmw-x5-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 62000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 diésel M57/N57",
+     "cadena",
+     0,
+     0,
+     3,
+     "Motor duro. Gastan los bajos: brazos, balonas traseras, caja de transferencia y techo panorámico.",
+     1500,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-x5-30d-f15",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/bmw/x5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=170000&fuel=D&powerfrom=183&powerto=193&powertype=kw",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    249,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "BMW X5 30d F15"
+    ]
+   ],
+   "f": "BMW X5 30d F15",
+   "slug": "bmw-x5-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 68000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 diésel N57",
+     "cadena",
+     0,
+     0,
+     3,
+     "Mira balonas traseras, caja de transferencia, EGR y neumáticos, que son caros.",
+     1400,
+     0
+    ]
+   }
+  },
+  {
    "id": "z4",
    "grupo": 1,
    "url": "https://www.autoscout24.de/lst/bmw/z4?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2003&fregto=2008&kmto=200000&powerfrom=130&powerto=200&powertype=kw",
@@ -189,6 +763,88 @@
    "probada": true
   },
   {
+   "id": "bmw-x6-30d",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/bmw/x6?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2008&fregto=2018&kmto=180000&fuel=D&powerfrom=169&powerto=193&powertype=kw",
+   "a": [
+    2008,
+    2018
+   ],
+   "km": 180000,
+   "cv": [
+    230,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "BMW X6 30d"
+    ]
+   ],
+   "f": "BMW X6 30d",
+   "slug": "bmw-x6-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 70000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 diésel M57/N57",
+     "cadena",
+     0,
+     0,
+     3,
+     "Mira caja de transferencia, suspensión y neumáticos. Muchos llevan llantas grandes que castigan el tren.",
+     1500,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-z4-e89",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/bmw/z4?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2016&kmto=140000&fuel=B&powerfrom=132&powerto=229&powertype=kw",
+   "a": [
+    2009,
+    2016
+   ],
+   "km": 140000,
+   "cv": [
+    180,
+    310
+   ],
+   "n": [
+    [
+     ".",
+     "BMW Z4 E89"
+    ]
+   ],
+   "f": "BMW Z4 E89",
+   "slug": "bmw-z4-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 46000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "Gasolina de 4 o 6 cilindros, según versión",
+     "cadena",
+     0,
+     0,
+     2,
+     "Comprueba que el techo duro se pliega entero varias veces. En el 20i mira la cadena; en los 35i, bomba de alta presión e inyectores.",
+     1100,
+     0
+    ]
+   }
+  },
+  {
    "id": "tt-225",
    "grupo": 1,
    "url": "https://www.autoscout24.de/lst/audi/tt?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1999&fregto=2006&kmto=190000&powerfrom=164&powerto=168&powertype=kw",
@@ -211,6 +867,88 @@
    "slug": "audi-tt-benzin",
    "no": "(?!)",
    "probada": true
+  },
+  {
+   "id": "bmw-m3-e92",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/bmw/m3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2007&fregto=2013&kmto=150000&fuel=B&powerfrom=301&powerto=335&powertype=kw",
+   "a": [
+    2007,
+    2013
+   ],
+   "km": 150000,
+   "cv": [
+    410,
+    455
+   ],
+   "n": [
+    [
+     ".",
+     "BMW M3 E90/E92"
+    ]
+   ],
+   "f": "BMW M3 E90/E92",
+   "slug": "bmw-m3-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 78000,
+    "tipo": 0.16,
+    "iv": 224.0,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "4.0 V8 S65",
+     "cadena",
+     0,
+     0,
+     1,
+     "Casquillos de biela y mariposas: dos averías conocidas y caras. Pide facturas de las dos o descuéntalas.",
+     2500,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bmw-640d",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/bmw/640?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2018&kmto=160000&fuel=D&powerfrom=224&powerto=232&powertype=kw",
+   "a": [
+    2011,
+    2018
+   ],
+   "km": 160000,
+   "cv": [
+    305,
+    315
+   ],
+   "n": [
+    [
+     ".",
+     "BMW 640d F06/F12"
+    ]
+   ],
+   "f": "BMW 640d F06/F12",
+   "slug": "bmw-640-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 92000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 biturbo diésel N57",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mira turbos, fugas, electrónica y frenos. Comprueba que no esté reprogramado.",
+     1400,
+     0
+    ]
+   }
   },
   {
    "id": "mini-r53",
@@ -237,6 +975,88 @@
    "probada": true
   },
   {
+   "id": "mb-a200d",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/a-200?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=150000&fuel=D&powerfrom=98&powerto=102&powertype=kw",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    134,
+    138
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes A 200d W176"
+    ]
+   ],
+   "f": "Mercedes A 200d W176",
+   "slug": "mercedes-benz-a-200-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 32000,
+    "tipo": 0.0,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 o 1.8 diésel OM651",
+     "cadena",
+     0,
+     0,
+     2,
+     "Pide el cambio de aceite de la caja 7G-DCT. Mira inyectores y ruido de cadena en frío.",
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mb-cla220d",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/cla-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=150000&fuel=D&powerfrom=123&powerto=131&powertype=kw",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    168,
+    178
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes CLA 220d C117"
+    ]
+   ],
+   "f": "Mercedes CLA 220d C117",
+   "slug": "mercedes-benz-cla-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 39000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 diésel OM651",
+     "cadena",
+     0,
+     0,
+     2,
+     "Pide el cambio de aceite de la caja 7G-DCT. Mira inyectores y ruido de cadena en frío.",
+     800,
+     0
+    ]
+   }
+  },
+  {
    "id": "mx5-nc",
    "grupo": 1,
    "url": "https://www.autoscout24.de/lst/mazda/mx-5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2005&fregto=2014&kmto=150000&powerfrom=117&powerto=126&powertype=kw",
@@ -259,6 +1079,88 @@
    "slug": "mazda-mx-5-benzin",
    "no": "(?!)",
    "probada": true
+  },
+  {
+   "id": "mb-c220d-w204",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/c-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2014&kmto=180000&fuel=D&powerfrom=123&powerto=127&powertype=kw",
+   "a": [
+    2009,
+    2014
+   ],
+   "km": 180000,
+   "cv": [
+    168,
+    172
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes C 220 CDI W204"
+    ]
+   ],
+   "f": "Mercedes C 220 CDI W204",
+   "slug": "mercedes-benz-c-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 40000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 diésel OM651",
+     "cadena",
+     0,
+     0,
+     2,
+     "En los de 2009 a 2011 pregunta por los inyectores Delphi cambiados en garantía. Escucha la cadena en frío.",
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mb-c220d-w205",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/c-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2014&fregto=2020&kmto=160000&fuel=D&powerfrom=123&powerto=144&powertype=kw",
+   "a": [
+    2014,
+    2020
+   ],
+   "km": 160000,
+   "cv": [
+    168,
+    195
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes C 220d W205"
+    ]
+   ],
+   "f": "Mercedes C 220d W205",
+   "slug": "mercedes-benz-c-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 44000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 o 2.0 diésel OM651/OM654",
+     "cadena",
+     0,
+     0,
+     3,
+     "Comprueba el AdBlue, los sensores NOx y el aceite de la caja automática.",
+     800,
+     0
+    ]
+   }
   },
   {
    "id": "clio-rs",
@@ -293,6 +1195,88 @@
    "probada": true
   },
   {
+   "id": "mb-e220d-w212",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/e-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2010&fregto=2016&kmto=190000&fuel=D&powerfrom=123&powerto=127&powertype=kw",
+   "a": [
+    2010,
+    2016
+   ],
+   "km": 190000,
+   "cv": [
+    168,
+    172
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes E 220 CDI W212"
+    ]
+   ],
+   "f": "Mercedes E 220 CDI W212",
+   "slug": "mercedes-benz-e-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 50000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 diésel OM651",
+     "cadena",
+     0,
+     0,
+     2,
+     "Muchos han sido taxi: pide el historial completo de kilómetros. Mira inyectores y cadena.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mb-e220d-w213",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/e-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2016&fregto=2020&kmto=170000&fuel=D&powerfrom=139&powerto=146&powertype=kw",
+   "a": [
+    2016,
+    2020
+   ],
+   "km": 170000,
+   "cv": [
+    190,
+    198
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes E 220d W213"
+    ]
+   ],
+   "f": "Mercedes E 220d W213",
+   "slug": "mercedes-benz-e-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 55000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 diésel OM654",
+     "cadena",
+     0,
+     0,
+     3,
+     "Muchos han sido taxi o VTC: pide el historial de kilómetros. Mira AdBlue y sensores NOx.",
+     900,
+     0
+    ]
+   }
+  },
+  {
    "id": "a45",
    "grupo": 2,
    "url": "https://www.autoscout24.de/lst/mercedes-benz/a-45-amg?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=150000",
@@ -315,6 +1299,88 @@
    "slug": "mercedes-benz-a-45-amg-benzin",
    "no": "(?!)",
    "probada": true
+  },
+  {
+   "id": "mb-e350d-w212",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/e-350?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2016&kmto=180000&fuel=D&powerfrom=167&powerto=193&powertype=kw",
+   "a": [
+    2009,
+    2016
+   ],
+   "km": 180000,
+   "cv": [
+    228,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes E 350 CDI W212"
+    ]
+   ],
+   "f": "Mercedes E 350 CDI W212",
+   "slug": "mercedes-benz-e-350-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 62000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 diésel OM642",
+     "cadena",
+     0,
+     0,
+     2,
+     "Fuga del enfriador de aceite entre las bancadas: cara por mano de obra. Mira colectores de admisión.",
+     1200,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mb-glk220",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/glk-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2010&fregto=2015&kmto=170000&fuel=D&powerfrom=102&powerto=127&powertype=kw",
+   "a": [
+    2010,
+    2015
+   ],
+   "km": 170000,
+   "cv": [
+    140,
+    172
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes GLK 220 CDI"
+    ]
+   ],
+   "f": "Mercedes GLK 220 CDI",
+   "slug": "mercedes-benz-glk-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 45000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 diésel OM651",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mira inyectores, cadena en frío y el aceite de la caja 7G.",
+     900,
+     0
+    ]
+   }
   },
   {
    "id": "golf-r",
@@ -341,6 +1407,88 @@
    "probada": false
   },
   {
+   "id": "mb-glc220d",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/glc-220?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2020&kmto=150000&fuel=D&powerfrom=123&powerto=144&powertype=kw",
+   "a": [
+    2015,
+    2020
+   ],
+   "km": 150000,
+   "cv": [
+    168,
+    195
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes GLC 220d"
+    ]
+   ],
+   "f": "Mercedes GLC 220d",
+   "slug": "mercedes-benz-glc-220-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 52000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.1 o 2.0 diésel OM651/OM654",
+     "cadena",
+     0,
+     0,
+     3,
+     "Comprueba AdBlue, sensores NOx y crujidos al girar con frío.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mb-ml350",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/ml-350?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2015&kmto=180000&fuel=D&powerfrom=147&powerto=193&powertype=kw",
+   "a": [
+    2011,
+    2015
+   ],
+   "km": 180000,
+   "cv": [
+    200,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes ML 350 CDI W166"
+    ]
+   ],
+   "f": "Mercedes ML 350 CDI W166",
+   "slug": "mercedes-benz-ml-350-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 66000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 diésel OM642",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mira la suspensión neumática si la lleva y la fuga del enfriador de aceite.",
+     1500,
+     0
+    ]
+   }
+  },
+  {
    "id": "s3",
    "grupo": 2,
    "url": "https://www.autoscout24.de/lst/audi/s3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2017&kmto=170000",
@@ -363,6 +1511,88 @@
    "slug": "audi-s3-benzin",
    "no": "cabrio",
    "probada": false
+  },
+  {
+   "id": "mb-slk-r172",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/slk-200?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2016&kmto=130000&fuel=B&powerfrom=132&powerto=139&powertype=kw",
+   "a": [
+    2011,
+    2016
+   ],
+   "km": 130000,
+   "cv": [
+    180,
+    188
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes SLK 200 R172"
+    ]
+   ],
+   "f": "Mercedes SLK 200 R172",
+   "slug": "mercedes-benz-slk-200-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 43000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "1.8 o 2.0 turbo",
+     "cadena",
+     0,
+     0,
+     2,
+     "En el 1.8 mira cadena y ajustadores de árbol. Pliega el techo varias veces.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mb-sl500-r230",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/sl-500?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2001&fregto=2008&kmto=180000&fuel=B&powerfrom=220&powerto=287&powertype=kw",
+   "a": [
+    2001,
+    2008
+   ],
+   "km": 180000,
+   "cv": [
+    300,
+    390
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes SL 500 R230"
+    ]
+   ],
+   "f": "Mercedes SL 500 R230",
+   "slug": "mercedes-benz-sl-500-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 115000,
+    "tipo": 0.16,
+    "iv": 224.0,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "5.0 o 5.5 V8",
+     "cadena",
+     0,
+     0,
+     2,
+     "La suspensión ABC es la ruina del modelo: mira que suba y no tire aceite. Comprueba frenos SBC y el techo.",
+     2500,
+     0
+    ]
+   }
   },
   {
    "id": "fiesta-st",
@@ -389,6 +1619,88 @@
    "probada": false
   },
   {
+   "id": "mb-c63-w204",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/mercedes-benz/c-63-amg?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2008&fregto=2014&kmto=150000&fuel=B&powerfrom=330&powerto=377&powertype=kw",
+   "a": [
+    2008,
+    2014
+   ],
+   "km": 150000,
+   "cv": [
+    450,
+    512
+   ],
+   "n": [
+    [
+     ".",
+     "Mercedes C 63 AMG W204"
+    ]
+   ],
+   "f": "Mercedes C 63 AMG W204",
+   "slug": "mercedes-benz-c-63-amg-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 82000,
+    "tipo": 0.16,
+    "iv": 224.0,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "6.2 V8 M156",
+     "cadena",
+     0,
+     0,
+     2,
+     "Pregunta por los tornillos de culata, árboles de levas y taqués, sobre todo hasta 2010. Pide facturas.",
+     2500,
+     0
+    ]
+   }
+  },
+  {
+   "id": "audi-a3-20tdi",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/audi/a3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2018&kmto=150000&fuel=D&powerfrom=108&powerto=112&powertype=kw",
+   "a": [
+    2013,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    147,
+    152
+   ],
+   "n": [
+    [
+     ".",
+     "Audi A3 2.0 TDI 8V"
+    ]
+   ],
+   "f": "Audi A3 2.0 TDI 8V",
+   "slug": "audi-a3-diesel",
+   "no": "limo",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 31000,
+    "tipo": 0.0,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI EA288",
+     "correa",
+     210000,
+     15,
+     3,
+     "Motor sano. Pide el aceite del cambio S tronic y mira fugas de la bomba de agua.",
+     800,
+     0
+    ]
+   }
+  },
+  {
    "id": "i20n",
    "grupo": 3,
    "url": "https://www.autoscout24.de/lst/hyundai/i20?version0=N&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2021&fregto=2024&kmto=120000&powerfrom=148&powerto=153&powertype=kw",
@@ -413,6 +1725,88 @@
    "probada": false
   },
   {
+   "id": "audi-a4-20tdi-b8",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/audi/a4?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2015&kmto=180000&fuel=D&powerfrom=102&powerto=131&powertype=kw",
+   "a": [
+    2009,
+    2015
+   ],
+   "km": 180000,
+   "cv": [
+    140,
+    178
+   ],
+   "n": [
+    [
+     ".",
+     "Audi A4 2.0 TDI B8"
+    ]
+   ],
+   "f": "Audi A4 2.0 TDI B8",
+   "slug": "audi-a4-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 38000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI EA189",
+     "correa",
+     180000,
+     10,
+     2,
+     "Comprueba que pasó la campaña del dieselgate. Mira EGR, volante bimasa y, si es Multitronic, mejor evitarlo.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "audi-a4-20tdi-b9",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/audi/a4?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2020&kmto=160000&fuel=D&powerfrom=108&powerto=142&powertype=kw",
+   "a": [
+    2015,
+    2020
+   ],
+   "km": 160000,
+   "cv": [
+    147,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "Audi A4 2.0 TDI B9"
+    ]
+   ],
+   "f": "Audi A4 2.0 TDI B9",
+   "slug": "audi-a4-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 43000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI EA288",
+     "correa",
+     210000,
+     15,
+     3,
+     "Motor sano. Pide el aceite del cambio S tronic y mira el AdBlue.",
+     900,
+     0
+    ]
+   }
+  },
+  {
    "id": "astra-opc",
    "grupo": 3,
    "url": "https://www.autoscout24.de/lst/opel/astra?version0=OPC&atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2018&kmto=170000&powerfrom=200&powerto=212&powertype=kw",
@@ -435,6 +1829,88 @@
    "slug": "opel-astra-opc-benzin",
    "no": "(?!)",
    "probada": false
+  },
+  {
+   "id": "audi-a5-20tdi",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/audi/a5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2016&kmto=170000&fuel=D&powerfrom=123&powerto=142&powertype=kw",
+   "a": [
+    2009,
+    2016
+   ],
+   "km": 170000,
+   "cv": [
+    168,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "Audi A5 2.0 TDI 8T"
+    ]
+   ],
+   "f": "Audi A5 2.0 TDI 8T",
+   "slug": "audi-a5-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 43000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI",
+     "correa",
+     180000,
+     10,
+     2,
+     "Comprueba la campaña del dieselgate. Mira EGR y brazos de suspensión delanteros.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "audi-a6-30tdi",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/audi/a6?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2018&kmto=180000&fuel=D&powerfrom=147&powerto=236&powertype=kw",
+   "a": [
+    2011,
+    2018
+   ],
+   "km": 180000,
+   "cv": [
+    200,
+    320
+   ],
+   "n": [
+    [
+     ".",
+     "Audi A6 3.0 TDI C7"
+    ]
+   ],
+   "f": "Audi A6 3.0 TDI C7",
+   "slug": "audi-a6-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 58000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 TDI",
+     "cadena",
+     0,
+     0,
+     2,
+     "Escucha la cadena en frío: está detrás y es cara. Mira balonas si lleva suspensión neumática.",
+     1300,
+     0
+    ]
+   }
   },
   {
    "id": "speedster",
@@ -465,6 +1941,88 @@
    "probada": false
   },
   {
+   "id": "audi-q3-20tdi",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/audi/q3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2018&kmto=150000&fuel=D&powerfrom=101&powerto=137&powertype=kw",
+   "a": [
+    2011,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    138,
+    186
+   ],
+   "n": [
+    [
+     ".",
+     "Audi Q3 2.0 TDI 8U"
+    ]
+   ],
+   "f": "Audi Q3 2.0 TDI 8U",
+   "slug": "audi-q3-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 38000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI",
+     "correa",
+     180000,
+     10,
+     2,
+     "Pide el aceite del cambio S tronic y del Haldex. Comprueba la campaña del dieselgate hasta 2015.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "audi-q5-20tdi",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/audi/q5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2016&kmto=170000&fuel=D&powerfrom=102&powerto=142&powertype=kw",
+   "a": [
+    2009,
+    2016
+   ],
+   "km": 170000,
+   "cv": [
+    140,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "Audi Q5 2.0 TDI 8R"
+    ]
+   ],
+   "f": "Audi Q5 2.0 TDI 8R",
+   "slug": "audi-q5-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 46000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI",
+     "correa",
+     180000,
+     10,
+     2,
+     "Pide el aceite del S tronic. Mira el techo panorámico, que filtra agua, y el dieselgate.",
+     1000,
+     0
+    ]
+   }
+  },
+  {
    "id": "boxster-987",
    "grupo": 3,
    "url": "https://www.autoscout24.de/lst/porsche/boxster?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2005&fregto=2011&kmto=180000",
@@ -493,6 +2051,88 @@
    "probada": false
   },
   {
+   "id": "audi-q7-30tdi",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/audi/q7?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2015&kmto=190000&fuel=D&powerfrom=147&powerto=184&powertype=kw",
+   "a": [
+    2009,
+    2015
+   ],
+   "km": 190000,
+   "cv": [
+    200,
+    250
+   ],
+   "n": [
+    [
+     ".",
+     "Audi Q7 3.0 TDI 4L"
+    ]
+   ],
+   "f": "Audi Q7 3.0 TDI 4L",
+   "slug": "audi-q7-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 65000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 TDI",
+     "cadena",
+     0,
+     0,
+     2,
+     "Cadena cara, suspensión neumática, cardán y frenos. Presupuesta antes de comprar.",
+     1700,
+     0
+    ]
+   }
+  },
+  {
+   "id": "audi-tt-8j",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/audi/tt?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2007&fregto=2014&kmto=150000&fuel=B&powerfrom=116&powerto=158&powertype=kw",
+   "a": [
+    2007,
+    2014
+   ],
+   "km": 150000,
+   "cv": [
+    158,
+    214
+   ],
+   "n": [
+    [
+     ".",
+     "Audi TT 8J"
+    ]
+   ],
+   "f": "Audi TT 8J",
+   "slug": "audi-tt-benzin",
+   "no": "tdi",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 39000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "1.8 o 2.0 TFSI",
+     "cadena",
+     0,
+     0,
+     2,
+     "En el 2.0 de cadena mira consumo de aceite y tensor. El 2.0 hasta 2008 lleva correa.",
+     1000,
+     0
+    ]
+   }
+  },
+  {
    "id": "gt86",
    "grupo": 3,
    "url": "https://www.autoscout24.de/lst/toyota/gt86?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2012&fregto=2020&kmto=170000",
@@ -515,6 +2155,88 @@
    "slug": "toyota-gt86-benzin",
    "no": "(?!)",
    "probada": false
+  },
+  {
+   "id": "audi-tts-8s",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/audi/tts?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2014&fregto=2019&kmto=120000&fuel=B&powerfrom=224&powerto=232&powertype=kw",
+   "a": [
+    2014,
+    2019
+   ],
+   "km": 120000,
+   "cv": [
+    305,
+    315
+   ],
+   "n": [
+    [
+     ".",
+     "Audi TTS 8S"
+    ]
+   ],
+   "f": "Audi TTS 8S",
+   "slug": "audi-tts-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 58000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 TFSI EA888",
+     "cadena",
+     0,
+     0,
+     2,
+     "Bomba de agua y termostato suelen fugar. Pide aceite de S tronic y Haldex.",
+     1100,
+     0
+    ]
+   }
+  },
+  {
+   "id": "audi-s5",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/audi/s5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2007&fregto=2016&kmto=150000&fuel=B&powerfrom=241&powerto=264&powertype=kw",
+   "a": [
+    2007,
+    2016
+   ],
+   "km": 150000,
+   "cv": [
+    328,
+    358
+   ],
+   "n": [
+    [
+     ".",
+     "Audi S5 8T"
+    ]
+   ],
+   "f": "Audi S5 8T",
+   "slug": "audi-s5-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 68000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "4.2 V8 o 3.0 TFSI V6",
+     "cadena",
+     0,
+     0,
+     2,
+     "En el 4.2 V8 la distribución va detrás: cara. En el 3.0 mira bomba de agua y termostato.",
+     1500,
+     0
+    ]
+   }
   },
   {
    "id": "celica-gt4",
@@ -569,6 +2291,88 @@
    "probada": true
   },
   {
+   "id": "audi-rs3",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/audi/rs3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2018&kmto=130000&fuel=B&powerfrom=246&powerto=298&powertype=kw",
+   "a": [
+    2011,
+    2018
+   ],
+   "km": 130000,
+   "cv": [
+    335,
+    405
+   ],
+   "n": [
+    [
+     ".",
+     "Audi RS3"
+    ]
+   ],
+   "f": "Audi RS3",
+   "slug": "audi-rs3-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 64000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.5 TFSI de 5 cilindros",
+     "cadena",
+     0,
+     0,
+     3,
+     "Motor muy buscado. Pide aceite de S tronic y Haldex, y mira frenos y reprogramaciones.",
+     1500,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rr-evoque-d",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/land-rover/range-rover-evoque?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2018&kmto=150000&fuel=D&powerfrom=108&powerto=142&powertype=kw",
+   "a": [
+    2011,
+    2018
+   ],
+   "km": 150000,
+   "cv": [
+    148,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "Range Rover Evoque diésel"
+    ]
+   ],
+   "f": "Range Rover Evoque diésel",
+   "slug": "land-rover-range-rover-evoque-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 47000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.2 SD4 o 2.0 Ingenium",
+     "cadena",
+     0,
+     0,
+     1,
+     "El 2.0 Ingenium, desde 2015, sufre de cadena y dilución de aceite. El 2.2 anterior, con correa, aguanta mejor. Mira el diferencial trasero.",
+     1500,
+     0
+    ]
+   }
+  },
+  {
    "id": "impreza-gt",
    "grupo": 1,
    "url": "https://www.autoscout24.de/lst/subaru/impreza?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1994&fregto=2000&powerfrom=150&powertype=kw",
@@ -595,6 +2399,88 @@
    "slug": "subaru-impreza-benzin",
    "no": "(?!)",
    "probada": true
+  },
+  {
+   "id": "rr-sport-tdv6",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/land-rover/range-rover-sport?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2010&fregto=2018&kmto=170000&fuel=D&powerfrom=176&powerto=229&powertype=kw",
+   "a": [
+    2010,
+    2018
+   ],
+   "km": 170000,
+   "cv": [
+    240,
+    310
+   ],
+   "n": [
+    [
+     ".",
+     "Range Rover Sport 3.0 TDV6"
+    ]
+   ],
+   "f": "Range Rover Sport 3.0 TDV6",
+   "slug": "land-rover-range-rover-sport-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 80000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 diésel",
+     "correa",
+     165000,
+     10,
+     1,
+     "Cigüeñal: es la avería temida y arruina la cuenta. Mira suspensión neumática y pide historial completo de aceite.",
+     3000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rr-vogue",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/land-rover/range-rover?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2006&fregto=2016&kmto=180000&fuel=D&powerfrom=180&powerto=254&powertype=kw",
+   "a": [
+    2006,
+    2016
+   ],
+   "km": 180000,
+   "cv": [
+    245,
+    345
+   ],
+   "n": [
+    [
+     ".",
+     "Range Rover Vogue diésel"
+    ]
+   ],
+   "f": "Range Rover Vogue diésel",
+   "slug": "land-rover-range-rover-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 105000,
+    "tipo": 0.16,
+    "iv": 224.0,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6, 3.6 o 4.4 V8 diésel",
+     "según motor",
+     0,
+     0,
+     1,
+     "Suspensión neumática, turbos y electrónica. No compres sin diagnosis e historial completo.",
+     3500,
+     0
+    ]
+   }
   },
   {
    "id": "integrale",
@@ -629,6 +2515,88 @@
    "probada": false
   },
   {
+   "id": "lr-defender",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/land-rover/defender?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1998&fregto=2016&kmto=220000&fuel=D&powerfrom=80&powerto=92&powertype=kw",
+   "a": [
+    1998,
+    2016
+   ],
+   "km": 220000,
+   "cv": [
+    110,
+    125
+   ],
+   "n": [
+    [
+     ".",
+     "Land Rover Defender 90/110"
+    ]
+   ],
+   "f": "Land Rover Defender 90/110",
+   "slug": "land-rover-defender-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 33000,
+    "tipo": 0.16,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "Td5 o 2.4/2.2 TDCi",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mira óxido en chasis y mamparo, holguras de transmisión y fugas. El estado del chasis manda en el precio.",
+     1800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "lr-discovery-sport",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/land-rover/discovery-sport?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2019&kmto=140000&fuel=D&powerfrom=108&powerto=134&powertype=kw",
+   "a": [
+    2015,
+    2019
+   ],
+   "km": 140000,
+   "cv": [
+    148,
+    182
+   ],
+   "n": [
+    [
+     ".",
+     "Land Rover Discovery Sport diésel"
+    ]
+   ],
+   "f": "Land Rover Discovery Sport diésel",
+   "slug": "land-rover-discovery-sport-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 43000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 Ingenium",
+     "cadena",
+     0,
+     0,
+     1,
+     "Cadena y dilución de aceite: pide cambios de aceite frecuentes con factura.",
+     1500,
+     0
+    ]
+   }
+  },
+  {
    "id": "205-gti",
    "grupo": 3,
    "url": "https://www.autoscout24.de/lst/peugeot/205?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1984&fregto=1994&powerfrom=76&powertype=kw",
@@ -655,6 +2623,88 @@
    "slug": "peugeot-205-benzin",
    "no": "(?!)",
    "probada": false
+  },
+  {
+   "id": "porsche-cayenne-d",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/porsche/cayenne?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2010&fregto=2017&kmto=180000&fuel=D&powerfrom=175&powerto=195&powertype=kw",
+   "a": [
+    2010,
+    2017
+   ],
+   "km": 180000,
+   "cv": [
+    238,
+    264
+   ],
+   "n": [
+    [
+     ".",
+     "Porsche Cayenne Diesel"
+    ]
+   ],
+   "f": "Porsche Cayenne Diesel",
+   "slug": "porsche-cayenne-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 68000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 TDI",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mira cadena en frío, caja de transferencia, suspensión y cardán. Comprueba la campaña de emisiones.",
+     1700,
+     0
+    ]
+   }
+  },
+  {
+   "id": "porsche-macan-d",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/porsche/macan?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2014&fregto=2018&kmto=140000&fuel=D&powerfrom=183&powerto=193&powertype=kw",
+   "a": [
+    2014,
+    2018
+   ],
+   "km": 140000,
+   "cv": [
+    250,
+    262
+   ],
+   "n": [
+    [
+     ".",
+     "Porsche Macan S Diesel"
+    ]
+   ],
+   "f": "Porsche Macan S Diesel",
+   "slug": "porsche-macan-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 66000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 TDI",
+     "cadena",
+     0,
+     0,
+     2,
+     "Caja de transferencia y fugas de la tapa de distribución. Comprueba la campaña de emisiones.",
+     1600,
+     0
+    ]
+   }
   },
   {
    "id": "elise",
@@ -770,6 +2820,88 @@
    "probada": true
   },
   {
+   "id": "porsche-cayman-987",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/porsche/cayman?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2006&fregto=2012&kmto=150000&fuel=B&powerfrom=176&powerto=240&powertype=kw",
+   "a": [
+    2006,
+    2012
+   ],
+   "km": 150000,
+   "cv": [
+    240,
+    325
+   ],
+   "n": [
+    [
+     ".",
+     "Porsche Cayman 987"
+    ]
+   ],
+   "f": "Porsche Cayman 987",
+   "slug": "porsche-cayman-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 56000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.7, 2.9 o 3.4 bóxer",
+     "cadena",
+     0,
+     0,
+     2,
+     "Pide boroscopia: rayado de cilindros en el 3.4 hasta 2008 y cojinete IMS en los primeros.",
+     1800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "porsche-997",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/porsche/997?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2004&fregto=2012&kmto=150000&fuel=B&powerfrom=235&powerto=287&powertype=kw",
+   "a": [
+    2004,
+    2012
+   ],
+   "km": 150000,
+   "cv": [
+    320,
+    390
+   ],
+   "n": [
+    [
+     ".",
+     "Porsche 911 997 Carrera"
+    ]
+   ],
+   "f": "Porsche 911 997 Carrera",
+   "slug": "porsche-997-benzin",
+   "no": "turbo|gt3",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 95000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "3.6 o 3.8 bóxer",
+     "cadena",
+     0,
+     0,
+     2,
+     "Boroscopia e informe de revoluciones antes de pagar: rayado de cilindros e IMS hasta 2008.",
+     2500,
+     0
+    ]
+   }
+  },
+  {
    "id": "elise-toyota",
    "grupo": 3,
    "url": "https://www.autoscout24.de/lst/lotus/elise?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2004&fregto=2009&powerfrom=100&powertype=kw",
@@ -883,6 +3015,88 @@
    "probada": true
   },
   {
+   "id": "porsche-panamera-d",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/porsche/panamera?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2016&kmto=170000&fuel=D&powerfrom=183&powerto=223&powertype=kw",
+   "a": [
+    2011,
+    2016
+   ],
+   "km": 170000,
+   "cv": [
+    250,
+    302
+   ],
+   "n": [
+    [
+     ".",
+     "Porsche Panamera Diesel"
+    ]
+   ],
+   "f": "Porsche Panamera Diesel",
+   "slug": "porsche-panamera-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 88000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 V6 TDI",
+     "cadena",
+     0,
+     0,
+     2,
+     "Mira suspensión neumática, fugas y frenos.",
+     2000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "vw-golf7-gtd",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/volkswagen/golf-gtd?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2019&kmto=160000&fuel=D&powerfrom=132&powerto=139&powertype=kw",
+   "a": [
+    2013,
+    2019
+   ],
+   "km": 160000,
+   "cv": [
+    180,
+    188
+   ],
+   "n": [
+    [
+     ".",
+     "Volkswagen Golf 7 GTD"
+    ]
+   ],
+   "f": "Volkswagen Golf 7 GTD",
+   "slug": "volkswagen-golf-gtd-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 33000,
+    "tipo": 0.0,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI EA288",
+     "correa",
+     210000,
+     15,
+     3,
+     "Motor sano. Pide el aceite del DSG y mira que no esté reprogramado.",
+     700,
+     0
+    ]
+   }
+  },
+  {
    "id": "elise-s3",
    "grupo": 0,
    "url": "https://www.autoscout24.de/lst/lotus/elise?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011",
@@ -994,6 +3208,580 @@
    "no": "guida dx|\\brhd\\b|projekt|cup pbr|track use",
    "pmax": 52000,
    "probada": true
+  },
+  {
+   "id": "vw-tiguan-20tdi",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/volkswagen/tiguan?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011&fregto=2019&kmto=160000&fuel=D&powerfrom=101&powerto=112&powertype=kw",
+   "a": [
+    2011,
+    2019
+   ],
+   "km": 160000,
+   "cv": [
+    138,
+    152
+   ],
+   "n": [
+    [
+     ".",
+     "Volkswagen Tiguan 2.0 TDI"
+    ]
+   ],
+   "f": "Volkswagen Tiguan 2.0 TDI",
+   "slug": "volkswagen-tiguan-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 35000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI",
+     "correa",
+     180000,
+     10,
+     2,
+     "Comprueba la campaña del dieselgate hasta 2015. Pide aceite de DSG y Haldex.",
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "vw-scirocco",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/volkswagen/scirocco?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2008&fregto=2017&kmto=150000&fuel=B&powerfrom=145&powerto=164&powertype=kw",
+   "a": [
+    2008,
+    2017
+   ],
+   "km": 150000,
+   "cv": [
+    198,
+    222
+   ],
+   "n": [
+    [
+     ".",
+     "Volkswagen Scirocco 2.0 TSI"
+    ]
+   ],
+   "f": "Volkswagen Scirocco 2.0 TSI",
+   "slug": "volkswagen-scirocco-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 31000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 TSI EA888",
+     "cadena",
+     0,
+     0,
+     2,
+     "Tensor de cadena hasta 2012 y consumo de aceite. Pregunta por los dos.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "vw-passat",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/volkswagen/passat-variant?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2020&kmto=170000&fuel=D&powerfrom=108&powerto=142&powertype=kw",
+   "a": [
+    2015,
+    2020
+   ],
+   "km": 170000,
+   "cv": [
+    147,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "Volkswagen Passat Variant 2.0 TDI B8"
+    ]
+   ],
+   "f": "Volkswagen Passat Variant 2.0 TDI B8",
+   "slug": "volkswagen-passat-variant-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 37000,
+    "tipo": 0.0,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 TDI EA288",
+     "correa",
+     210000,
+     15,
+     3,
+     "Muchos son de empresa: pide historial. Mira el aceite del DSG y el AdBlue.",
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "skoda-octavia-rs",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/skoda/octavia?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2019&kmto=150000&fuel=B&powerfrom=160&powerto=183&powertype=kw",
+   "a": [
+    2013,
+    2019
+   ],
+   "km": 150000,
+   "cv": [
+    218,
+    248
+   ],
+   "n": [
+    [
+     ".",
+     "Skoda Octavia RS TSI"
+    ]
+   ],
+   "f": "Skoda Octavia RS TSI",
+   "slug": "skoda-octavia-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 34000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 TSI EA888",
+     "cadena",
+     0,
+     0,
+     2,
+     "Bomba de agua y termostato suelen fugar. Pide el aceite del DSG.",
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "seat-leon-cupra",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/seat/leon?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2014&fregto=2019&kmto=130000&fuel=B&powerfrom=193&powerto=223&powertype=kw",
+   "a": [
+    2014,
+    2019
+   ],
+   "km": 130000,
+   "cv": [
+    263,
+    302
+   ],
+   "n": [
+    [
+     ".",
+     "Seat Leon Cupra 5F"
+    ]
+   ],
+   "f": "Seat Leon Cupra 5F",
+   "slug": "seat-leon-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 35000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 TSI EA888",
+     "cadena",
+     0,
+     0,
+     2,
+     "Bomba de agua, embrague y autoblocante. Pregunta por circuito y reprogramaciones.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "ford-mustang",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/ford/mustang?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2020&kmto=100000&fuel=B&powerfrom=305&powerto=335&powertype=kw",
+   "a": [
+    2015,
+    2020
+   ],
+   "km": 100000,
+   "cv": [
+    415,
+    455
+   ],
+   "n": [
+    [
+     ".",
+     "Ford Mustang GT 5.0"
+    ]
+   ],
+   "f": "Ford Mustang GT 5.0",
+   "slug": "ford-mustang-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 48000,
+    "tipo": 0.16,
+    "iv": 224.0,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "5.0 V8 Coyote",
+     "cadena",
+     0,
+     0,
+     3,
+     "Comprueba que es europeo y no de Estados Unidos: homologar uno americano cuesta mucho más.",
+     1200,
+     0
+    ]
+   }
+  },
+  {
+   "id": "jaguar-ftype",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/jaguar/f-type?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2013&fregto=2019&kmto=120000&fuel=B&powerfrom=216&powerto=284&powertype=kw",
+   "a": [
+    2013,
+    2019
+   ],
+   "km": 120000,
+   "cv": [
+    295,
+    385
+   ],
+   "n": [
+    [
+     ".",
+     "Jaguar F-Type"
+    ]
+   ],
+   "f": "Jaguar F-Type",
+   "slug": "jaguar-f-type-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 78000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "3.0 V6 con compresor o 2.0 turbo",
+     "cadena",
+     0,
+     0,
+     2,
+     "Tuberías de refrigeración de plástico y fugas. Pide historial oficial.",
+     1800,
+     0
+    ]
+   }
+  },
+  {
+   "id": "alfa-giulia-v",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/alfa-romeo/giulia?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2016&fregto=2020&kmto=130000&fuel=B&powerfrom=202&powerto=210&powertype=kw",
+   "a": [
+    2016,
+    2020
+   ],
+   "km": 130000,
+   "cv": [
+    275,
+    285
+   ],
+   "n": [
+    [
+     ".",
+     "Alfa Romeo Giulia Veloce"
+    ]
+   ],
+   "f": "Alfa Romeo Giulia Veloce",
+   "slug": "alfa-romeo-giulia-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 52000,
+    "tipo": 0.0975,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 turbo",
+     "cadena",
+     0,
+     0,
+     2,
+     "Comprueba electrónica, batería y actualizaciones hechas.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "volvo-xc60-d",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/volvo/xc60?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2017&kmto=180000&fuel=D&powerfrom=117&powerto=166&powertype=kw",
+   "a": [
+    2009,
+    2017
+   ],
+   "km": 180000,
+   "cv": [
+    160,
+    225
+   ],
+   "n": [
+    [
+     ".",
+     "Volvo XC60 diésel"
+    ]
+   ],
+   "f": "Volvo XC60 diésel",
+   "slug": "volvo-xc60-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 45000,
+    "tipo": 0.0975,
+    "iv": 179.22,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "2.0 o 2.4 diésel",
+     "correa",
+     180000,
+     10,
+     3,
+     "Mira Haldex, inyectores y el cambio automático en los de 5 cilindros.",
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "toyota-lc",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/toyota/land-cruiser?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2003&fregto=2015&kmto=230000&fuel=D&powerfrom=117&powerto=142&powertype=kw",
+   "a": [
+    2003,
+    2015
+   ],
+   "km": 230000,
+   "cv": [
+    160,
+    192
+   ],
+   "n": [
+    [
+     ".",
+     "Toyota Land Cruiser 3.0 D-4D"
+    ]
+   ],
+   "f": "Toyota Land Cruiser 3.0 D-4D",
+   "slug": "toyota-land-cruiser-diesel",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 52000,
+    "tipo": 0.16,
+    "iv": 143.88,
+    "die": true,
+    "ele": false,
+    "mot": [
+     "3.0 D-4D",
+     "correa",
+     150000,
+     10,
+     3,
+     "Aguanta mucho. Mira óxido en el chasis, inyectores y rejilla de la bomba de aceite.",
+     1300,
+     0
+    ]
+   }
+  },
+  {
+   "id": "mazda-mx5-nd",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/mazda/mx-5?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2021&kmto=90000&fuel=B&powerfrom=116&powerto=137&powertype=kw",
+   "a": [
+    2015,
+    2021
+   ],
+   "km": 90000,
+   "cv": [
+    158,
+    186
+   ],
+   "n": [
+    [
+     ".",
+     "Mazda MX-5 ND 2.0"
+    ]
+   ],
+   "f": "Mazda MX-5 ND 2.0",
+   "slug": "mazda-mx-5-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 30000,
+    "tipo": 0.0475,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 Skyactiv",
+     "cadena",
+     0,
+     0,
+     3,
+     "Muy sano. En los primeros pregunta por el cambio manual y mira la capota.",
+     600,
+     0
+    ]
+   }
+  },
+  {
+   "id": "honda-ctr-fk2",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/honda/civic?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2015&fregto=2021&kmto=110000&fuel=B&powerfrom=224&powerto=237&powertype=kw",
+   "a": [
+    2015,
+    2021
+   ],
+   "km": 110000,
+   "cv": [
+    305,
+    322
+   ],
+   "n": [
+    [
+     ".",
+     "Honda Civic Type R FK2/FK8"
+    ]
+   ],
+   "f": "Honda Civic Type R FK2/FK8",
+   "slug": "honda-civic-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 38000,
+    "tipo": 0.16,
+    "iv": 143.88,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "2.0 turbo K20C",
+     "cadena",
+     0,
+     0,
+     3,
+     "Pregunta por circuito, frenos y neumáticos. En el FK8 mira segunda marcha.",
+     900,
+     0
+    ]
+   }
+  },
+  {
+   "id": "nissan-370z",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/nissan/370z?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2009&fregto=2019&kmto=130000&fuel=B&powerfrom=239&powerto=255&powertype=kw",
+   "a": [
+    2009,
+    2019
+   ],
+   "km": 130000,
+   "cv": [
+    326,
+    346
+   ],
+   "n": [
+    [
+     ".",
+     "Nissan 370Z"
+    ]
+   ],
+   "f": "Nissan 370Z",
+   "slug": "nissan-370z-benzin",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 44000,
+    "tipo": 0.16,
+    "iv": 179.22,
+    "die": false,
+    "ele": false,
+    "mot": [
+     "3.7 V6 VQ37",
+     "cadena",
+     0,
+     0,
+     3,
+     "Juntas de la tapa de distribución y bombín del embrague. Mira si ha derrapado.",
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "id": "tesla-m3",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/tesla/model-3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2019&fregto=2022&kmto=130000&fuel=E&powerfrom=147&powerto=368&powertype=kw",
+   "a": [
+    2019,
+    2022
+   ],
+   "km": 130000,
+   "cv": [
+    200,
+    500
+   ],
+   "n": [
+    [
+     ".",
+     "Tesla Model 3"
+    ]
+   ],
+   "f": "Tesla Model 3",
+   "slug": "tesla-model-3-elektro",
+   "no": "(?!)",
+   "pmax": 45000,
+   "ficha": {
+    "nuevo": 50000,
+    "tipo": 0.0,
+    "iv": 40.0,
+    "die": false,
+    "ele": true,
+    "mot": [
+     "Eléctrico",
+     "-",
+     0,
+     0,
+     3,
+     "Pide la salud de la batería, brazos de suspensión delanteros y garantía restante.",
+     500,
+     0
+    ]
+   }
   }
  ],
  "uk": [

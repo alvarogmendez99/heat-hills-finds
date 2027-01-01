@@ -188,7 +188,7 @@ function viab(c){
  $("vsum").textContent=t===null?"Ahora cuenta la estimación de Finds para ese país. Elige cómo lo traéis y ajusta cada gasto.":c.vmodo==="coche"?`Gasolina ${eu((+c.vkm||0)/100*(+c.vcon||0)*(+c.vgas||0))}. El viaje entero, ${eu(t)}.`:`Traerlo en grúa, ${eu(t)} en total.`;
  {const v=c.vp||"";$("vven").innerHTML=boton("Un particular",v==="p",'data-vp="p"')+boton("Un profesional",v==="e",'data-vp="e"')}
  if(!TODO){carga();return}
- const uk=c.mon==="£",b=TODO.find(x=>x.u===c.u)||{},igual=b.u?b:TODO.find(x=>x.n===c.n&&!!x.uk===uk)||{},f=c.f||igual.f||"";
+ const uk=c.mon==="£",b=TODO.find(x=>x.u===c.u)||{},igual=b.u?b:TODO.find(x=>x.n===c.n&&!!x.uk===uk)||{},f=igual.f||c.f||"";
  // El anuncio puede desaparecer: lo que hace falta para las cuentas se guarda con el coche
  if(b.u&&!c.f&&f){const o={f,v:b.v||0,r:b.r||0,t:b.t||"",lp:b.lp||[]};Object.assign(c,o);Garaje.cambia("coches",c.id,o).catch(()=>{})}
  const aj=x=>({...x,t:x.t||"",r:x.r||0,v:x.v||0,lp:x.lp||[],l:x.l||"",d:"",a:x.a||0,c:x.c||"",...(x.uk?{p:(x.p||0)*CAMBIO,k:x.k?Math.round(x.k*1.609):0,c:"Reino Unido",v:1,r:/circuito/i.test(x.n)?1:0,t:(x.t||"")+(/modificad[oa]|preparad[oa]/i.test(x.t||"")?" potenciado":"")}:{})});
