@@ -594,7 +594,7 @@
    "f": "Impreza GT / STI",
    "slug": "subaru-impreza-benzin",
    "no": "(?!)",
-   "probada": false
+   "probada": true
   },
   {
    "id": "integrale",
@@ -676,17 +676,17 @@
   {
    "id": "impreza",
    "url": "https://www.pistonheads.com/buy/subaru/impreza",
-   "probada": false
+   "probada": true
   },
   {
    "id": "supra",
    "url": "https://www.pistonheads.com/buy/toyota/supra",
-   "probada": false
+   "probada": true
   },
   {
    "id": "rx7",
    "url": "https://www.pistonheads.com/buy/mazda/rx-7",
-   "probada": false
+   "probada": true
   },
   {
    "id": "elise",

@@ -612,7 +612,7 @@
 "p": 18990,
 "l": "Bedford",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "13.000 millas en un coche de 1990: comprueba que sean reales",
 "u": "https://www.pistonheads.com/buy/listing/18611950",
 "i": ""
@@ -626,7 +626,7 @@
 "p": 59995,
 "l": "Stansted",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Preparado, amarillo de fábrica",
 "u": "https://www.pistonheads.com/buy/listing/21155423",
 "i": "https://img.pistonheads.com/LargeSize/mazda/rx-7/mazda-rx-7-S4983119-1.jpg?resize=1440"
@@ -640,7 +640,7 @@
 "p": 37000,
 "l": "Marple, Stockport",
 "s": "Particular",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Biturbo, particular. Importado de Japón en 2006, motor de serie, MOT hasta abril de 2027",
 "u": "https://www.pistonheads.com/buy/listing/21497041",
 "i": "https://img.pistonheads.com/processed-advert-images/21497041/edadfc42-8295-4b5c-be3a-25ed5ff1b517-IMG_3798.jpeg",
@@ -658,7 +658,7 @@
 "p": 34995,
 "l": "Amersham",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Biturbo potenciado a unos 400 CV. Era automático y lo pasaron a manual. Importado de Japón en 2003, un dueño desde entonces",
 "u": "https://www.pistonheads.com/buy/listing/20569014",
 "i": "https://img.pistonheads.com/LargeSize/toyota/supra/toyota-supra-S4961821-1.jpg",
@@ -676,7 +676,7 @@
 "p": 39950,
 "l": "Ashcott, Somerset",
 "s": "",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Modificado, 475 CV. Millas muy bajas: compruébalas",
 "u": "https://www.pistonheads.com/buy/listing/21082708",
 "i": ""
@@ -690,7 +690,7 @@
 "p": 39995,
 "l": "Amersham",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Automático, versión europea",
 "u": "https://www.pistonheads.com/buy/listing/20551796",
 "i": ""
@@ -704,7 +704,7 @@
 "p": 44995,
 "l": "Amersham",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Automático",
 "u": "https://www.pistonheads.com/buy/listing/19434968",
 "i": ""
@@ -718,7 +718,7 @@
 "p": 44995,
 "l": "Amersham",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Versión británica",
 "u": "https://www.pistonheads.com/buy/listing/18372528",
 "i": ""
@@ -774,7 +774,7 @@
 "p": 64995,
 "l": "Stansted",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "RZ-S biturbo, manual",
 "u": "https://www.pistonheads.com/buy/listing/20830470",
 "i": ""
@@ -816,7 +816,7 @@
 "p": 24995,
 "l": "Amersham",
 "s": "Profesional",
-"d": "2026-12-31",
+"d": "2027-01-01",
 "t": "Sin turbo, automático, sin modificar",
 "u": "https://www.pistonheads.com/buy/listing/19744280",
 "i": "https://img.pistonheads.com/LargeSize/toyota/supra/toyota-supra-S4931482-1.jpg",
@@ -2626,5 +2626,37 @@
 "d": "2027-01-01",
 "mi": null,
 "s": "Facebook"
+},
+{
+"n": "Subaru Impreza Turbo Terzo",
+"m": "Subaru",
+"f": "Subaru Impreza Turbo Terzo",
+"a": 1998,
+"p": 35000,
+"l": "Hale",
+"t": "",
+"u": "https://www.pistonheads.com/buy/listing/19063005",
+"i": "",
+"d": "2027-01-01",
+"mi": 15950,
+"s": "",
+"w": 1,
+"q": "2027-01-01"
+},
+{
+"n": "Subaru Impreza Type R",
+"m": "Subaru",
+"f": "Subaru Impreza Type R",
+"a": 1997,
+"p": 39995,
+"l": "Dungiven",
+"t": "",
+"u": "https://www.pistonheads.com/buy/listing/20301387",
+"i": "",
+"d": "2027-01-01",
+"mi": 22000,
+"s": "",
+"w": 1,
+"q": "2027-01-01"
 }
 ]
