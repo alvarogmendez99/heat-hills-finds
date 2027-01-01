@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pide a eBay los coches en venta con su foto y monta web/index.html.
 Usa la API oficial de eBay (Browse). Solo necesita Python, sin instalar nada."""
-import base64, email, email.policy, html, imaplib, json, os, re, statistics, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+import subprocess, base64, email, email.policy, html, imaplib, json, os, re, statistics, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -532,3 +532,7 @@ if __name__ == "__main__":
         except (urllib.error.URLError, TimeoutError) as e: print("No he podido leer el formulario:", e)
     montar([c for c in nuevos if c["c"] != "Reino Unido"], hoy, mano)
     montar_uk([c for c in nuevos if c["c"] == "Reino Unido"], mano, hoy)
+    # Una página por coche para compartir con miniatura; si falla, la web sale igual
+    try: print(subprocess.run(["node", str(AQUI / "compartir.mjs")], capture_output=True, text=True, timeout=180, check=True).stdout.strip())
+    except subprocess.CalledProcessError as e: print("Sin fichas para compartir:", e.stderr[-600:])
+    except Exception as e: print("Sin fichas para compartir:", e)
