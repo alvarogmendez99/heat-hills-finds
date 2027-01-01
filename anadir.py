@@ -38,17 +38,28 @@ def nombre(b, x):
     if MAL.search(x["t"]) or re.search(b.get("no", "(?!)"), x["t"], re.I) or not b["a"][0] <= x["a"] <= b["a"][1] or not b["cv"][0] <= x["cv"] <= b["cv"][1]: return None
     return next((n[1] for n in b["n"] if re.search(n[0], x["t"], re.I) and (len(n) < 3 or n[2][0] <= x["cv"] <= n[2][1]) and (len(n) < 4 or n[3][0] <= x["a"] <= n[3][1])), None)
 
+def mete_uk(l):
+    """Añade o pone al día los coches de PistonHeads. Devuelve cuántos son nuevos."""
+    F = AQUI / "guardados_uk.json"; k = json.loads(F.read_text(encoding="utf-8")); P = {c["u"]: c for c in k}; z = 0
+    for x in l:
+        c = P.get(x["u"])
+        if c: c.update(p=x["p"] or c["p"], d=HOY, i=x.get("i") or c["i"], mi=c.get("mi") or x.get("mi"), s=c.get("s") or x.get("s", ""), l=c["l"] or x["l"])
+        elif 1000 < x["p"] < 150000 and not MAL.search(x["n"]): c = {**x, "d": HOY, "w": 1, "q": HOY}; k.append(c); P[x["u"]] = c; z += 1
+    lim = (date.today() - timedelta(days=3)).isoformat()
+    for c in k:
+        if "q" in c and c["q"] < lim: c.pop("w", None)
+    F.write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding="utf-8"); return z
+
 def main(f):
+    fuera = leer(Path(f).read_text(encoding="utf-8")); uk = fuera.pop("uk", None)
+    if uk: print(f"Reino Unido: {mete_uk(uk['l'])} nuevos")
+    mete(fuera)
+
+def mete(fuera):
     B = {b["id"]: b for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"]}
     d = json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")); por = {re.search(UU, c["u"])[0]: c for c in d if "autoscout24" in c["u"] and re.search(UU, c["u"])}
-    clave = lambda c: (c["n"], c["a"], c["k"], c["p"]); ya = {clave(c) for c in d}; cuenta = dict(nuevos=0, revisados=0, bajadas=0, retirados=0); nuevos = []
-    for ide, r in leer(Path(f).read_text(encoding="utf-8")).items():
-        if ide == "uk":
-            F = AQUI / "guardados_uk.json"; k = json.loads(F.read_text(encoding="utf-8")); P = {c["u"]: c for c in k}; z = 0
-            for x in r["l"]:
-                if x["u"] in P: P[x["u"]].update(p=x["p"] or P[x["u"]]["p"], d=HOY)
-                elif 1000 < x["p"] < 150000 and not MAL.search(x["n"]): k.append(x); P[x["u"]] = x; z += 1
-            F.write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding="utf-8"); print(f"Reino Unido: {z} nuevos"); continue
+    clave = lambda c: (c["n"], c["a"], c["k"], c["p"]); ya = {clave(c) for c in d}; cuenta = dict(nuevos=0, revisados=0, bajadas=0, retirados=0); nuevos = []; quitar = []
+    for ide, r in fuera.items():
         if ide not in B: print("Búsqueda desconocida:", ide); continue
         b = B[ide]; vistos = {x["id"] for x in r["l"]}; grupos = {}
         for x in r["l"]: grupos.setdefault(nombre(b, x), []).append(x["p"])
@@ -57,11 +68,11 @@ def main(f):
             if x["id"] in por:
                 c = por[x["id"]]; cuenta["revisados"] += 1; c.pop("no", None)
                 if x["p"] and x["p"] < c["p"]: c["t"] = re.sub(r"\.? ?Bajó de [\d.]+ €", "", c["t"]) + f". Bajó de {c['p']:,} €".replace(",", "."); c["t"] = c["t"].lstrip(". "); cuenta["bajadas"] += 1
-                c["p"] = x["p"] or c["p"]; c["d"] = HOY; c["i"] = c["i"] or x["i"]; continue
+                c["p"] = x["p"] or c["p"]; c["d"] = HOY; c["i"] = x["i"] or c["i"]; c.update({y: x[y] for y in ("wa", "tl", "vd") if x.get(y)}); continue
             if not n or not x["c"] or not 1500 <= x["p"] <= b.get("pmax", 40000) or not 1000 < x["k"] < 250000: continue
             t = ", ".join([f"{x['cv']} CV"] + [v for pat, v in DETALLE if re.search(pat, x["t"], re.I)])
             if x["p"] < .62 * statistics.median(grupos[n]): t += ". Precio sospechoso, mucho más bajo que los demás: puede ser una estafa. No pagues señal sin verlo"
-            c = dict(n=n, m=n.split()[0], f=b.get("fs", {}).get(n, b["f"]), a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY, t=t, u=f"https://www.autoscout24.de/angebote/{b['slug']}-{x['id']}", v=2, r=0, i=x["i"], q=HOY)
+            c = dict(n=n, m=n.split()[0], f=b.get("fs", {}).get(n, b["f"]), a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY, t=t, u=f"https://www.autoscout24.de/angebote/{b['slug']}-{x['id']}", v=2, r=0, i=x["i"], q=HOY); c.update({y: x[y] for y in ("wa", "tl", "vd") if x.get(y)})
             if clave(c) in ya: continue
             ya.add(clave(c)); d.append(c); por[x["id"]] = c; nuevos.append(c); cuenta["nuevos"] += 1
         # Página entera y por precio: si uno más barato que el último no sale dos veces seguidas, se ha vendido
@@ -70,7 +81,9 @@ def main(f):
             for i, c in list(por.items()):
                 if c["n"] in nombres and i not in vistos and c["p"] < tope and c["k"] <= b["km"] and b["a"][0] <= c["a"] <= b["a"][1]:
                     c["no"] = c.get("no", 0) + 1
-                    if c["no"] > 1: d.remove(c); del por[i]; cuenta["retirados"] += 1
+                    if c["no"] > 1: quitar.append((i, c))
+    if len(quitar) <= 40:      # si faltan muchos a la vez, es más fácil que haya fallado la lectura
+        for i, c in quitar: d.remove(c); cuenta["retirados"] += 1
     lim = (date.today() - timedelta(days=20)).isoformat(); rec = (date.today() - timedelta(days=3)).isoformat()
     d = [c for c in d if "autoscout24" not in c["u"] or (c["d"] or HOY) >= lim]
     for c in d:
@@ -80,5 +93,6 @@ def main(f):
     (AQUI / "guardados.json").write_text(json.dumps(d, ensure_ascii=False, indent=0), encoding="utf-8")
     print(", ".join(f"{v} {k}" for k, v in cuenta.items()))
     for c in nuevos: print(f"  {c['n']} {c['a']}, {c['k']} km, {c['p']} €, {c['l']} ({c['c']})")
+    return cuenta
 
 if __name__ == "__main__": main(sys.argv[1])
