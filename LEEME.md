@@ -69,3 +69,11 @@ Están en `busquedas.json`, los que llevan `ficha`: valor de nuevo, tipo de matr
 ## Tirar un coche para siempre
 
 Se apunta en `descartados.json` con el código del anuncio y el motivo. No vuelve a salir aunque siga a la venta.
+
+## Arancel según dónde se fabricó
+
+Tabla `ORIG` en `plantilla.html`. Desde Reino Unido solo se libra lo fabricado allí y con prueba de origen; lo hecho en la UE (BMW, Audi, Seat…), Japón o EE. UU. paga el 10 %. Fuentes: respuesta del Ministerio de Finanzas irlandés (29/9/2022) y aduanas de Malta. Comprado dentro de la UE, nunca hay arancel.
+
+## Publicar y mantener
+
+`publicar.yml` publica en minutos lo que se sube a `main`. `actualizar.yml` busca coches cada 30 minutos, y en cada pasada consulta la base de datos del Garage para que Supabase no la pause por falta de uso. Los iconos y la aplicación instalable están en `iconos/`.

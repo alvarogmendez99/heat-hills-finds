@@ -516,7 +516,7 @@ def montar_uk(coches, mano, hoy):
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
     g = (AQUI / "plantilla_garaje.html").read_text(encoding="utf-8")
-    g = g.replace("@@LOGO@@", re.search(r'<img class="lo" src="([^"]+)"', t)[1]).replace("@@ICONO@@", re.search(r'<link rel="icon"[^>]*>', t)[0])
+    g = g.replace("@@LOGO@@", re.search(r'<img class="lo" src="([^"]+)"', t)[1]).replace("@@ICONO@@", re.search(r'<link rel="icon".*?<meta name="apple-mobile-web-app-title"[^>]*>', t, re.S)[0])
     # El garage hace las mismas cuentas que las fichas: el código sale de plantilla.html
     corte = lambda a, b: t[t.index(a):t.index(b)]
     motor, k = re.subn(r'^\{let v=0;try\{v=\+localStorage.*\n', "", corte("const NUEVO=", "const MOT="), flags=re.M); assert k == 1
@@ -587,6 +587,7 @@ if __name__ == "__main__":
     except subprocess.CalledProcessError as e: print("Sin fichas para compartir:", e.stderr[-600:])
     except Exception as e: print("Sin fichas para compartir:", e)
     # Safari guarda la página unos minutos: cada página lleva su versión y, si hay otra más nueva, se recarga una vez
+    import shutil; shutil.copytree(AQUI / "iconos", AQUI / "web" / "iconos", dirs_exist_ok=True)
     import time; ver = str(int(time.time())); (AQUI / "web" / "version.txt").write_text(ver)
     for p in ("index.html", "uk.html", "garaje.html"):
         f = AQUI / "web" / p; s = f.read_text(encoding="utf-8"); i = s.rindex("</body>")
