@@ -2863,9 +2863,9 @@
   {
    "id": "porsche-997",
    "grupo": 3,
-   "url": "https://www.autoscout24.de/lst/porsche/997?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2004&fregto=2012&kmto=150000&fuel=B&powerfrom=235&powerto=287&powertype=kw",
+   "url": "https://www.autoscout24.de/lst/porsche/997?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2005&fregto=2012&kmto=150000&fuel=B&powerfrom=235&powerto=287&powertype=kw",
    "a": [
-    2004,
+    2005,
     2012
    ],
    "km": 150000,
@@ -2881,7 +2881,7 @@
    ],
    "f": "Porsche 911 997 Carrera",
    "slug": "porsche-997-benzin",
-   "no": "turbo|gt3",
+   "no": "turbo|gt3|996",
    "pmax": 45000,
    "ficha": {
     "nuevo": 95000,
