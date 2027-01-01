@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Dibujar la miniatura si falta
+        run: |
+          test -f portada.png || npx -y playwright@1.49 screenshot --channel=chrome --viewport-size=1200,630 --wait-for-timeout=3000 "file://$PWD/miniatura.html" portada.png || echo "Sin miniatura"
       - run: python actualizar.py
       - name: Dibujar las tarjetas para WhatsApp
         run: pip install -q playwright && python tarjetas.py

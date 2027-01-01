@@ -150,7 +150,7 @@ def con_foto(l):
     """Pone la foto que comprobar.py ha encontrado en el anuncio a los que no tenían."""
     for c in l:
         if not c.get("i") and ESTADO.get(c["u"], {}).get("im"): c["i"] = ESTADO[c["u"]]["im"]
-    return l
+    return [c for c in l if not c["n"].startswith("Tesla")]      # Tesla no: no deja margen
 def vigente(c, hoy):
     x = ESTADO.get(c["u"]); hace = lambda n: (date.fromisoformat(hoy) - timedelta(days=n)).isoformat()
     if x and x["e"] == "fuera": return False
@@ -592,8 +592,8 @@ if __name__ == "__main__":
     except subprocess.CalledProcessError as e: print("Sin fichas para compartir:", e.stderr[-600:])
     except Exception as e: print("Sin fichas para compartir:", e)
     # Safari guarda la página unos minutos: cada página lleva su versión y, si hay otra más nueva, se recarga una vez
-    import shutil; shutil.copytree(AQUI / "iconos", AQUI / "web" / "iconos", dirs_exist_ok=True)
+    import shutil; shutil.copytree(AQUI / "iconos", AQUI / "web" / "iconos", dirs_exist_ok=True); shutil.copytree(AQUI / "raiz", AQUI / "web", dirs_exist_ok=True)
     import time; ver = str(int(time.time())); (AQUI / "web" / "version.txt").write_text(ver)
     for p in ("index.html", "uk.html", "garaje.html"):
         f = AQUI / "web" / p; s = f.read_text(encoding="utf-8"); i = s.rindex("</body>")
-        f.write_text(s[:i] + '<script>fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{const q=new URLSearchParams(location.search);if(+v>' + ver + '&&!q.has("code")&&!q.has("error")&&q.get("v")!==v){q.set("v",v);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{})</script>\n' + s[i:], encoding="utf-8")
+        f.write_text(s[:i] + '<script>{const nueva=()=>fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{const q=new URLSearchParams(location.search);if(+v>' + ver + '&&!q.has("code")&&!q.has("error")&&q.get("v")!==v){q.set("v",v);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{});nueva();let ido=0;if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.addEventListener("visibilitychange",()=>{if(document.hidden)ido=Date.now();else if(ido&&Date.now()-ido>18e5&&!/garaje/.test(location.pathname))nueva()})}</script>\n' + s[i:], encoding="utf-8")

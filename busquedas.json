@@ -3741,47 +3741,6 @@
      0
     ]
    }
-  },
-  {
-   "id": "tesla-m3",
-   "grupo": 3,
-   "url": "https://www.autoscout24.de/lst/tesla/model-3?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2019&fregto=2022&kmto=130000&fuel=E&powerfrom=147&powerto=368&powertype=kw",
-   "a": [
-    2019,
-    2022
-   ],
-   "km": 130000,
-   "cv": [
-    200,
-    500
-   ],
-   "n": [
-    [
-     ".",
-     "Tesla Model 3"
-    ]
-   ],
-   "f": "Tesla Model 3",
-   "slug": "tesla-model-3-elektro",
-   "no": "(?!)",
-   "pmax": 45000,
-   "ficha": {
-    "nuevo": 50000,
-    "tipo": 0.0,
-    "iv": 40.0,
-    "die": false,
-    "ele": true,
-    "mot": [
-     "Eléctrico",
-     "-",
-     0,
-     0,
-     3,
-     "Pide la salud de la batería, brazos de suspensión delanteros y garantía restante.",
-     500,
-     0
-    ]
-   }
   }
  ],
  "uk": [
