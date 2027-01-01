@@ -20384,7 +20384,7 @@
 "u": "https://www.autoscout24.de/angebote/mercedes-benz-a-45-amg-benzin-a5f7bcfa-091c-43dd-8860-0e428bdcce0c",
 "v": 2,
 "r": 0,
-"i": "https://prod.pictures.autoscout24.net/listing-images/a5f7bcfa-091c-43dd-8860-0e428bdcce0c_c0c401fd-e3a7-4479-9a0c-64fe5fb857ce.jpg/720x540.webp",
+"i": "https://prod.pictures.autoscout24.net/listing-images/a5f7bcfa-091c-43dd-8860-0e428bdcce0c_f1a44e20-4fc2-4367-a70f-147ac76fac4d.jpg/720x540.webp",
 "q": "2027-01-01",
 "wa": "31683606028",
 "tl": "31728080693",
@@ -22656,8 +22656,7 @@
 "r": 0,
 "i": "https://prod.pictures.autoscout24.net/listing-images/92a0b3a7-6ebb-4a4f-a545-60741f34edf7_20c32eb0-e8c3-44e6-aea8-f0a27ab5270b.jpg/720x540.webp",
 "q": "2027-01-01",
-"w": 1,
-"no": 1
+"w": 1
 },
 {
 "n": "Ford Fiesta ST",
@@ -28854,6 +28853,25 @@
 "q": "2027-01-01",
 "tl": "4966912580058",
 "vd": "Classic-Haus",
+"w": 1
+},
+{
+"n": "Volkswagen Golf 7 R",
+"m": "Volkswagen",
+"f": "Golf 7 R",
+"a": 2014,
+"k": 137839,
+"p": 19000,
+"o": "",
+"c": "Países Bajos",
+"l": "Rhenen",
+"d": "2027-01-01",
+"t": "300 CV",
+"u": "https://www.autoscout24.de/angebote/volkswagen-golf-r-benzin-69379c18-8dd3-4490-9a34-5d2eaa52c709",
+"v": 2,
+"r": 0,
+"i": "https://prod.pictures.autoscout24.net/listing-images/69379c18-8dd3-4490-9a34-5d2eaa52c709_62648f16-cc5d-4bdd-adf5-e08a5b4fa70a.jpg/720x540.webp",
+"q": "2027-01-01",
 "w": 1
 }
 ]
