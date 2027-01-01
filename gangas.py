@@ -127,7 +127,7 @@ def evalua(x, M, E):
     """Ficha de la ganga para la web, o None si no compensa."""
     l = M.get(grupo(x)); v = mercado.parecidos([list(y) for y in l["l"]], x["a"], x["k"], x["cv"]) if l else []
     if not v: return None
-    es = [round(mercado.pct(v, .25)), round(mercado.pct(v, .5)), len(v)]; av, arr = averia(x)
+    es = [round(mercado.pct(v, .25)), round(mercado.pct(v, .5)), len(v)]; av, arr = averia(x); arr = max(arr, round(es[1] * .2 / 500) * 500) if av else 0      # en uno caro, todo cuesta más
     if x["p"] < es[0] * (.2 if av else .45): return None             # regalado y sin explicación: casi siempre es una estafa
     m, c = cuentas(x, es, arr)
     if m < MIN * .8 or c > TOPE_JOYA * 1.05 or c > TOPE * 1.05 and m / c < .35: return None
