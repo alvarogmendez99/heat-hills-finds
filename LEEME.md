@@ -77,3 +77,5 @@ Tabla `ORIG` en `plantilla.html`. Desde Reino Unido solo se libra lo fabricado a
 ## Publicar y mantener
 
 `publicar.yml` publica en minutos lo que se sube a `main`. `actualizar.yml` busca coches cada 30 minutos, y en cada pasada consulta la base de datos del Garage para que Supabase no la pause por falta de uso. Los iconos y la aplicación instalable están en `iconos/`.
+
+Con más de 30 años y original se cuenta como pieza de colección (partida 9705): sin arancel e IVA del 10 %. Si consta algún cambio o cumple los 30 este año, se queda la horquilla.
