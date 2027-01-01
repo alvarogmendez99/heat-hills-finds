@@ -91,22 +91,36 @@ header nav a[aria-current]{color:#fff!important}header nav a[aria-current]::afte
 #fin{padding:26px 0 60px}
 @media(min-width:900px){#ficha .par{display:grid;grid-template-columns:1fr 1fr}#ficha .par .in{max-width:550px}#ficha .par section:first-child .in{margin-right:0}#ficha .par section:last-child .in{margin-left:0}}
 </style>
+<style>
+/* Viabilidad: la ficha de Finds, con lo que vais sabiendo del coche */
+#via{--c:#4a4a4e}#via .num{border:2px solid var(--ink);padding:14px;--c:#4a4a4e}#via .num.m2{--c:#0b7a43}#via .num.m1{--c:#8a5a00}#via .num.m0{--c:#d6003c}
+#via .niv{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}#via .niv b{color:var(--c);font-size:20px}#via .tri{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}#via .tri small{display:block;font-size:15px}#via .tri b{font-size:24px;white-space:nowrap}#via .tri .dos{display:block;grid-column:span 2}#via .tri .q{background:var(--c);color:#fff;padding:7px 10px}
+#via .barra{position:relative;height:12px;background:var(--line);margin:12px 0 8px}#via .barra i{position:absolute;top:0;bottom:0;background:var(--c)}#via .barra u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}#via .pie{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+#via .cta{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}#via .cta th{text-align:left;font-weight:500;padding:7px 6px 7px 0}#via .cta td{text-align:right;white-space:nowrap;padding:7px 0 7px 10px;width:1%}#via .cta tr{border-bottom:1px solid var(--line);background:none}#via .cta .g{border:0}#via .cta .g th{color:var(--soft);padding:14px 0 0;font-size:15px}#via .cta .s{font-size:16px;color:inherit}#via .cta .s th,#via .cta .s td,#via .cta .fin th,#via .cta .fin td{font-weight:700}#via .cta .fin{font-size:19px}#via .cta .m2{color:#0b7a43}#via .cta .m1{color:#8a5a00}#via .cta .m0{color:#d6003c}
+#via h3{font-size:22px;margin:26px 0 10px}#via dl{margin:0}#via dt{font:400 19px/1 "Alfa Slab One",serif;text-transform:uppercase;margin-top:20px}#via dd{margin:6px 0 0}#via small{display:block;font-size:15px;color:var(--soft);margin-top:4px}#via .tri .q small{color:#fff;margin:0}#via .ck,#via .imp{list-style:none;margin:6px 0;padding:0}#via .ck li{display:flex;gap:9px;padding:3px 0}#via .ck span{width:14px;flex:none;font-weight:700;color:#d6003c}#via .ck .si span{color:#0b7a43}#via .imp li{padding:10px 0;border-bottom:1px solid var(--line)}#via .imp div{display:flex;justify-content:space-between;gap:12px}#via .imp div b:last-child{white-space:nowrap}
+#via details{border:2px solid var(--ink);margin-top:14px}#via summary{padding:12px 14px;font-weight:700}#via details>div{padding:0 14px 16px}#via form{display:grid;gap:12px}#vreb{margin:10px 0 0;padding:11px 14px;background:var(--ama);font-weight:700}#vreb:empty{display:none}
+</style>
 <main id="ficha" hidden>
 <div class="alto"><div class="in"><button class="b" id="vol">← Garage</button><h2 id="ft"></h2><span class="cin" id="fc"></span><div class="gor" id="fp"></div><p id="fl" style="margin:0 0 14px"></p><div class="fila"><button class="b" id="star"></button><a class="b" id="fu" target="_blank" rel="noopener">Ver anuncio</a></div></div></div>
 <img id="port" alt="Foto del coche" referrerpolicy="no-referrer" onerror="this.hidden=true" hidden>
 <section class="t"><div class="in"><h2>¿Cómo va?</h2><div id="fases2"></div></div></section>
+<section id="via"><div class="in"><h2>¿Sale a cuenta?</h2><div id="vres" aria-live="polite"><p class="s">Calculando…</p></div><p id="vreb"></p>
+<details open><summary>Costes, de allí a Barcelona</summary><div id="vtab"></div></details>
+<details><summary>El viaje: gasolina, peajes, hotel y dietas</summary><div><div class="fila" id="vmod" role="group" aria-label="Cómo lo traéis" style="margin:4px 0 12px"></div><form id="fvia" hidden><div data-m="coche" class="dos"><label>Kilómetros<input data-c="vkm" data-num inputmode="decimal"></label><label>Litros a los 100<input data-c="vcon" data-num inputmode="decimal"></label><label>Gasolina (€/l)<input data-c="vgas" data-num inputmode="decimal"></label><label>Peajes (€)<input data-c="vpea" data-num inputmode="decimal" placeholder="0"></label><label>Noches<input data-c="vnoc" data-num inputmode="decimal" placeholder="0"></label><label>Hotel por noche (€)<input data-c="vhot" data-num inputmode="decimal" placeholder="0"></label></div><div data-m="grua"><label>Grúa o transportista (€)<input data-c="vgru" data-num inputmode="decimal" placeholder="0"></label></div><div class="dos"><label>Billetes de ida, todos (€)<input data-c="vida" data-num inputmode="decimal" placeholder="0"></label><label>Dietas, todas (€)<input data-c="vdie" data-num inputmode="decimal" placeholder="0"></label></div></form><p class="s" id="vsum" style="margin-top:10px"></p></div></details>
+<form id="fcal" style="margin-top:16px"><div class="dos"><label>Arreglos al llegar (€)<input data-c="arr" data-num inputmode="decimal"></label><label>Lo venderíais por (€)<input data-c="vesp" data-num inputmode="decimal"></label></div><p class="s">Si lo dejas vacío, uso la estimación de Finds.</p></form>
+<div id="vtec"></div><details><summary>Viabilidad, impuestos y papeles</summary><div><dl id="vmas"></dl></div></details></div></section>
 <div class="par">
 <section><div class="in"><h2>El vendedor</h2><form id="fvend"><div class="dos"><label>Nombre<input data-c="vnom"></label><label>Teléfono con prefijo<input data-c="vtel" type="tel" placeholder="+49…"></label></div><label>¿Qué nos ha dicho?<textarea data-c="feed" placeholder="Lo último que sabemos"></textarea></label><div class="dos"><label>Lo deja en (€)<input data-c="pactado" data-num inputmode="decimal"></label><label>Hablado el<input data-c="ult" type="date"></label></div><div class="dos"><label>Siguiente paso<input data-c="prox" placeholder="Pedir vídeo en frío"></label><label>Para el día<input data-c="proxf" type="date"></label></div></form><p class="s" id="guar" role="status">Se guarda solo.</p><div class="fila" id="llam"></div><div class="chk" id="chk"></div></div></section>
 <section class="g"><div class="in"><h2>Diario, fotos y vídeos</h2><form id="fnota"><textarea id="nota" aria-label="Nota" placeholder="Qué ha pasado, qué han contestado…"></textarea><label id="lsub">Fotos o vídeos de WhatsApp<input id="arch" type="file" multiple accept="image/*,video/*,application/pdf"></label><p class="s" id="nest" role="status">Vídeos de hasta 50 MB.</p><button class="b n">Guardar en el diario</button></form><div id="diario"></div></div></section>
 </div>
-<section><div class="in"><h2>Los números</h2><div id="tot"></div><form id="fgas"><div id="cats" role="group" aria-label="Tipo de gasto"></div><div class="dos"><label>Importe (€)<input id="gi" inputmode="decimal" required></label><label>Lo paga<select id="gp"></select></label></div><div class="dos"><label>Día<input id="gf" type="date"></label><label id="lgl" hidden>Litros<input id="gl" inputmode="decimal"></label></div><label>Nota<input id="gn" placeholder="Vuelo Barcelona–Ámsterdam"></label><p class="s" id="gest" role="alert"></p><button class="b n">Apuntar gasto</button></form><div id="gastos"></div><p style="margin:22px 0 8px;font-weight:700">¿Quién va en esta compra?</p><div class="fila" id="van"></div><p class="s" style="margin-top:6px">El coche y su beneficio cuentan para el nivel de los que van, a partes iguales.</p><label style="margin-top:22px">Vendido por (€)<input data-c="venta" data-num inputmode="decimal" placeholder="Cuando se venda"></label></div></section>
+<section><div class="in"><h2>Lo gastado de verdad</h2><div id="tot"></div><form id="fgas"><div id="cats" role="group" aria-label="Tipo de gasto"></div><div class="dos"><label>Importe (€)<input id="gi" inputmode="decimal" required></label><label>Lo paga<select id="gp"></select></label></div><div class="dos"><label>Día<input id="gf" type="date"></label><label id="lgl" hidden>Litros<input id="gl" inputmode="decimal"></label></div><label>Nota<input id="gn" placeholder="Vuelo Barcelona–Ámsterdam"></label><p class="s" id="gest" role="alert"></p><button class="b n">Apuntar gasto</button></form><div id="gastos"></div><p style="margin:22px 0 8px;font-weight:700">¿Quién va en esta compra?</p><div class="fila" id="van"></div><p class="s" style="margin-top:6px">El coche y su beneficio cuentan para el nivel de los que van, a partes iguales.</p><label style="margin-top:22px">Vendido por (€)<input data-c="venta" data-num inputmode="decimal" placeholder="Cuando se venda"></label></div></section>
 <div class="in" id="fin"><div id="borra"></div></div>
 </main>
 <script src="garaje.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mil=n=>String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+$)/g,"."),eu=n=>(n<0?"−":"")+mil(n)+" €",euc=n=>Number.isInteger(n)?eu(n):n.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+,)/g,".")+" €",sig=n=>(n>0?"+":"")+eu(n);
-const FASES=["Guardado","Contactado","Hablando","Vamos a verlo","Comprado","En venta","Vendido","Descartado"],CATS=["Compra","Billetes","Gasolina","Peajes","Hotel","Dietas","Transporte","Papeles e impuestos","Taller","Otros"],CHK=["Sin golpes ni siniestros","Facturas de mantenimiento","Papeles en regla y a su nombre","ITV o inspección en vigor","Vídeo del arranque en frío","Fotos de los bajos","Kilómetros con pruebas","Sin averías conocidas"];
+const FASES=["Guardado","Contactado","Hablando","Vamos a verlo","Comprado","En venta","Vendido","Descartado"],CATS=["Compra","Billetes","Gasolina","Peajes","Hotel","Dietas","Transporte","Papeles e impuestos","Taller","Otros"],CHK=["Sin golpes ni siniestros","Facturas de mantenimiento","Papeles en regla y a su nombre","ITV o inspección en vigor","Vídeo del arranque en frío","Fotos de los bajos","Kilómetros con pruebas","Sin averías conocidas","Volante a la izquierda, confirmado"];
 const lee=(k,x)=>{try{return localStorage.getItem(k)??x}catch{return x}},pon=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const hoy=()=>{const d=new Date;return[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")},dia=f=>f?f.split("-").reverse().slice(0,2).join("/"):"";
 const num=(s,lit)=>{s=String(s).replace(/[€£\s]/g,"");if(!s)return 0;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(!lit&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");const n=+s;return isFinite(n)&&n>=0?Math.round(n*100)/100:NaN};
@@ -157,6 +171,38 @@ function diario(c){
  const l=D.filter(d=>d.coche===c.id).sort((a,b)=>b.ts-a.ts),h=l.map(d=>`<div class="ent"><p class="s">${esc(nom(d.por))}, ${new Date(d.ts).toLocaleString("es",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</p>${d.txt?`<p class="txt">${esc(d.txt)}</p>`:""}${d.media?.length?`<div class="media">${d.media.map(m=>`<div>${/^video/.test(m.t)?`<video src="${esc(url(m))}" controls playsinline preload="metadata"></video>`:/pdf/.test(m.t)?`<a class="b" href="${esc(url(m))}" target="_blank" rel="noopener">Abrir PDF</a>`:`<a href="${esc(url(m))}" target="_blank" rel="noopener"><img src="${esc(url(m))}" alt="Foto del diario" loading="lazy"></a>${c.foto===m.id?"":`<button class="b" data-port="${esc(m.id)}">De portada</button>`}`}</div>`).join("")}</div>`:""}<button class="lk" data-bd="${esc(d.id)}">Borrar</button></div>`).join("")||'<p class="s" style="margin-top:16px">Aún no hay nada apuntado.</p>';
  if($("diario").dataset.h!==h){$("diario").innerHTML=h;$("diario").dataset.h=h}
 }
+// ---------- Viabilidad: las mismas cuentas que en Finds (el código sale de plantilla.html al montar la web) ----------
+const CAMBIO=@@CAMBIO@@,MOTORF=(COCHES,yo)=>{const ACTUALIZADO="@@HOY@@",mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,"."),norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+@@MOTOR@@
+const sinM="Coche preparado o poco común: pide la ficha del motor, quién lo hizo, cuándo y las facturas.";
+if(!yo.V&&!yo.arr)yo.arr=(MOT[yo.f]||[])[6]||600;
+return{c:yo,num:numeros(yo),tabla:yo.p?tabla(yo):"",dl:analiza(yo).replace(sinM,()=>{const m=NOTA[yo.f];return m?`<b>${m[0]}</b>, distribución por ${m[1]}. ${m[5]}`:sinM}),con:p=>yo.V?cuentas(yo,yo.V,p).m:null,bar:p=>coste(yo,p).m}};
+let TODO=null,pido=0,memo=["",null];
+const carga=()=>{if(pido)return;pido=1;fetch("datos.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>{TODO=l;pinta()}).catch(()=>{pido=0;$("vres").innerHTML='<p class="s">No he podido cargar las cuentas. Comprueba la conexión y vuelve a entrar en el coche.</p>'})};
+const LEJOS={Francia:650,Italia:1000,Portugal:1200,Suiza:900,Luxemburgo:1200,Bélgica:1350,"Países Bajos":1500,Alemania:1500,Austria:1700,Eslovenia:1450,Chequia:1750,Eslovaquia:1850,Hungría:1950,Polonia:2200,Dinamarca:2100,Irlanda:2100,"Reino Unido":1500,Suecia:2700,Noruega:3000,Lituania:2900,Letonia:3100,Estonia:3400,Finlandia:3500};
+const viaje=c=>c.vmodo==="coche"?(+c.vkm||0)/100*(+c.vcon||0)*(+c.vgas||0)+(+c.vpea||0)+(+c.vnoc||0)*(+c.vhot||0)+(+c.vida||0)+(+c.vdie||0):c.vmodo==="grua"?(+c.vgru||0)+(+c.vida||0)+(+c.vdie||0):null;
+const empieza=(c,m)=>{const o={vmodo:m};if(m==="coche"&&c.vkm===undefined){const k=LEJOS[c.c]||1300,n=Math.floor(k/1000);Object.assign(o,{vkm:k,vcon:10,vgas:1.6,vpea:Math.min(130,Math.round(k*.08)),vnoc:n,vhot:75});if(c.vida===undefined)o.vida=160;if(c.vdie===undefined)o.vdie=70*(n+1)}if(m==="grua"&&c.vgru===undefined)o.vgru=Math.round((LEJOS[c.c]||1300)*1.2/50)*50;return o};
+function viab(c){
+ const t=viaje(c);$("vmod").innerHTML=boton("Conduciéndolo",c.vmodo==="coche",'data-vm="coche"')+boton("En grúa",c.vmodo==="grua",'data-vm="grua"')+(c.vmodo?boton("Estimación de Finds",false,'data-vm=""'):"");
+ $("fvia").hidden=!c.vmodo;for(const e of document.querySelectorAll("#fvia [data-m]"))e.hidden=e.dataset.m!==c.vmodo;
+ $("vsum").textContent=t===null?"Ahora cuenta la estimación de Finds para ese país. Elige cómo lo traéis y ajusta cada gasto.":c.vmodo==="coche"?`Gasolina ${eu((+c.vkm||0)/100*(+c.vcon||0)*(+c.vgas||0))}. El viaje entero, ${eu(t)}.`:`Traerlo en grúa, ${eu(t)} en total.`;
+ if(!TODO){carga();return}
+ const uk=c.mon==="£",b=TODO.find(x=>x.u===c.u)||{},igual=b.u?b:TODO.find(x=>x.n===c.n&&!!x.uk===uk)||{},f=c.f||igual.f||"";
+ // El anuncio puede desaparecer: lo que hace falta para las cuentas se guarda con el coche
+ if(b.u&&!c.f&&f){const o={f,v:b.v||0,r:b.r||0,t:b.t||"",lp:b.lp||[]};Object.assign(c,o);Garaje.cambia("coches",c.id,o).catch(()=>{})}
+ const aj=x=>({...x,t:x.t||"",r:x.r||0,v:x.v||0,lp:x.lp||[],l:x.l||"",d:"",a:x.a||0,c:x.c||"",...(x.uk?{p:(x.p||0)*CAMBIO,k:x.k?Math.round(x.k*1.609):0,c:"Reino Unido",v:1,r:/circuito/i.test(x.n)?1:0,t:(x.t||"")+(/modificad[oa]|preparad[oa]/i.test(x.t||"")?" potenciado":"")}:{})});
+ const an=c.p*(uk?CAMBIO:1),p=+c.pactado||an,yo=aj({...b,n:c.n,f,a:c.a,k:c.k,c:c.c,l:c.l,u:c.u||"",uk,p:c.p,t:c.t??b.t,r:c.r??b.r,v:c.v??b.v,lp:c.lp??b.lp,x:0});
+ Object.assign(yo,{p,pn:c.pactado?"Lo deja en":"",tr:t,vm:+c.vesp||0,arr:+c.arr||0});if(c.chk?.k8===1)yo.v=1;
+ const k=JSON.stringify(yo);let R=memo[0]===k?memo[1]:null;
+ if(!R){const pool=TODO.filter(x=>!x.x&&!!x.uk===uk&&x.u!==c.u).map(aj);R=MOTORF([...pool,yo],yo);memo=[k,R]}
+ const V=R.c.V,pon=(i,h)=>{if($(i).dataset.h!==h){$(i).innerHTML=h;$(i).dataset.h=h}};
+ pon("vres",p?R.num+(V?"":'<p class="s" style="margin-top:8px">No tengo anuncios españoles comparables. Pon abajo por cuánto lo venderíais y sale el beneficio.</p>'):'<p class="s">El anuncio no da precio. Apunta en «Lo deja en» lo que pide el vendedor y salen las cuentas.</p>');
+ pon("vreb",c.pactado&&an&&c.pactado!==an?`Cuentas con ${eu(c.pactado)}, lo que os deja el vendedor. Con los ${eu(an)} del anuncio ${V?`quedarían ${sig(R.con(an))}`:`costaría ${eu(R.bar(an)-R.bar(p))} más`}.`:"");
+ pon("vtab",p?R.tabla+"<small>Transporte, papeles y arreglos son estimaciones, salvo lo que hayáis puesto vosotros.</small>":'<p class="s">Falta el precio.</p>');
+ const d=document.createElement("dl");d.innerHTML=R.dl;const par=[...d.querySelectorAll("dt")].map(x=>[x.textContent,x.nextElementSibling.innerHTML]),tec=["Mi valoración","Motor"],h=l=>l.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b}</dd>`).join("");
+ pon("vtec","<dl>"+h(par.filter(x=>tec.includes(x[0])&&x[1]))+"</dl>");pon("vmas",h(par.filter(x=>!tec.includes(x[0])&&x[0]!=="Las cuentas")));
+ const a=document.querySelector('[data-c="arr"]'),s=document.querySelector('[data-c="vesp"]');a.placeholder=V&&!c.arr?mil(V.g):"";s.placeholder=V&&!c.vesp?mil(Math.round((V.lo+V.hi)/200)*100):"Sin datos";
+}
 const wa=t=>String(t||"").replace(/[^\d+]/g,"").replace(/^00/,"+");
 function ficha(){
  const c=coche();if(!c)return;
@@ -167,9 +213,9 @@ function ficha(){
  $("fases2").innerHTML=FASES.map((f,i)=>boton(f,c.fase===i,`data-fa="${i}"`)).join("");
  for(const e of document.querySelectorAll("#ficha [data-c]"))if(e!==document.activeElement&&!pend[e.dataset.c]){const v=c[e.dataset.c]??"";e.value=e.dataset.num!==undefined&&v?String(v).replace(".",","):v}
  const t=wa(c.vtel),d=t.replace("+","");$("llam").innerHTML=/^\+\d{8,15}$/.test(t)?`<a class="b n" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a><a class="b" href="tel:${t}">${t}</a>`:"";
- $("chk").innerHTML=CHK.map((x,i)=>{const e=c.chk?.["k"+i]||0;return`<button type="button" data-k="${i}" data-e="${e}">${x}<b>${["Sin saber","Bien","Mal"][e]}</b></button>`}).join("");
+ const hk=CHK.map((x,i)=>{const e=c.chk?.["k"+i]||0;return`<button type="button" data-k="${i}" data-e="${e}">${x}<b>${["Sin saber","Bien","Mal"][e]}</b></button>`}).join("");if($("chk").dataset.h!==hk){$("chk").innerHTML=hk;$("chk").dataset.h=hk}
  $("van").innerHTML=gente().map(n=>boton(esc(nom(n)),van(c).includes(n),`data-va="${esc(n)}"`)).join("");
- numeros(c);diario(c);
+ numeros(c);diario(c);try{viab(c)}catch(e){console.error(e);$("vres").innerHTML='<p class="s">No he podido hacer las cuentas de este coche.</p>'}
 }
 let visto=0;const pideficha=()=>{const p=P.find(p=>p.id===yo())||{};$("nombre").value=p.nombre||"";$("apodo").value=p.n||"";$("qe").textContent="";if(!$("quien").open)$("quien").showModal()};$("mif").onclick=pideficha;
 function pinta(){
@@ -184,7 +230,7 @@ function ruta(){
 // Los campos del vendedor se guardan solos al parar de escribir
 let pend={},rel;const vacia=()=>{clearTimeout(rel);const o=pend,id=act;pend={};if(!Object.keys(o).length)return;$("guar").textContent="Guardando…";cambia(o,id).then(k=>$("guar").textContent=k?"Guardado.":"No se ha guardado.")};
 $("ficha").addEventListener("input",e=>{const k=e.target.dataset.c;if(!k)return;let v=e.target.value;if(e.target.dataset.num!==undefined){v=num(v);if(isNaN(v)){$("guar").textContent="Escribe solo el número.";return}}pend[k]=v;clearTimeout(rel);rel=setTimeout(vacia,900)});
-$("ficha").addEventListener("focusout",e=>{if(e.target.dataset.c)vacia()});$("fvend").onsubmit=e=>{e.preventDefault();vacia()};
+$("ficha").addEventListener("focusout",e=>{if(e.target.dataset.c)vacia()});$("fvia").onsubmit=$("fcal").onsubmit=$("fvend").onsubmit=e=>{e.preventDefault();vacia()};
 const cats=()=>{$("cats").innerHTML=CATS.map(x=>boton(x,x===cat,`data-cat="${x}"`)).join("");$("lgl").hidden=cat!=="Gasolina"};
 function prepara(){cats();$("gf").value=hoy();const q=gente().length?gente():[yo()];$("gp").innerHTML=q.map(n=>`<option value="${esc(n)}"${n===yo()?" selected":""}>${esc(nom(n))}</option>`).join("");$("nest").textContent="Vídeos de hasta 50 MB.";$("gest").textContent=""}
 $("cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){cat=b.dataset.cat;cats()}};
@@ -198,6 +244,7 @@ $("fnota").onsubmit=async e=>{e.preventDefault();const id=act,txt=$("nota").valu
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,c=coche();
  if(d.de!==undefined){de=d.de;casa()}else if(d.f!==undefined){fase=+d.f;casa()}
  else if(d.fa!==undefined)cambia({fase:+d.fa});
+ else if(d.vm!==undefined)cambia(d.vm?empieza(c,d.vm):{vmodo:""});
  else if(d.k!==undefined)cambia({chk:{["k"+d.k]:((c.chk?.["k"+d.k]||0)+1)%3}});
  else if(d.va){const v=van(c),n=v.includes(d.va)?v.filter(x=>x!==d.va):[...v,d.va];if(n.length)cambia({va:Object.fromEntries(gente().map(x=>[x,n.includes(x)]))})}
  else if(d.gas!==undefined){const a=b.querySelector(".ag");b.classList.add("gas");a.style.transform="rotate(122deg)";setTimeout(()=>a.style.transform="rotate(92deg)",170);setTimeout(()=>a.style.transform="rotate(122deg)",330);setTimeout(()=>{b.classList.remove("gas");a.style.transform=`rotate(${ang(+a.dataset.k)}deg)`},520)}

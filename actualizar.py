@@ -462,6 +462,8 @@ def BUSQUEDA():
     """Resumen de la última búsqueda automática, para la línea de arriba de la web."""
     f = AQUI / "busqueda.json"; return f.read_text(encoding="utf-8") if f.exists() else "null"
 
+EUROPA = []   # lo que sale en Europa, para la ficha del garage
+
 def montar_uk(coches, mano, hoy):
     v = {c["u"]: c for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))
          if c["d"] >= (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat() or ESTADO.get(c["u"], {}).get("e") == "vivo"}
@@ -487,6 +489,17 @@ def montar_uk(coches, mano, hoy):
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
     g = (AQUI / "plantilla_garaje.html").read_text(encoding="utf-8")
     g = g.replace("@@LOGO@@", re.search(r'<img class="lo" src="([^"]+)"', t)[1]).replace("@@ICONO@@", re.search(r'<link rel="icon"[^>]*>', t)[0])
+    # El garage hace las mismas cuentas que las fichas: el código sale de plantilla.html
+    corte = lambda a, b: t[t.index(a):t.index(b)]
+    motor, k = re.subn(r'^\{let v=0;try\{v=\+localStorage.*\n', "", corte("const NUEVO=", "const MOT="), flags=re.M); assert k == 1
+    motor += re.search(r"^const MOT=.*$", t, re.M)[0] + "\n" + re.search(r"^const NOTA=.*$", s, re.M)[0] + "\n" + corte("const PAP=", "const BAN=") + corte("const CL=", "const proy=")
+    for a, b in {"@@MOTOR@@": motor, "@@HOY@@": hoy, "@@CAMBIO@@": str(fx)}.items(): assert a in g, a; g = g.replace(a, b)
+    # Todos los coches conocidos, también los retirados (x), para que un coche guardado no pierda su ficha
+    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
+    eu = {c["u"]: c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8"))}; act = {c["u"]: c for c in EUROPA}
+    datos = [lin(c, 0, 0) for c in act.values()] + [lin(c, 0, 1) for u, c in eu.items() if u not in act and not siniestrado(c)]
+    datos += [lin(c, 1, 0) for c in v.values()] + [lin(c, 1, 1) for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8")) if c["u"] not in v]
+    (AQUI / "web" / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (AQUI / "web" / "garaje.html").write_text(g, encoding="utf-8"); (AQUI / "web" / "garaje.js").write_bytes((AQUI / "garaje.js").read_bytes()); (AQUI / "web" / "noche.webp").write_bytes((AQUI / "noche.webp").read_bytes())
     if (AQUI / "muestra.html").exists(): (AQUI / "web" / "muestra.html").write_bytes((AQUI / "muestra.html").read_bytes())
     if (AQUI / "portada.png").exists(): (AQUI / "web" / "portada.png").write_bytes((AQUI / "portada.png").read_bytes())
@@ -515,7 +528,7 @@ def montar(coches, hoy, mano=()):
         elif not x["uk"] and x["n"] and x["p"]:
             pais = next((p for p in PAIS.values() if norm(p) in norm(x["l"])), "España")
             todos.append(dict(n=x["n"], m=x["m"], f=x["f"], a=x["a"], k=x["d"], p=x["p"], o="", c=pais, l=x["l"], d=x["dia"], t=x["t"], u=x["u"], v=0, r=0, i=x["i"]))
-    js = a_js(todos)
+    js = a_js(todos); EUROPA[:] = todos
     t = (AQUI / "plantilla.html").read_text(encoding="utf-8").replace("@@HOY@@", hoy).replace("@@DATOS@@", js).replace("@@BUSQUEDA@@", BUSQUEDA())
     (AQUI / "web").mkdir(exist_ok=True); (AQUI / "web" / "index.html").write_text(t, encoding="utf-8")
     print(f"{len(coches)} coches nuevos, {sum(1 for c in coches if c.get('i'))} con foto, {len(viejos)} guardados de otros portales")
