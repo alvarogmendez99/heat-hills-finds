@@ -536,3 +536,8 @@ if __name__ == "__main__":
     try: print(subprocess.run(["node", str(AQUI / "compartir.mjs")], capture_output=True, text=True, timeout=180, check=True).stdout.strip())
     except subprocess.CalledProcessError as e: print("Sin fichas para compartir:", e.stderr[-600:])
     except Exception as e: print("Sin fichas para compartir:", e)
+    # Safari guarda la página unos minutos: cada página lleva su versión y, si hay otra más nueva, se recarga una vez
+    import time; ver = str(int(time.time())); (AQUI / "web" / "version.txt").write_text(ver)
+    for p in ("index.html", "uk.html", "garaje.html"):
+        f = AQUI / "web" / p; s = f.read_text(encoding="utf-8"); i = s.rindex("</body>")
+        f.write_text(s[:i] + '<script>fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{const q=new URLSearchParams(location.search);if(+v>' + ver + '&&!q.has("code")&&!q.has("error")&&q.get("v")!==v){q.set("v",v);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{})</script>\n' + s[i:], encoding="utf-8")
