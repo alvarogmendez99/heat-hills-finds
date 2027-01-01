@@ -65,7 +65,7 @@ header nav a[aria-current]{color:#fff!important}header nav a[aria-current]::afte
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .car{--f:#fff;--x:#0c0c0c;--h:#d6003c;--ci:#0c0c0c;background:var(--f);color:var(--x);display:grid;grid-template-columns:38% minmax(0,1fr);text-decoration:none;border-bottom:2px solid var(--ink)}
 .car:nth-child(5n+1){--f:#0c0c0c;--x:#fff;--h:#f4ee00;--ci:#d6003c}.car:nth-child(5n+3){--f:#00b9bd;--h:#0c0c0c;--ci:#d6003c}.car:nth-child(5n+5){--f:#d6003c;--x:#fff;--h:#f4ee00}
-.foto{position:relative;min-height:150px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--x) 28%,var(--f)) 0 2px,transparent 2px 12px)}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nof{position:absolute;inset:auto 8px 8px;color:#c9c9cf;font:italic 600 13px/1.2 Archivo,Inter,Arial,sans-serif}.foto{position:relative;min-height:150px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--x) 28%,var(--f)) 0 2px,transparent 2px 12px)}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tx{padding:12px 12px 14px}.tx h3{font-size:25px;color:var(--h);overflow-wrap:break-word}.cin{display:inline-block;background:var(--ci);color:#fff;font:15px/1 "Share Tech Mono",monospace;text-transform:uppercase;padding:7px 9px 7px 22px;margin:9px 0 9px -20px;transform:rotate(-2.5deg);position:relative}.tx .gor{font-size:25px}.tx p{margin:5px 0 0;font-size:16px}
 .fa{display:inline-block;background:var(--x);color:var(--f);font-weight:700;padding:3px 8px;font-size:15px}
 #vacio{padding:30px 16px 60px;text-align:center}
@@ -143,13 +143,14 @@ header nav{flex:none!important;display:flex!important;gap:6px;margin:0 0 0 auto!
 }
 @media(min-width:760px){:root{--bor:max(16px,calc((100vw - 1100px)/2 + 16px))}#lista{margin:18px var(--bor) 30px;padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}#lista .car{border:1px solid #ffffff2e!important}#cifras{padding:0 calc(var(--bor) - 16px)}#invi,#vacio{margin-left:var(--bor)!important;margin-right:var(--bor)!important;max-width:none!important}}
 @media(min-width:1100px){header .in>img,header .in>h1{margin:0!important}:root{--bor:calc((100vw - min(94vw,1640px))/2 + 16px)}#ficha .in{max-width:1200px}#ficha .par .in{max-width:600px}}
-/* ---- Marca: Heat Hills Club manda; Finds o Garage es el capítulo ---- */
-:root{--lw:min(74vw,310px)}header .in{padding-top:20px!important}
-header .in>h1.mk{all:unset;display:block!important;position:relative;width:var(--lw);margin:0 auto 6px!important;padding:0 0 calc(var(--lw)*.045)!important;height:auto!important;transform:none!important}
-header h1.mk img{display:block!important;width:100%!important;height:auto!important;margin:0!important}
-header h1.mk span{position:absolute;left:3%;width:70%;top:59%;margin:0!important;padding:0!important;border:0;text-align:center;font:400 calc(var(--lw)*.185)/1 "Mr Dafoe",cursive!important;letter-spacing:.01em;text-transform:none;color:var(--turq);-webkit-text-fill-color:currentColor;background:none;filter:none;text-shadow:.03em .03em 0 var(--red);transform:rotate(-5deg);white-space:nowrap}
-@media(min-width:700px){:root{--lw:330px}}@media(min-width:1100px){:root{--lw:290px}header .in{padding-top:0!important;min-height:136px!important}header .in>h1.mk{margin:0!important;flex:none}header nav a,header nav a[aria-current]{padding:57px 22px 55px!important}}
-@media(min-width:2100px){:root{--lw:350px}header .in{min-height:158px!important}header nav a,header nav a[aria-current]{padding:67px 28px 65px!important;font-size:19px!important}}
+/* ---- Marca: Heat Hills Club | Finds o Garage, en una línea ---- */
+:root{--lw:min(52vw,250px);--cap:min(11.5vw,56px)}header .in{padding-top:20px!important}
+header .in>h1.mk{all:unset;display:flex!important;align-items:center;justify-content:center;gap:calc(var(--lw)*.075);width:max-content;max-width:100%;margin:0 auto 12px!important;padding:0!important;height:auto!important;transform:none!important}
+header h1.mk img{display:block!important;flex:none;width:var(--lw)!important;height:auto!important;margin:0!important}
+header h1.mk span{position:static;display:block;margin:0!important;padding:.12em .1em .16em calc(var(--lw)*.085)!important;border:0;border-left:2px solid #ffffff59;text-align:left;font:400 var(--cap)/1 "Mr Dafoe",cursive!important;letter-spacing:.01em;text-transform:none;color:var(--turq);-webkit-text-fill-color:currentColor;background:none;filter:none;text-shadow:.03em .03em 0 var(--red);transform:none;white-space:nowrap}
+header::before{max-width:none!important;margin:0!important;background-size:cover!important;background-position:50% 42%!important;-webkit-mask:linear-gradient(#000 30%,#0000)!important;mask:linear-gradient(#000 30%,#0000)!important}
+@media(min-width:700px){:root{--lw:290px;--cap:68px}}@media(min-width:1100px){:root{--lw:280px;--cap:70px}header .in{padding-top:0!important;min-height:128px!important}header .in>h1.mk{margin:0!important;flex:none}header nav a,header nav a[aria-current]{padding:53px 22px 51px!important}}
+@media(min-width:2100px){:root{--lw:340px;--cap:86px}header .in{min-height:150px!important}header nav a,header nav a[aria-current]{padding:63px 28px 61px!important;font-size:19px!important}}
 </style>
 <script src="garaje.js?v=6"></script>
 <script>
@@ -163,7 +164,7 @@ let C=[],D=[],G=[],P=[],listo=0,act="",de="",fase=-1,cat="Compra",seguro=false,U
 const falla=e=>{const c=e?.code;if(c==="sesion"){mira();return}$("aviso").textContent={permiso:"Tu correo no tiene permiso en este garage.",lleno:"No queda sitio en este dispositivo.",falta:"Ese coche ya no está en el garage.",grande:"El archivo es demasiado grande."}[c]||"No se ha guardado. Comprueba la conexión y repite.";$("aviso").hidden=false;scrollTo(0,0)};
 const local=!Garaje.conectado,bien=()=>{$("aviso").hidden=!local;$("aviso").textContent="De momento se guarda solo en este dispositivo. Falta conectarlo para verlo los dos."};
 const yo=()=>Garaje.yo(),gente=()=>P.map(p=>p.id),nom=i=>P.find(p=>p.id===i)?.n||(i===yo()?"Tú":"Tu socio"),fans=c=>Object.keys(c.fans||{}).filter(k=>c.fans[k]),gs=id=>G.filter(g=>g.coche===id),suma=l=>l.reduce((s,g)=>s+(+g.imp||0),0);
-const url=m=>U[m.id]||"",port=c=>c.foto&&U[c.foto]||(/^https:\/\//.test(c.i||"")?c.i:"");
+const url=m=>U[m.id]||"",viva=i=>{const o=/[?&]oe=([0-9A-F]{8})/i.exec(i||"");return/^https:\/\//.test(i||"")&&!(o&&parseInt(o[1],16)*1e3<Date.now())?i:""},finds=c=>TODO&&(TODO.find(x=>x.u===c.u)||{}).i,port=c=>c.foto&&U[c.foto]||viva(finds(c))||viva(c.i);
 // Quién va en la compra de un coche: si nadie lo ha cambiado, todos
 const van=c=>{const v=gente().filter(n=>c.va?.[n]);return v.length?v:gente()};
 // Quién debe a quién: cada coche, a partes iguales entre los que van en él
@@ -192,7 +193,7 @@ function casa(){
  $("n").textContent=l.length===1?"1 coche":l.length+" coches";
  $("de").innerHTML=boton("De todos",de==="",'data-de=""',viva.length)+q.map(n=>boton(n===yo()?"Míos":"De "+esc(nom(n)),de==="n"+n,`data-de="n${esc(n)}"`,viva.filter(c=>c.fans?.[n]).length)).join("")+(q.length>1?boton("Nos gustan a los dos",de==="2",'data-de="2"',viva.filter(c=>fans(c).length>1).length):"");
  $("fases").innerHTML=boton("En marcha",fase<0,'data-f="-1"')+FASES.map((f,i)=>[f,i,l0.filter(c=>c.fase===i).length]).filter(x=>x[2]||x[1]===fase).map(([f,i,k])=>boton(f,fase===i,`data-f="${i}"`,k)).join("");
- $("lista").innerHTML=l.map(c=>{const g=suma(gs(c.id));return`<a class="car" href="#${c.id}"><span class="foto">${port(c)?`<img src="${esc(port(c))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><span class="tx"><h3>${esc(c.n)}</h3><span class="cin">${[c.a,c.k?mil(c.k)+(c.mon==="£"?" millas":" km"):""].filter(Boolean).join(" · ")||"Sin datos"}</span><div class="gor">${c.p?mil(c.p)+" "+c.mon:"Sin precio"}</div><p><span class="fa">${FASES[c.fase]||FASES[0]}</span></p>${c.prox?`<p><b>${esc(c.prox)}</b>${c.proxf?", "+dia(c.proxf):""}</p>`:""}${g?`<p>Gastado: ${eu(g)}</p>`:""}<p>★ ${esc(fans(c).map(nom).join(" y "))||"Nadie"}</p></span></a>`}).join("");
+ if(!TODO&&l.some(c=>!port(c)||/fbcdn/.test(c.i||"")))carga();$("lista").innerHTML=l.map(c=>{const g=suma(gs(c.id));return`<a class="car" href="#${c.id}"><span class="foto">${port(c)?`<img src="${esc(port(c))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'<small class="nof">Sin foto: súbela en el diario</small>'}</span><span class="tx"><h3>${esc(c.n)}</h3><span class="cin">${[c.a,c.k?mil(c.k)+(c.mon==="£"?" millas":" km"):""].filter(Boolean).join(" · ")||"Sin datos"}</span><div class="gor">${c.p?mil(c.p)+" "+c.mon:"Sin precio"}</div><p><span class="fa">${FASES[c.fase]||FASES[0]}</span></p>${c.prox?`<p><b>${esc(c.prox)}</b>${c.proxf?", "+dia(c.proxf):""}</p>`:""}${g?`<p>Gastado: ${eu(g)}</p>`:""}<p>★ ${esc(fans(c).map(nom).join(" y "))||"Nadie"}</p></span></a>`}).join("");
  niveles();
  $("vacio").hidden=!!l.length;$("vacio").textContent=C0.length?"No hay ninguno aquí. Prueba con otra fase.":"Todavía no hay coches. Toca la estrella de uno en Europa o en UK y aparecerá aquí.";
 }

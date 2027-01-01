@@ -523,7 +523,7 @@ def montar_uk(coches, mano, hoy):
     motor += re.search(r"^const MOT=.*$", t, re.M)[0] + "\n" + re.search(r"^const NOTA=.*$", s, re.M)[0] + "\n" + corte("const PAP=", "const BAN=") + corte("const CL=", "const proy=")
     for a, b in {"@@MOTOR@@": motor, "@@HOY@@": hoy, "@@CAMBIO@@": str(fx)}.items(): assert a in g, a; g = g.replace(a, b)
     # Todos los coches conocidos, también los retirados (x), para que un coche guardado no pierda su ficha
-    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv", "es") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
+    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv", "es", "i") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
     eu = {c["u"]: c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8"))}; act = {c["u"]: c for c in EUROPA}
     datos = [lin(c, 0, 0) for c in act.values()] + [lin(c, 0, 1) for u, c in eu.items() if u not in act and not siniestrado(c)]
     datos += [lin(c, 1, 0) for c in v.values()] + [lin(c, 1, 1) for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8")) if c["u"] not in v]
