@@ -1,1 +1,1 @@
-{"hora": "2027-01-01T14:59+00:00", "dia": "2027-01-01", "turno": 3, "nuevos": 4220, "retirados": 0, "bajadas": 0, "leidos": 4987, "fallos": ["audi-q3-20tdi: HTTPError HTTP Error 502: Bad Gateway"]}
+{"hora": "2027-01-01T15:26+00:00", "dia": "2027-01-01", "turno": 4, "nuevos": 4223, "retirados": 0, "bajadas": 0, "leidos": 459, "fallos": []}
