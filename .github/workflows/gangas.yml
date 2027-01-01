@@ -1,0 +1,42 @@
+name: Buscar gangas
+on:
+  schedule:
+    - cron: "23 4,11,18 * * *"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: Minutos para leer Europa, España y las ya guardadas
+        default: "45,50,12"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gangas
+jobs:
+  gangas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recuperar los precios ya vistos
+        uses: actions/cache@v4
+        with:
+          path: memoria
+          key: memoria-${{ github.run_id }}
+          restore-keys: memoria-
+      - run: python gangas.py
+        env:
+          MINUTOS: ${{ inputs.minutos || '45,50,12' }}
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name finds
+          git config user.email finds@users.noreply.github.com
+          git add gangas.json gangas_info.json
+          git diff --cached --quiet || (git commit -m "Gangas" && git pull --rebase && git push && gh workflow run publicar.yml)

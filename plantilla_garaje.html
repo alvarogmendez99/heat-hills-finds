@@ -41,7 +41,7 @@ header nav a,header nav a[aria-current]{position:relative;background:none!import
 header nav a[aria-current]{color:#fff!important}header nav a[aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:34px;height:3px;margin-left:-17px;background:#f4ee00}
 </style>
 <header><div class="in"><h1 class="mk"><img src="iconos/logo.svg?v=3" alt="Heat Hills Club" width="2227" height="601"><span>Garage</span></h1>
-<nav aria-label="Mercado"><a href="./">Europa</a><a href="uk.html">UK</a><a href="./#buscar">Buscador</a><a href="garaje.html" aria-current="page">Garage</a></nav></div></header><script>{const h=document.querySelector("header"),n=h.querySelector("nav"),f=()=>h.style.setProperty("--sube",n.offsetHeight-h.offsetHeight+"px");f();addEventListener("resize",f);document.fonts?.ready.then(f);addEventListener("load",f)}</script>
+<nav aria-label="Mercado"><a href="./">Europa</a><a href="uk.html">UK</a><a href="gangas.html">Gangas</a><a href="./#buscar">Buscar</a><a href="garaje.html" aria-current="page">Garage</a></nav></div></header><script>{const h=document.querySelector("header"),n=h.querySelector("nav"),f=()=>h.style.setProperty("--sube",n.offsetHeight-h.offsetHeight+"px");f();addEventListener("resize",f);document.fonts?.ready.then(f);addEventListener("load",f)}</script>
 <style>
 #aviso{margin:0;background:var(--ama);padding:12px 16px;font-weight:700;text-align:center}
 #fuera{background:var(--turq);padding:30px 0 40px}#fuera h2{font-size:34px;margin-bottom:8px}
@@ -149,7 +149,7 @@ header .in>h1.mk{all:unset;display:flex!important;align-items:center;justify-con
 header h1.mk img{display:block!important;flex:none;width:var(--lw)!important;height:auto!important;margin:0!important}
 header h1.mk span{position:static;display:block;margin:0!important;padding:.12em .1em .16em calc(var(--lw)*.055)!important;border:0;border-left:2px solid #ffffff59;text-align:left;font:400 var(--cap)/1 "Mr Dafoe",cursive!important;letter-spacing:.01em;text-transform:none;color:var(--turq);-webkit-text-fill-color:currentColor;background:none;filter:none;text-shadow:.03em .03em 0 var(--red);transform:none;white-space:nowrap}
 header::before{max-width:none!important;margin:0!important;background-size:cover!important;background-position:50% 42%!important;-webkit-mask:linear-gradient(#000 30%,#0000)!important;mask:linear-gradient(#000 30%,#0000)!important}
-@media(min-width:700px){:root{--lw:330px;--cap:66px}}@media(min-width:1100px){:root{--lw:330px;--cap:66px}header .in{padding-top:0!important;min-height:112px!important}header .in>h1.mk{margin:0!important;flex:none}header nav a,header nav a[aria-current]{padding:45px 22px 43px!important}}
+@media(max-width:480px){header nav a,header nav a[aria-current]{flex:auto!important;font-size:min(3.75vw,14.5px)!important;padding-left:2px!important;padding-right:2px!important}}@media(min-width:700px){:root{--lw:330px;--cap:66px}}@media(min-width:1100px){:root{--lw:330px;--cap:66px}header .in{padding-top:0!important;min-height:112px!important}header .in>h1.mk{margin:0!important;flex:none}header nav a,header nav a[aria-current]{padding:45px 22px 43px!important}}
 @media(min-width:2100px){:root{--lw:400px;--cap:80px}header .in{min-height:132px!important}header nav a,header nav a[aria-current]{padding:54px 28px 52px!important;font-size:19px!important}}
 </style>
 <script src="garaje.js?v=6"></script>

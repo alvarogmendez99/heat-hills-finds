@@ -87,3 +87,7 @@ Si el anuncio no dice el lado, el modelo suele venir de Reino Unido o Japón (`R
 ## Marca y aplicación instalable
 
 Los logos originales están en `marca/`. `python marca/hacer.py` los calca y saca el logo de la cabecera (`iconos/logo.svg`) y los iconos de `raiz/`, que se copian tal cual a la raíz de la web junto con `manifest.webmanifest`. Las rutas son relativas porque la web cuelga de `/heat-hills-finds/`. No hay service worker a propósito: no hace falta para instalar y así nunca se sirve una versión vieja.
+
+## Gangas
+
+`gangas.py` busca coches corrientes de cualquier marca en AutoScout24 y guarda en `gangas.json` los que dejarían 1.500 € limpios o más. Lo lanza `gangas.yml` tres veces al día. La página `gangas.html` sale de `plantilla.html`, así que los cambios de diseño valen para las dos. Las averías solo se conocen si salen en el título, y el arreglo es una estimación (lista `AVERIA`).
