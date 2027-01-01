@@ -655,6 +655,345 @@
    "slug": "peugeot-205-benzin",
    "no": "(?!)",
    "probada": false
+  },
+  {
+   "id": "elise",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/lotus/elise?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU",
+   "a": [
+    1996,
+    2021
+   ],
+   "km": 250000,
+   "cv": [
+    110,
+    250
+   ],
+   "n": [
+    [
+     "s1|mk ?1\\b",
+     "Lotus Elise S1",
+     [
+      110,
+      195
+     ],
+     [
+      1996,
+      2001
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S1",
+     [
+      110,
+      195
+     ],
+     [
+      1996,
+      2000
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2 111R",
+     [
+      185,
+      200
+     ],
+     [
+      2004,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2 SC",
+     [
+      210,
+      225
+     ],
+     [
+      2006,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2",
+     [
+      115,
+      165
+     ],
+     [
+      2001,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S3 220",
+     [
+      190,
+      250
+     ],
+     [
+      2011,
+      2021
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S3 1.6",
+     [
+      130,
+      170
+     ],
+     [
+      2011,
+      2021
+     ]
+    ]
+   ],
+   "f": "Elise S2",
+   "fs": {
+    "Lotus Elise S1": "Elise S1",
+    "Lotus Elise S2": "Elise S2",
+    "Lotus Elise S2 111R": "Elise 111R",
+    "Lotus Elise S2 SC": "Elise 111R",
+    "Lotus Elise S3 1.6": "Elise S3 1.6",
+    "Lotus Elise S3 220": "Elise S3 220"
+   },
+   "slug": "lotus-elise-benzin",
+   "no": "guida dx|\\brhd\\b|projekt|cup pbr|track use",
+   "pmax": 52000,
+   "probada": true
+  },
+  {
+   "id": "elise-toyota",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/lotus/elise?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2004&fregto=2009&powerfrom=100&powertype=kw",
+   "a": [
+    2004,
+    2010
+   ],
+   "km": 250000,
+   "cv": [
+    110,
+    250
+   ],
+   "n": [
+    [
+     "s1|mk ?1\\b",
+     "Lotus Elise S1",
+     [
+      110,
+      195
+     ],
+     [
+      1996,
+      2001
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S1",
+     [
+      110,
+      195
+     ],
+     [
+      1996,
+      2000
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2 111R",
+     [
+      185,
+      200
+     ],
+     [
+      2004,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2 SC",
+     [
+      210,
+      225
+     ],
+     [
+      2006,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2",
+     [
+      115,
+      165
+     ],
+     [
+      2001,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S3 220",
+     [
+      190,
+      250
+     ],
+     [
+      2011,
+      2021
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S3 1.6",
+     [
+      130,
+      170
+     ],
+     [
+      2011,
+      2021
+     ]
+    ]
+   ],
+   "f": "Elise S2",
+   "fs": {
+    "Lotus Elise S1": "Elise S1",
+    "Lotus Elise S2": "Elise S2",
+    "Lotus Elise S2 111R": "Elise 111R",
+    "Lotus Elise S2 SC": "Elise 111R",
+    "Lotus Elise S3 1.6": "Elise S3 1.6",
+    "Lotus Elise S3 220": "Elise S3 220"
+   },
+   "slug": "lotus-elise-benzin",
+   "no": "guida dx|\\brhd\\b|projekt|cup pbr|track use",
+   "pmax": 52000,
+   "probada": true
+  },
+  {
+   "id": "elise-s3",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/lotus/elise?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=2011",
+   "a": [
+    2011,
+    2021
+   ],
+   "km": 250000,
+   "cv": [
+    110,
+    250
+   ],
+   "n": [
+    [
+     "s1|mk ?1\\b",
+     "Lotus Elise S1",
+     [
+      110,
+      195
+     ],
+     [
+      1996,
+      2001
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S1",
+     [
+      110,
+      195
+     ],
+     [
+      1996,
+      2000
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2 111R",
+     [
+      185,
+      200
+     ],
+     [
+      2004,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2 SC",
+     [
+      210,
+      225
+     ],
+     [
+      2006,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S2",
+     [
+      115,
+      165
+     ],
+     [
+      2001,
+      2010
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S3 220",
+     [
+      190,
+      250
+     ],
+     [
+      2011,
+      2021
+     ]
+    ],
+    [
+     ".",
+     "Lotus Elise S3 1.6",
+     [
+      130,
+      170
+     ],
+     [
+      2011,
+      2021
+     ]
+    ]
+   ],
+   "f": "Elise S2",
+   "fs": {
+    "Lotus Elise S1": "Elise S1",
+    "Lotus Elise S2": "Elise S2",
+    "Lotus Elise S2 111R": "Elise 111R",
+    "Lotus Elise S2 SC": "Elise 111R",
+    "Lotus Elise S3 1.6": "Elise S3 1.6",
+    "Lotus Elise S3 220": "Elise S3 220"
+   },
+   "slug": "lotus-elise-benzin",
+   "no": "guida dx|\\brhd\\b|projekt|cup pbr|track use",
+   "pmax": 52000,
+   "probada": true
   }
  ],
  "uk": [

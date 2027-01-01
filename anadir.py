@@ -36,7 +36,7 @@ def leer(txt):
 
 def nombre(b, x):
     if MAL.search(x["t"]) or re.search(b.get("no", "(?!)"), x["t"], re.I) or not b["a"][0] <= x["a"] <= b["a"][1] or not b["cv"][0] <= x["cv"] <= b["cv"][1]: return None
-    return next((n[1] for n in b["n"] if re.search(n[0], x["t"], re.I) and (len(n) < 3 or n[2][0] <= x["cv"] <= n[2][1])), None)
+    return next((n[1] for n in b["n"] if re.search(n[0], x["t"], re.I) and (len(n) < 3 or n[2][0] <= x["cv"] <= n[2][1]) and (len(n) < 4 or n[3][0] <= x["a"] <= n[3][1])), None)
 
 def main(f):
     B = {b["id"]: b for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"]}
@@ -50,17 +50,18 @@ def main(f):
                 elif 1000 < x["p"] < 150000 and not MAL.search(x["n"]): k.append(x); P[x["u"]] = x; z += 1
             F.write_text(json.dumps(k, ensure_ascii=False, indent=0), encoding="utf-8"); print(f"Reino Unido: {z} nuevos"); continue
         if ide not in B: print("Búsqueda desconocida:", ide); continue
-        b = B[ide]; vistos = {x["id"] for x in r["l"]}; med = statistics.median([x["p"] for x in r["l"]] or [0])
+        b = B[ide]; vistos = {x["id"] for x in r["l"]}; grupos = {}
+        for x in r["l"]: grupos.setdefault(nombre(b, x), []).append(x["p"])
         for x in r["l"]:
             n = nombre(b, x)
             if x["id"] in por:
                 c = por[x["id"]]; cuenta["revisados"] += 1; c.pop("no", None)
                 if x["p"] and x["p"] < c["p"]: c["t"] = re.sub(r"\.? ?Bajó de [\d.]+ €", "", c["t"]) + f". Bajó de {c['p']:,} €".replace(",", "."); c["t"] = c["t"].lstrip(". "); cuenta["bajadas"] += 1
                 c["p"] = x["p"] or c["p"]; c["d"] = HOY; c["i"] = c["i"] or x["i"]; continue
-            if not n or not x["c"] or not 1500 <= x["p"] <= 40000 or not 1000 < x["k"] < 250000: continue
+            if not n or not x["c"] or not 1500 <= x["p"] <= b.get("pmax", 40000) or not 1000 < x["k"] < 250000: continue
             t = ", ".join([f"{x['cv']} CV"] + [v for pat, v in DETALLE if re.search(pat, x["t"], re.I)])
-            if x["p"] < .62 * med: t += ". Precio sospechoso, mucho más bajo que los demás: puede ser una estafa. No pagues señal sin verlo"
-            c = dict(n=n, m=n.split()[0], f=b["f"], a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY, t=t, u=f"https://www.autoscout24.de/angebote/{b['slug']}-{x['id']}", v=2, r=0, i=x["i"], q=HOY)
+            if x["p"] < .62 * statistics.median(grupos[n]): t += ". Precio sospechoso, mucho más bajo que los demás: puede ser una estafa. No pagues señal sin verlo"
+            c = dict(n=n, m=n.split()[0], f=b.get("fs", {}).get(n, b["f"]), a=x["a"], k=x["k"], p=x["p"], o="", c=x["c"], l=x["l"], d=HOY, t=t, u=f"https://www.autoscout24.de/angebote/{b['slug']}-{x['id']}", v=2, r=0, i=x["i"], q=HOY)
             if clave(c) in ya: continue
             ya.add(clave(c)); d.append(c); por[x["id"]] = c; nuevos.append(c); cuenta["nuevos"] += 1
         # Página entera y por precio: si uno más barato que el último no sale dos veces seguidas, se ha vendido

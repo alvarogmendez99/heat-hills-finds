@@ -41,6 +41,10 @@ jobs:
           EBAY_SECRET: ${{ secrets.EBAY_SECRET }}
           CORREO: ${{ secrets.CORREO }}
           CORREO_CLAVE: ${{ secrets.CORREO_CLAVE }}
+      - name: Dibujar las tarjetas para WhatsApp
+        run: pip install -q playwright && python tarjetas.py
+        continue-on-error: true
+        timeout-minutes: 9
       - name: Guardar el historial de precios
         run: |
           git config user.name finds
