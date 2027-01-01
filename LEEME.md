@@ -79,3 +79,7 @@ Tabla `ORIG` en `plantilla.html`. Desde Reino Unido solo se libra lo fabricado a
 `publicar.yml` publica en minutos lo que se sube a `main`. `actualizar.yml` busca coches cada 30 minutos, y en cada pasada consulta la base de datos del Garage para que Supabase no la pause por falta de uso. Los iconos y la aplicación instalable están en `iconos/`.
 
 Con más de 30 años y original se cuenta como pieza de colección (partida 9705): sin arancel e IVA del 10 %. Si consta algún cambio o cumple los 30 este año, se queda la horquilla.
+
+## Volante sin confirmar
+
+Si el anuncio no dice el lado, el modelo suele venir de Reino Unido o Japón (`RHDM`) y sale un 18 % más barato que sus iguales o promete un 25 % o más, la ficha pide confirmar el volante y calcula cuánto quedaría si va a la derecha. Cuando se confirma que va a la izquierda, se pone `"v": 1` en `guardados.json`; si va a la derecha, a `descartados.json`.
