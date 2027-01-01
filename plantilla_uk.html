@@ -2,7 +2,7 @@
 <div id="bus"><div class="in"><input id="q" type="search" autocomplete="off" aria-label="Buscar" placeholder="Busca un coche o una ciudad"></div></div>
 <style>@view-transition{navigation:auto}#agar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;background:#f4ee00;color:#0c0c0c;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-weight:700;font-size:17px;line-height:1.2;border-top:3px solid #0c0c0c}#agar[hidden]{display:none}#agar span{flex:1}#agar a{background:#0c0c0c;color:#fff;text-decoration:none;padding:14px;white-space:nowrap}#agar button{background:none;border:0;font-size:28px;line-height:1;min-width:40px;min-height:44px;color:inherit}@media(max-width:480px){.mer a,.mer a[aria-current]{font-size:16px;padding:13px 2px}}</style>
 <div id="agar" role="status" hidden><span></span><a href="garaje.html">Ver garaje</a><button id="agarx" aria-label="Cerrar">×</button></div>
-<script src="garaje.js?v=3"></script>
+<script src="garaje.js?v=4"></script>
 <script>
 // La estrella guarda el coche en el garaje compartido
 const dice=t=>{const b=document.getElementById("agar");b.hidden=!t;if(t)b.firstChild.textContent=t};
@@ -70,12 +70,12 @@ const pinta=()=>{
  enlaces();
 };
 const enlaces=()=>{const m=MOD[$("fm").value]||MOD[0],b=E.q.trim()||m[1],max=TOPES[E.pre];
- $("fbs").href=`https://www.facebook.com/marketplace/london/search/?query=${u(m[1])}${max?"&maxPrice="+max:""}&sortBy=creation_time_descend&exact=false`;
+ $("fbs").href=`https://www.facebook.com/marketplace/birmingham/search/?radius=500&query=${u(m[1])}${max?"&maxPrice="+max:""}&sortBy=creation_time_descend&exact=false`;
  $("fba").href="https://github.com/alvarogmendez99/heat-hills-finds/issues/new?template=coche.yml&coche="+u(m[0]);
  $("vt").textContent=`Búsqueda en directo de «${b}»${max?" hasta "+lib(max):""}.`;
  $("vl").innerHTML=[["Gumtree",`https://www.gumtree.com/search?search_category=cars&q=${u(b)}${max?"&max_price="+max:""}`],["eBay",`https://www.ebay.co.uk/sch/9801/i.html?_nkw=${u(b)}&_sop=10${max?"&_udhi="+max:""}`],["Collecting Cars, subastas","https://collectingcars.com/cars"],["Collecting Cars, vendidos","https://collectingcars.com/sold"],["PistonHeads","https://www.pistonheads.com/buy"],["Car & Classic","https://www.carandclassic.com/"],["AutoTrader","https://www.autotrader.co.uk/"],["Foro ScoobyNet, Subaru y Evo","https://www.scoobynet.com/private-for-sale-cars-352/"],["Foro SELOC, Lotus","https://classifieds.seloc.org/"],["JDM Buy Sell","https://www.jdmbuysell.com/for-sale/right-hand-drive/"]].map(([t,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")};
 const DINO=[["Toyota Supra Mk4 biturbo","Toyota Supra Mk4 Turbo","Supra Mk4 turbo",1995,"toyota supra twin turbo"],["Toyota Supra Mk4 sin turbo","Toyota Supra Mk4 atmosférico","Supra Mk4 atmosférico",1995,"toyota supra mk4"],["Mazda RX-7 FD","Mazda RX-7 Type R","RX-7",1995,"mazda rx7 fd"],["Honda NSX","Honda NSX","NSX",1992,"honda nsx"],["BMW M3 E46 coupé","BMW M3 E46","M3 E46",2003,"bmw m3 e46"],["Mitsubishi Lancer Evo VII o VIII","Mitsubishi Lancer Evo VIII 260","Evo VII-IX",2003,"lancer evo 8"],["Honda S2000","Honda S2000","S2000",2003,"honda s2000"],["Subaru Impreza Turbo","Subaru Impreza Turbo","Impreza GT / STI",1999,"subaru impreza turbo"]].map(x=>[x[0],...maxi(x[1],x[2],x[3]),x[4]]).sort((a,b)=>b[1]-a[1]);
-$("maxs").innerHTML=DINO.map(([n,p,k,b])=>`<a class="mx" href="https://www.facebook.com/marketplace/london/search/?query=${u(b)}&maxPrice=${p}&sortBy=creation_time_descend&exact=false" target="_blank" rel="noopener"><span>${n}<small>${k===1?"1 anuncio español":k+" anuncios españoles"} de referencia</small></span><b>${lib(p)}</b></a>`).join("");
+$("maxs").innerHTML=DINO.map(([n,p,k,b])=>`<a class="mx" href="https://www.facebook.com/marketplace/birmingham/search/?radius=500&query=${u(b)}&maxPrice=${p}&sortBy=creation_time_descend&exact=false" target="_blank" rel="noopener"><span>${n}<small>${k===1?"1 anuncio español":k+" anuncios españoles"} de referencia</small></span><b>${lib(p)}</b></a>`).join("");
 $("fm").innerHTML=MOD.map((m,i)=>`<option value="${i}">${esc(m[0])}</option>`).join("");$("fm").onchange=enlaces;$("mascaro").onclick=()=>{E.pre=8;$("pre").value=8;pinta()};
 $("pre").value=E.pre;$("ord").value=E.ord;$("q").oninput=e=>{E.q=e.target.value;pinta()};$("pre").oninput=e=>{E.pre=+e.target.value;pinta()};$("ord").onchange=e=>{E.ord=e.target.value;pinta()};$("fav").onclick=()=>{E.fav=!E.fav;pinta()};
 $("mar").onclick=e=>{const b=e.target.closest("button");if(b){const x=$("mar").scrollLeft;E.mar=b.dataset.m;pinta();$("mar").scrollLeft=x}};

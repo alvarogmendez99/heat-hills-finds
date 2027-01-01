@@ -26,18 +26,31 @@ end $$;
 revoke all on function public.garaje_invita() from public, anon;
 grant execute on function public.garaje_invita() to authenticated;
 
--- Sin una invitación buena no se crea ningún usuario. Con ella, entra como socio y la invitación se gasta
+-- Con correo, sin una invitación buena no se crea el usuario. Con Google o Apple sí se crea, pero no ve nada hasta gastar una
 create or replace function public.alta_con_invitacion() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   delete from public.invitaciones where caduca > now()
     and huella = encode(sha256(convert_to(coalesce(new.raw_user_meta_data ->> 'invitacion', ''), 'UTF8')), 'hex');
-  if not found then raise exception 'invitacion no valida'; end if;
-  insert into public.socios values (new.id);
+  if found then insert into public.socios values (new.id);
+  elsif coalesce(new.raw_app_meta_data ->> 'provider', 'email') = 'email' then raise exception 'invitacion no valida'; end if;
   return new;
 end $$;
 revoke all on function public.alta_con_invitacion() from public, anon, authenticated;
 drop trigger if exists alta_con_invitacion on auth.users;
 create trigger alta_con_invitacion after insert on auth.users for each row execute function public.alta_con_invitacion();
+
+-- Gastar la invitación con el usuario ya creado
+create or replace function public.garaje_acepta(c text) returns boolean language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then return false; end if;
+  if public.es_socio() then return true; end if;
+  delete from public.invitaciones where caduca > now() and huella = encode(sha256(convert_to(coalesce(c, ''), 'UTF8')), 'hex');
+  if not found then return false; end if;
+  insert into public.socios values (auth.uid());
+  return true;
+end $$;
+revoke all on function public.garaje_acepta(text) from public, anon;
+grant execute on function public.garaje_acepta(text) to authenticated;
 
 create table if not exists public.garaje (
   col text not null check (col in ('coches', 'diario', 'gastos', 'gente')),
