@@ -515,6 +515,146 @@
    "slug": "toyota-gt86-benzin",
    "no": "(?!)",
    "probada": false
+  },
+  {
+   "id": "celica-gt4",
+   "grupo": 0,
+   "url": "https://www.autoscout24.de/lst/toyota/celica?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1986&fregto=1999&powerfrom=130&powertype=kw",
+   "a": [
+    1986,
+    1999
+   ],
+   "km": 250000,
+   "cv": [
+    180,
+    255
+   ],
+   "n": [
+    [
+     "sainz|limited",
+     "Toyota Celica GT-Four ST185 Carlos Sainz",
+     [
+      200,
+      215
+     ]
+    ],
+    [
+     "turbo|four|gt-?4|4wd|all.?trac",
+     "Toyota Celica GT-Four ST205",
+     [
+      235,
+      255
+     ]
+    ],
+    [
+     "turbo|four|gt-?4|4wd|all.?trac",
+     "Toyota Celica GT-Four ST185",
+     [
+      200,
+      215
+     ]
+    ],
+    [
+     "turbo|four|gt-?4|4wd|all.?trac",
+     "Toyota Celica GT-Four ST165",
+     [
+      180,
+      199
+     ]
+    ]
+   ],
+   "f": "Celica GT-Four",
+   "slug": "toyota-celica-benzin",
+   "no": "(?!)",
+   "probada": true
+  },
+  {
+   "id": "impreza-gt",
+   "grupo": 1,
+   "url": "https://www.autoscout24.de/lst/subaru/impreza?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1994&fregto=2000&powerfrom=150&powertype=kw",
+   "a": [
+    1994,
+    2000
+   ],
+   "km": 250000,
+   "cv": [
+    205,
+    285
+   ],
+   "n": [
+    [
+     "kombi|sw\\b|wagon|break|station",
+     "Subaru Impreza GT familiar"
+    ],
+    [
+     ".",
+     "Subaru Impreza GT"
+    ]
+   ],
+   "f": "Impreza GT / STI",
+   "slug": "subaru-impreza-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "integrale",
+   "grupo": 2,
+   "url": "https://www.autoscout24.de/lst/lancia/delta?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1988&fregto=1994&powerfrom=130&powertype=kw",
+   "a": [
+    1988,
+    1994
+   ],
+   "km": 250000,
+   "cv": [
+    180,
+    220
+   ],
+   "n": [
+    [
+     "evo",
+     "Lancia Delta Integrale Evo"
+    ],
+    [
+     "16",
+     "Lancia Delta Integrale 16V"
+    ],
+    [
+     ".",
+     "Lancia Delta Integrale 8V"
+    ]
+   ],
+   "f": "Delta Integrale",
+   "slug": "lancia-delta-benzin",
+   "no": "(?!)",
+   "probada": false
+  },
+  {
+   "id": "205-gti",
+   "grupo": 3,
+   "url": "https://www.autoscout24.de/lst/peugeot/205?atype=C&cy=A%2CB%2CD%2CF%2CI%2CL%2CNL&damaged_listing=exclude&sort=price&desc=0&ustate=N%2CU&fregfrom=1984&fregto=1994&powerfrom=76&powertype=kw",
+   "a": [
+    1984,
+    1994
+   ],
+   "km": 250000,
+   "cv": [
+    100,
+    135
+   ],
+   "n": [
+    [
+     "1[.,]9",
+     "Peugeot 205 GTI 1.9"
+    ],
+    [
+     "1[.,]6",
+     "Peugeot 205 GTI 1.6"
+    ]
+   ],
+   "f": "205 GTI",
+   "slug": "peugeot-205-benzin",
+   "no": "(?!)",
+   "probada": false
   }
  ],
  "uk": [

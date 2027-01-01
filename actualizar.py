@@ -149,6 +149,9 @@ def vigente(c, hoy):
     x = ESTADO.get(c["u"]); hace = lambda n: (date.fromisoformat(hoy) - timedelta(days=n)).isoformat()
     if x and x["e"] == "fuera": return False
     if x and "theparking" not in c["u"] and x["d"][:10] >= hace(DIAS_VIVO): c["d"], c["z"] = x["d"][:10], 1; return True
+    if x and x.get("s"):             # TheParking dice cuándo vio el anuncio por última vez en su portal
+        if x["s"] < hace(DIAS_SIN_COMPROBAR): return False
+        c["d"] = x["s"]; c["i"] = c.get("i") or x.get("im", ""); return True
     if any(p in c["u"] for p in COMPROBABLES): return False      # se puede comprobar y aún no está confirmado: no sale
     return (c["d"] or "") >= hace(DIAS_SIN_COMPROBAR)
 

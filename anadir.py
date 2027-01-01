@@ -36,7 +36,7 @@ def leer(txt):
 
 def nombre(b, x):
     if MAL.search(x["t"]) or re.search(b.get("no", "(?!)"), x["t"], re.I) or not b["a"][0] <= x["a"] <= b["a"][1] or not b["cv"][0] <= x["cv"] <= b["cv"][1]: return None
-    return next((n for pat, n in b["n"] if re.search(pat, x["t"], re.I)), None)
+    return next((n[1] for n in b["n"] if re.search(n[0], x["t"], re.I) and (len(n) < 3 or n[2][0] <= x["cv"] <= n[2][1])), None)
 
 def main(f):
     B = {b["id"]: b for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"]}
@@ -65,7 +65,7 @@ def main(f):
             ya.add(clave(c)); d.append(c); por[x["id"]] = c; nuevos.append(c); cuenta["nuevos"] += 1
         # Página entera y por precio: si uno más barato que el último no sale dos veces seguidas, se ha vendido
         if r["completa"] and len(r["l"]) >= 8:
-            tope = r["l"][-1]["p"]; nombres = {n for _, n in b["n"]}
+            tope = r["l"][-1]["p"]; nombres = {n[1] for n in b["n"]}
             for i, c in list(por.items()):
                 if c["n"] in nombres and i not in vistos and c["p"] < tope and c["k"] <= b["km"] and b["a"][0] <= c["a"] <= b["a"][1]:
                     c["no"] = c.get("no", 0) + 1

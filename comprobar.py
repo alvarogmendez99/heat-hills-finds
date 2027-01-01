@@ -11,6 +11,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 AGENTE = "HeatHillsFinds/1.0 (+https://alvarogmendez99.github.io/heat-hills-finds/)"
 PAUSA = 2.5
+VISTO = {}
 HORAS = {"www.theparking.eu": 20}     # cada cuánto se repite; el resto, 5 h (la web se rehace cada 6)
 VENDIDO = re.compile(r"(no longer available|has been sold|now sold|advert has expired|ad has been removed|n'est plus disponible|n’est plus disponible|annonce désactivée|"
     r"non è più disponibile|annuncio non disponibile|annuncio scaduto|nicht mehr verfügbar|anzeige gelöscht|niet meer beschikbaar|advertentie is verwijderd|"
@@ -46,6 +47,11 @@ def mira(url):
     if n and n not in fin: return "fuera", "redirige a " + fin[:90]
     v = VENDIDO.search(re.sub(r"<script.*?</script>", " ", h, flags=re.S | re.I))
     if v: return "fuera", f"dice «{v[0]}»"
+    if "theparking.eu" in url:       # la ficha sigue ahí después de venderse: lo que cuenta es «Last seen»
+        t = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", " ", h, flags=re.S | re.I)); m = re.search(r"Last seen[^0-9]{0,40}(\d{2})/(\d{2})/(\d{4})", t)
+        if m: VISTO[url] = {"s": f"{m[3]}-{m[2]}-{m[1]}"}
+        lema = url.split("/")[-2]; fo = next((x for x in re.findall(r"https://cloud\.leparking\.fr/[\w/.-]+?\.(?:jpg|webp)", h) if lema in x), "")
+        if m and fo: VISTO[url]["im"] = fo
     return "vivo", titulo(h)
 
 def portal(host, urls):
@@ -75,7 +81,7 @@ if __name__ == "__main__":
         for u, (e, por_que) in r.items():
             n[e] = n.get(e, 0) + 1
             if "-v" in sys.argv: print(e, u, "|", por_que)
-            if e in ("vivo", "fuera"): est[u] = {"e": e, "d": hoy}
+            if e in ("vivo", "fuera"): est[u] = {**{k: v for k, v in est.get(u, {}).items() if k in ("s", "im")}, "e": e, "d": hoy, **VISTO.get(u, {})}
         print(h, n, flush=True)
     vivos = {u for l in por.values() for u in l}
     fich.write_text(json.dumps({u: x for u, x in est.items() if u in vivos}, ensure_ascii=False, indent=0), encoding="utf-8")
