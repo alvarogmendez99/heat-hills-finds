@@ -501,7 +501,7 @@ def precios(todos):
 GANGAS = []; MOTOS = []
 def montar_otras(hoy):
     """gangas.html y motos.html: la misma página que Europa con lo que encuentran gangas.py y motos.py."""
-    lim = (date.fromisoformat(hoy) - timedelta(days=8)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
+    lim = (date.fromisoformat(hoy) - timedelta(days=12)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
     for v, n in ((GANGAS, "gangas.json"), (MOTOS, "motos.json")):
         v[:] = [{k: x for k, x in c.items() if k not in ("gr", "id", "h", "no", "rt", "q")} for c in con_foto(lee(n)) if not any(x in c["u"] for x in fuera) and c["d"] >= lim and (ESTADO.get(c["u"]) or {}).get("e") != "fuera"]
     i = AQUI / "gangas_info.json"; (AQUI / "web").mkdir(exist_ok=True)
