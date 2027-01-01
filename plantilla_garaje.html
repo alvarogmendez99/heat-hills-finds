@@ -40,7 +40,7 @@ header nav{margin:0 -16px!important;border-bottom:1px solid #ffffff24}
 header nav a,header nav a[aria-current]{position:relative;background:none!important;color:#c9c9ce!important;text-align:center;font-size:15px!important;letter-spacing:.05em;padding:14px 2px 13px!important}
 header nav a[aria-current]{color:#fff!important}header nav a[aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:34px;height:3px;margin-left:-17px;background:#f4ee00}
 </style>
-<header><div class="in"><h1 class="mk"><img src="iconos/logo.svg?v=3" alt="Heat Hills Club" width="2227" height="601"><span>Garage</span></h1>
+<header><div class="in"><h1 class="mk"><a href="./" aria-label="Heat Hills Club Garage, ir a la página principal"><img src="iconos/logo.svg?v=3" alt="Heat Hills Club" width="2227" height="601"><span>Garage</span></a></h1>
 <nav aria-label="Mercado"><a href="./">Europa</a><a href="uk.html">UK</a><a href="gangas.html">Gangas</a><a href="./#buscar">Buscar</a><a href="garaje.html" aria-current="page">Garage</a></nav></div></header><script>{const h=document.querySelector("header"),n=h.querySelector("nav"),f=()=>h.style.setProperty("--sube",n.offsetHeight-h.offsetHeight+"px");f();addEventListener("resize",f);document.fonts?.ready.then(f);addEventListener("load",f)}</script>
 <style>
 #aviso{margin:0;background:var(--ama);padding:12px 16px;font-weight:700;text-align:center}
@@ -146,7 +146,7 @@ header nav{flex:none!important;display:flex!important;gap:6px;margin:0 0 0 auto!
 /* ---- Marca: Heat Hills Club | Finds o Garage, en una línea ---- */
 :root{--lw:min(55vw,290px);--cap:min(9.6vw,52px)}html,body,header,#bus{background-color:#080808!important}header .in{padding-top:20px!important}
 header .in>h1.mk{all:unset;display:flex!important;align-items:center;justify-content:center;gap:calc(var(--lw)*.055);width:max-content;max-width:100%;margin:0 auto 12px!important;padding:0!important;height:auto!important;transform:none!important}
-header h1.mk img{display:block!important;flex:none;width:var(--lw)!important;height:auto!important;margin:0!important}
+header h1.mk a{display:flex;align-items:center;gap:inherit;max-width:100%;color:inherit;text-decoration:none}header h1.mk img{display:block!important;flex:none;width:var(--lw)!important;height:auto!important;margin:0!important}
 header h1.mk span{position:static;display:block;margin:0!important;padding:.12em .1em .16em calc(var(--lw)*.055)!important;border:0;border-left:2px solid #ffffff59;text-align:left;font:400 var(--cap)/1 "Mr Dafoe",cursive!important;letter-spacing:.01em;text-transform:none;color:var(--turq);-webkit-text-fill-color:currentColor;background:none;filter:none;text-shadow:.03em .03em 0 var(--red);transform:none;white-space:nowrap}
 header::before{max-width:none!important;margin:0!important;background-size:cover!important;background-position:50% 42%!important;-webkit-mask:linear-gradient(#000 30%,#0000)!important;mask:linear-gradient(#000 30%,#0000)!important}
 @media(max-width:480px){header nav a,header nav a[aria-current]{flex:auto!important;font-size:min(3.75vw,14.5px)!important;padding-left:2px!important;padding-right:2px!important}}@media(min-width:700px){:root{--lw:330px;--cap:66px}}@media(min-width:1100px){:root{--lw:330px;--cap:66px}header .in{padding-top:0!important;min-height:112px!important}header .in>h1.mk{margin:0!important;flex:none}header nav a,header nav a[aria-current]{padding:45px 22px 43px!important}}
