@@ -9,13 +9,14 @@ Solo entra en las páginas de listado que robots.txt permite, se identifica y va
 por eso una avería solo se conoce si sale en el título.
 La memoria (precios de Europa y España) vive en memoria/, que GitHub guarda entre pasadas y no se sube al repositorio.
 """
-import json, os, re, sys, time, urllib.error
+import json, os, re, threading, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import anadir, buscar, mercado
 AQUI = Path(__file__).resolve().parent; MEM = AQUI / "memoria"; F = AQUI / "gangas.json"; A = "https://www.autoscout24.de/lst/"
 EU = "cy=A%2CB%2CD%2CF%2CI%2CL%2CNL"; MIN = 1500; TOPE = 30000; TOPE_JOYA = 40000; MAXIMO = 900
-T_EU, T_ES, T_VIVOS = (int(x) * 60 for x in os.environ.get("MINUTOS", "30,35,12").split(","))      # minutos para cada fase
+T_EU, T_ES, T_VIVOS = (int(x) * 60 for x in os.environ.get("MINUTOS", "45,50,12").split(","))      # minutos para cada fase
 DIAS_ES = 12; DIAS_EU = 20; DIAS_SIN_VER = 6
 MARCAS = "volkswagen opel fiat bmw mercedes-benz peugeot renault ford audi citroen skoda toyota hyundai dacia seat kia nissan mini jeep volvo mazda suzuki alfa-romeo land-rover smart mg mitsubishi lancia cupra jaguar ds-automobiles honda abarth porsche chevrolet subaru lexus saab ssangyong infiniti chrysler dodge daihatsu".split()
 NOMBRE = {"ds-automobiles": "DS"}
@@ -29,8 +30,13 @@ AVERIA = [(re.compile(r"motorsch|motorprob|motor (defekt|kaputt|stuk|def)|moteur
  (re.compile(r"unfall|hagel|accident|sinistr|incident|schade\b|\bschaden", re.I), "Golpe o granizo", 2500),
  (re.compile(r"defekt|bastler|en panne|\bhs\b|non roulant|non marciante|da riparare|[aà] r[eé]parer|[aà] bricoler|ohne t[uü]v|kein t[uü]v|sans ct|lees tekst|nicht fahrbereit|f[aä]hrt nicht|springt nicht", re.I), "Algo no funciona, el título no dice qué", 2000)]
 COMB = {"d": ("diésel", "D"), "b": ("gasolina", "B"), "e": ("eléctrico", "E"), "2": ("híbrido", "2"), "3": ("híbrido diésel", "3"), "l": ("GLP", "L"), "c": ("gas natural", "C")}
-NUEVO_A_USADO = [.95, .85, .77, .70, .63, .57, .51, .46, .41, .37, .33, .30, .27]
+NUEVO_A_USADO = [.95, .85, .78, .72, .66, .60, .55, .50, .46, .43, .40, .37, .34]
 log = lambda *a: print(*a, flush=True)
+# El portal tarda en contestar: se esperan tres respuestas a la vez, pero nunca sale más de una petición cada PAUSA segundos
+RITMO = buscar.PAUSA; buscar.PAUSA = 0; _l = threading.Lock(); _sig = [0.0]
+def datos(u, normas):
+    with _l: t = max(time.time(), _sig[0]); _sig[0] = t + RITMO
+    time.sleep(max(0, t - time.time())); return buscar.datos(u, normas)
 def sl(s): return re.sub(r"[^a-z0-9]+", "-", "".join({"ä": "ae", "ö": "oe", "ü": "ue", "é": "e", "è": "e", "ë": "e", "ê": "e", "!": ""}.get(c, c) for c in s.lower())).strip("-")
 def lee(n, x): f = MEM / n; return json.loads(f.read_text(encoding="utf-8")) if f.exists() else x
 def pon(n, x): MEM.mkdir(exist_ok=True); (MEM / n).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -49,26 +55,30 @@ grupo = lambda x: f'{x["sm"]}|{x["mo"]}|{x["fu"]}|{x["cv"]}|{x["a"]}'
 
 def europa(normas, vistos, fallos):
     """Página 1 de todas las marcas, luego la 2, y así: una marca se acaba cuando llega a lo ya visto."""
-    t0 = time.time(); vivas = {m: 1 for m in MARCAS}; fuera = {}; paginas = 0
-    derecha = set()
-    while vivas and time.time() - t0 < T_EU:
-        for m in list(vivas):
-            if time.time() - t0 > T_EU: break
-            n = vivas[m]
-            try: p = buscar.datos(f"{A}{m}?atype=C&{EU}&damaged_listing=include&ustate=N%2CU&pricefrom=900&priceto=34000&adage=2&sort=age&desc=1" + (f"&page={n}" if n > 1 else ""), normas)
-            except buscar.Cerrado as e: fallos.append(str(e)); return fuera, derecha
-            except Exception as e: fallos.append(f"{m} {n}: {type(e).__name__}"); vivas.pop(m); continue
-            paginas += 1; l = p.get("listings") or []; ya = sum(1 for x in l if x["id"] in vistos)
-            for x in l:
-                vistos[x["id"]] = HOY.isoformat()
-                try: r = anuncio(x, m)
-                except (KeyError, TypeError, ValueError): r = None
-                if r: fuera[r["id"]] = r
-            if n == 1:
-                try: derecha |= {x["id"] for x in buscar.datos(f"{A}{m}?atype=C&{EU}&adage=2&eq=48", normas).get("listings") or []} if (p.get("numberOfResults") or 0) > 20 else set()
-                except Exception: pass
-            if n >= min(p.get("numberOfPages") or 1, 190) or ya >= 18: vivas.pop(m)
-            else: vivas[m] = n + 1
+    t0 = time.time(); vivas = {m: 1 for m in MARCAS}; fuera = {}; derecha = set(); paginas = 0; cerrado = []
+    def una(m):
+        if cerrado or time.time() - t0 > T_EU: return None
+        n = vivas[m]
+        try:
+            p = datos(f"{A}{m}?atype=C&{EU}&damaged_listing=include&ustate=N%2CU&pricefrom=3000&priceto=34000&adage=2&sort=age&desc=1" + (f"&page={n}" if n > 1 else ""), normas)
+            d = datos(f"{A}{m}?atype=C&{EU}&adage=2&eq=48", normas).get("listings") or [] if n == 1 and (p.get("numberOfResults") or 0) > 20 else []
+            return m, n, p, {x["id"] for x in d} if len(d) < 20 else set()
+        except buscar.Cerrado as e: cerrado.append(1); fallos.append(str(e)); return None
+        except Exception as e: fallos.append(f"{m} {n}: {type(e).__name__}"); return m, n, None, set()
+    with ThreadPoolExecutor(3) as ex:
+        while vivas and not cerrado and time.time() - t0 < T_EU:
+            for z in ex.map(una, list(vivas)):
+                if not z: continue
+                m, n, p, d = z; derecha |= d
+                if not p: vivas.pop(m); continue
+                paginas += 1; l = p.get("listings") or []; ya = sum(1 for x in l if x["id"] in vistos)
+                for x in l:
+                    vistos[x["id"]] = HOY.isoformat()
+                    try: r = anuncio(x, m)
+                    except (KeyError, TypeError, ValueError): r = None
+                    if r: fuera[r["id"]] = r
+                if n >= min(p.get("numberOfPages") or 1, 190) or ya >= 18: vivas.pop(m)
+                else: vivas[m] = n + 1
     log(f"Europa: {len(fuera)} anuncios útiles en {paginas} páginas; marcas a medias: {len(vivas)}"); return fuera, derecha
 
 def espana(g, normas):
@@ -76,7 +86,7 @@ def espana(g, normas):
     sm, mo, fu, cv, a = g.split("|"); kw = int(cv) * .7355; a = int(a); l = []
     u = f"{A}{sm}/{sl(mo)}?atype=C&cy=E&damaged_listing=exclude&ustate=N%2CU&fregfrom={a - 1}&fregto={a + 1}&fuel={COMB[fu][1]}&powertype=kw&powerfrom={int(kw * .93)}&powerto={int(kw * 1.07) + 1}"
     for n in (1, 2):
-        p = buscar.datos(u + (f"&page={n}" if n > 1 else ""), normas); l += p.get("listings") or []
+        p = datos(u + (f"&page={n}" if n > 1 else ""), normas); l += p.get("listings") or []
         if n >= (p.get("numberOfPages") or 1): break
     v = {(x["a"], x["k"], x["p"], x["cv"]) for x in (anuncio(y, sm) for y in l) if x and x["mo"] == mo and x["p"] > 900 and not x["ro"] and not averia(x)[0]}
     return sorted(v)
@@ -118,7 +128,7 @@ def evalua(x, M, E):
     l = M.get(grupo(x)); v = mercado.parecidos([list(y) for y in l["l"]], x["a"], x["k"], x["cv"]) if l else []
     if not v: return None
     es = [round(mercado.pct(v, .25)), round(mercado.pct(v, .5)), len(v)]; av, arr = averia(x)
-    if x["p"] < es[0] * (.2 if av else .5): return None             # regalado y sin explicación: casi siempre es una estafa
+    if x["p"] < es[0] * (.2 if av else .45): return None             # regalado y sin explicación: casi siempre es una estafa
     m, c = cuentas(x, es, arr)
     if m < MIN * .8 or c > TOPE_JOYA * 1.05 or c > TOPE * 1.05 and m / c < .35: return None
     n = nombre(x); w = mercado.parecidos([y[:4] for y in E.get("|".join(grupo(x).split("|")[:3]), [])], x["a"], x["k"], x["cv"])
@@ -135,7 +145,7 @@ def siguen(G, normas, fallos):
     for c in sorted(G.values(), key=lambda c: c["h"]):
         if time.time() - t0 > T_VIVOS or (AHORA - datetime.fromisoformat(c["h"])).total_seconds() < 10 * 3600: break
         sm, mo, fu, cv, a = c["gr"].split("|")
-        try: p = buscar.datos(f'{A}{sm}/{sl(mo)}?atype=C&{EU}&damaged_listing=include&ustate=N%2CU&fregfrom={a}&fregto={a}&fuel={COMB[fu][1]}&pricefrom={int(c["p"] * .85)}&priceto={c["p"] + 50}&kmfrom={max(0, c["k"] - 2500)}&kmto={c["k"] + 2500}', normas)
+        try: p = datos(f'{A}{sm}/{sl(mo)}?atype=C&{EU}&damaged_listing=include&ustate=N%2CU&fregfrom={a}&fregto={a}&fuel={COMB[fu][1]}&pricefrom={int(c["p"] * .85)}&priceto={c["p"] + 50}&kmfrom={max(0, c["k"] - 2500)}&kmto={c["k"] + 2500}', normas)
         except buscar.Cerrado as e: fallos.append(str(e)); break
         except Exception as e: fallos.append(f"{mo}: {type(e).__name__}"); c["h"] = AHORA.isoformat(timespec="minutes"); continue
         n += 1; c["h"] = AHORA.isoformat(timespec="minutes"); x = next((y for y in p.get("listings") or [] if y["id"] == c["id"]), None)
@@ -151,20 +161,26 @@ def main():
     eu, derecha = europa(normas, vistos, fallos)
     for x in eu.values(): E.setdefault("|".join(grupo(x).split("|")[:3]), []).append([x["a"], x["k"], x["p"], x["cv"], HOY.isoformat()]); x["_d"] = HOY.isoformat()
     fuera = derecha | set(json.loads((AQUI / "descartados.json").read_text(encoding="utf-8"))); cola.update(eu); cola = {k: x for k, x in cola.items() if k not in fuera}
-    # Qué grupos preguntar antes en España: los que tienen anuncios más baratos que sus iguales europeos
+    # Qué grupos preguntar antes en España: los que más dejarían, a ojo, descontando unos 2.400 € fijos de traerlo y matricularlo
+    med = lambda l, x: (lambda v: mercado.pct(v, .5) if v else 0)(mercado.parecidos([y[:4] for y in l], x["a"], x["k"], x["cv"])); raz = {}
+    for x in cola.values():                                          # cuánto más se pide en España que en Europa por cada modelo ya preguntado
+        g = grupo(x); b = "|".join(g.split("|")[:3]); a1, a2 = med(M[g]["l"], x) if g in M else 0, med(E.get(b, []), x)
+        if a1 and a2: raz.setdefault(b, []).append(a1 / a2)
     nota = {}
     for x in cola.values():
-        g = grupo(x)
+        g = grupo(x); b = "|".join(g.split("|")[:3])
         if g in M and M[g]["d"] >= lim(DIAS_ES): continue
-        v = mercado.parecidos([y[:4] for y in E["|".join(g.split("|")[:3])]], x["a"], x["k"], x["cv"]) if "|".join(g.split("|")[:3]) in E else []
-        s = x["p"] / mercado.pct(v, .5) if v else .88
-        s *= (.93 if x["ch"] else 1) * (1 if x["p"] >= 2500 else 1.25) * (1.05 if x["a"] < 2005 else 1); n = nota.setdefault(g, [s, 0]); n[0] = min(n[0], max(.45, s)); n[1] += 1
-    t0 = time.time(); hechos = vacios = seguidos = 0
-    for g in sorted(nota, key=lambda g: nota[g][0] - min(.12, .02 * nota[g][1])):
-        if time.time() - t0 > T_ES or seguidos > 15: break
-        try: l = espana(g, normas); M[g] = {"d": HOY.isoformat(), "l": l}; hechos += 1; vacios += not l; seguidos = 0
-        except buscar.Cerrado as e: fallos.append(str(e)); break
-        except Exception as e: M[g] = {"d": HOY.isoformat(), "l": []}; fallos.append(f"{g}: {type(e).__name__} {getattr(e, 'code', '')}"); seguidos += 1
+        q = raz.get(b); eu50 = med(E.get(b, []), x) or x["p"] * (1.15 if x["ch"] else 1.05); arr = averia(x)[1]
+        nota[g] = max(nota.get(g, -9), (.9 * eu50 * (sum(q) / len(q) if q else 1.08) - x["p"] - 2400 - arr) / (x["p"] + 2400 + arr))
+    t0 = time.time(); hechos = vacios = 0; cerrado = []
+    def pregunta(g):
+        if cerrado or time.time() - t0 > T_ES: return g, None
+        try: return g, espana(g, normas)
+        except buscar.Cerrado as e: cerrado.append(1); fallos.append(str(e)); return g, None
+        except Exception as e: fallos.append(f"{g}: {type(e).__name__} {getattr(e, 'code', '')}"); return g, []
+    with ThreadPoolExecutor(3) as ex:
+        for g, l in ex.map(pregunta, sorted(nota, key=nota.get, reverse=True)):
+            if l is not None: M[g] = {"d": HOY.isoformat(), "l": l}; hechos += 1; vacios += not l
     log(f"España: {hechos} grupos preguntados de {len(nota)}, {vacios} sin anuncios iguales; {len(M)} en memoria")
     G = {c["id"]: c for c in (json.loads(F.read_text(encoding="utf-8")) if F.exists() else []) if c["id"] not in fuera}; antes = set(G)
     for i, x in cola.items():
@@ -178,7 +194,7 @@ def main():
         c.pop("w", None); c.update(w=1) if c["q"] >= lim(1) else None
     F.write_text(json.dumps(u, ensure_ascii=False, indent=0), encoding="utf-8")
     (AQUI / "gangas_info.json").write_text(json.dumps(dict(hora=AHORA.isoformat(timespec="minutes"), dia=HOY.isoformat(), nuevos=len({c["id"] for c in u} - antes), leidos=len(eu), grupos=len(M))), encoding="utf-8")
-    hechas = {i for i, x in cola.items() if grupo(x) in M}; pon("vistos.json", vistos); pon("espana.json", M); pon("europa.json", {k: l for k, l in E.items() if l}); pon("cola.json", {k: x for k, x in cola.items() if k not in hechas or not M[grupo(x)]["l"] and 0})
+    hechas = {i for i, x in cola.items() if grupo(x) in M}; pon("vistos.json", vistos); pon("espana.json", M); pon("europa.json", {k: l for k, l in E.items() if l}); pon("cola.json", {k: x for k, x in cola.items() if k not in hechas})
     log(f"{len(u)} gangas guardadas, {len({c['id'] for c in u} - antes)} nuevas, {sum(1 for c in u if c.get('av'))} con avería | fallos {len(fallos)}: {fallos[:12]}")
     for c in u[:25]: log(f'  {c["rt"]:>3} %  {c["n"]} {c["cv"] if "cv" in c else ""} {c["a"]}, {c["k"]} km, {c["p"]} € ({c["c"]}) | España {c["es"]} | {c["t"]}')
 

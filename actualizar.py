@@ -476,9 +476,12 @@ def familia(c):
     if c["f"] == "Clio RS": c["f"] = "Clio RS 197/200" if re.search(r"197|200", c["n"]) else "Clio RS 172/182"
 
 FICHAS = {b["f"]: {**b["ficha"], "id": b["id"]} for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"] if b.get("ficha")}
+def sin_gangas(t):
+    """Mientras no haya gangas guardadas, la pestaña no sale."""
+    f = AQUI / "gangas.json"; return t if f.exists() and len(f.read_text(encoding="utf-8")) > 5 else t.replace('<a href="gangas.html">Gangas</a>', "")
 def plantilla():
     """plantilla.html con los datos de los modelos que solo están en busquedas.json."""
-    t = (AQUI / "plantilla.html").read_text(encoding="utf-8"); j = lambda k: "".join(f"{json.dumps(f, ensure_ascii=False)}:{json.dumps(x[k], ensure_ascii=False)}," for f, x in FICHAS.items())
+    t = sin_gangas((AQUI / "plantilla.html").read_text(encoding="utf-8")); j = lambda k: "".join(f"{json.dumps(f, ensure_ascii=False)}:{json.dumps(x[k], ensure_ascii=False)}," for f, x in FICHAS.items())
     for a, b in (("const NUEVO={", j("nuevo")), ("const CO2={", j("tipo")), ("const MOT={", j("mot")), ("const IVT={", j("iv"))): assert t.count(a) == 1, a; t = t.replace(a, a + b)
     return t.replace("new Set([/*DIESEL*/])", "new Set(" + json.dumps([f for f, x in FICHAS.items() if x["die"]], ensure_ascii=False) + ")").replace("new Set([/*ELECTRICO*/])", "new Set(" + json.dumps([f for f, x in FICHAS.items() if x["ele"]], ensure_ascii=False) + ")")
 
@@ -494,6 +497,36 @@ def precios(todos):
         if v and c["p"] < .55 * c["es"][0] and "sospechos" not in c["t"]: c["t"] += ". Precio sospechoso: piden poco más de la mitad que en España o menos. Suele haber una avería, un golpe o una estafa detrás"
         v = mercado.parecidos(eu[c["f"]], c["a"], c["k"], cv)
         if v: c["g"] = round(mercado.pct(v, .5))
+
+GANGAS = []; MOTOS = []
+def montar_otras(hoy):
+    """gangas.html y motos.html: la misma página que Europa con lo que encuentran gangas.py y motos.py."""
+    lim = (date.fromisoformat(hoy) - timedelta(days=8)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
+    for v, n in ((GANGAS, "gangas.json"), (MOTOS, "motos.json")):
+        v[:] = [{k: x for k, x in c.items() if k not in ("gr", "id", "h", "no", "rt", "q")} for c in con_foto(lee(n)) if not any(x in c["u"] for x in fuera) and c["d"] >= lim and (ESTADO.get(c["u"]) or {}).get("e") != "fuera"]
+    i = AQUI / "gangas_info.json"; (AQUI / "web").mkdir(exist_ok=True)
+    comun = [('<a href="./" aria-current="page">', '<a href="./">'), ("He analizado @@ANALIZADOS@@ coches de @@FAMILIASN@@ modelos. ", ""), ("@@HOY@@", hoy), ("E={...BASE,ord:E.ord}", "E={...BASE,ord:E.ord}")]
+    if GANGAS:
+        t = plantilla()
+        for a, b in comun + [('<a href="gangas.html">', '<a href="gangas.html" aria-current="page">'), ('n[0].toggleAttribute("aria-current",!b)', 'n[2].toggleAttribute("aria-current",!b)'),
+                 ("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Gangas</title>"), ('content="Heat Hills Club | Finds"', 'content="Heat Hills Club | Gangas"'), ('heat-hills-finds/">', 'heat-hills-finds/gangas.html">'),
+                 ('lee("radar-orden","v")', 'lee("gangas-orden","f")'), ('pon("radar-orden",E.ord)', 'pon("gangas-orden",E.ord)'),
+                 # Corrientes: 1.500 € limpios como poco, 30.000 € en total como mucho y hasta 40.000 € si deja el 40 %
+                 ("(c.V.r>=.5||c.of)", "c.V.m>=1500&&(c.V.inv<=3e4||c.V.inv<=4e4&&c.V.r>=40)"), ("${nb===1?\"1 deja\":nb+\" dejan\"} beneficio al precio que piden.", "Cualquier marca y modelo, si deja 1.500 € limpios o más."),
+                 ("@@DATOS@@", a_js(GANGAS)), ("@@BUSQUEDA@@", i.read_text(encoding="utf-8") if i.exists() else "null")]:
+            assert t.count(a) >= 1 or a == comun[1][0], a; t = t.replace(a, b)
+        (AQUI / "web" / "gangas.html").write_text(t, encoding="utf-8")
+    if MOTOS:
+        t = plantilla()
+        for a, b in comun + [('<a href="uk.html">', '<a href="uk.html" aria-current="page">'), ('n[0].toggleAttribute("aria-current",!b)', 'n[1].toggleAttribute("aria-current",!b)'),
+                 ("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Motos UK</title>"), ('content="Heat Hills Club | Finds"', 'content="Heat Hills Club | Motos UK"'), ('heat-hills-finds/">', 'heat-hills-finds/motos.html">'),
+                 ('lee("radar-orden","v")', 'lee("motos-orden","f")'), ('pon("radar-orden",E.ord)', 'pon("motos-orden",E.ord)'), ('<div id="bus"><div class="in">', '<div id="bus"><div class="in">' + SELECTOR.replace('href="motos.html"', 'href="motos.html" aria-current="page"')),
+                 ('"1 coche":`${l.length} coches`', '"1 moto":`${l.length} motos`'), ("Este coche ya no está", "Esta moto ya no está"), ("Ver todos los coches", "Ver todas las motos"), ("sobre todo lo que pones.`", "sobre todo lo que pones. Cuento con traer varias en una furgoneta.`"),
+                 ("@@DATOS@@", a_js(MOTOS)), ("@@BUSQUEDA@@", "null")]:
+            assert t.count(a) >= 1 or a == comun[1][0], a; t = t.replace(a, b)
+        (AQUI / "web" / "motos.html").write_text(t, encoding="utf-8")
+    print(f"Gangas: {len(GANGAS)} coches | Motos de UK: {len(MOTOS)}")
+SELECTOR = '<nav class="cm" aria-label="Coches o motos"><a href="uk.html">Coches</a><a href="motos.html">Motos</a></nav><style>.cm{display:flex!important;flex:0 0 100%;gap:8px;margin:0 0 14px!important;padding:0!important;border:0!important}.cm a{flex:1;max-width:200px;text-align:center;padding:12px;border:1px solid #3a3a3f;border-radius:8px;color:#fff;text-decoration:none;font-weight:750;font-style:italic;text-transform:uppercase}.cm a[aria-current]{background:#f8f020;border-color:#f8f020;color:#0c0c0c}</style>'
 
 EUROPA = []   # lo que sale en Europa, para la ficha del garage
 
@@ -515,12 +548,12 @@ def montar_uk(coches, mano, hoy):
         assert a in cab, a; cab = cab.replace(a, b)
     est = "\n".join(re.findall(r"<style>.*?</style>", t[t.index('<main'):], re.S))
     s = (AQUI / "plantilla_uk.html").read_text(encoding="utf-8")
-    for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
+    for a, b in {"@@CABEZA@@": cab, **({'<div id="bus"><div class="in">': '<div id="bus"><div class="in">' + SELECTOR.replace('href="uk.html"', 'href="uk.html" aria-current="page"')} if MOTOS else {}), "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
                  "@@MOTOR@@": t[t.index("const NUEVO="):t.index("const MOT=")] + re.search(r"^const PAP=.*$", t, re.M)[0] + "\n" + re.search(r"^const ran=.*?;$", t, re.M)[0] + "\n" + t[t.index("const suma="):t.index("const BAN=")],
                  "@@BUSQUEDA@@": BUSQUEDA(), "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
-    g = (AQUI / "plantilla_garaje.html").read_text(encoding="utf-8")
+    g = sin_gangas((AQUI / "plantilla_garaje.html").read_text(encoding="utf-8"))
     g = g.replace("@@ICONO@@", re.search(r'<link rel="icon".*?<meta name="apple-mobile-web-app-title"[^>]*>', t, re.S)[0])
     # El garage hace las mismas cuentas que las fichas: el código sale de plantilla.html
     corte = lambda a, b: t[t.index(a):t.index(b)]
@@ -528,9 +561,10 @@ def montar_uk(coches, mano, hoy):
     motor += re.search(r"^const MOT=.*$", t, re.M)[0] + "\n" + re.search(r"^const NOTA=.*$", s, re.M)[0] + "\n" + corte("const PAP=", "const BAN=") + corte("const CL=", "const proy=")
     for a, b in {"@@MOTOR@@": motor, "@@HOY@@": hoy, "@@CAMBIO@@": str(fx)}.items(): assert a in g, a; g = g.replace(a, b)
     # Todos los coches conocidos, también los retirados (x), para que un coche guardado no pierda su ficha
-    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv", "es", "i") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
+    lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv", "es", "i", "fi", "av", "mt", "cc", "er") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
     eu = {c["u"]: c for c in con_foto(json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")))}; act = {c["u"]: c for c in EUROPA}
     datos = [lin(c, 0, 0) for c in act.values()] + [lin(c, 0, 1) for u, c in eu.items() if u not in act and not siniestrado(c)]
+    hay = {c["u"] for c in datos}; datos += [lin(c, 0, 0) for c in GANGAS + MOTOS if c["u"] not in hay]
     datos += [lin(c, 1, 0) for c in v.values()] + [lin(c, 1, 1) for c in con_foto(json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))) if c["u"] not in v]
     (AQUI / "web" / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (AQUI / "web" / "garaje.html").write_text(g, encoding="utf-8"); (AQUI / "web" / "garaje.js").write_bytes((AQUI / "garaje.js").read_bytes()); (AQUI / "web" / "noche.webp").write_bytes((AQUI / "noche.webp").read_bytes())
@@ -586,6 +620,7 @@ if __name__ == "__main__":
         try: mano = leer_formulario(os.environ["GITHUB_TOKEN"], hoy)
         except (urllib.error.URLError, TimeoutError) as e: print("No he podido leer el formulario:", e)
     montar([c for c in nuevos if c["c"] != "Reino Unido"], hoy, mano)
+    montar_otras(hoy)
     montar_uk([c for c in nuevos if c["c"] == "Reino Unido"], mano, hoy)
     # Una página por coche para compartir con miniatura; si falla, la web sale igual
     try: print(subprocess.run(["node", str(AQUI / "compartir.mjs")], capture_output=True, text=True, timeout=180, check=True).stdout.strip())
@@ -594,6 +629,6 @@ if __name__ == "__main__":
     # Safari guarda la página unos minutos: cada página lleva su versión y, si hay otra más nueva, se recarga una vez
     import shutil; shutil.copytree(AQUI / "iconos", AQUI / "web" / "iconos", dirs_exist_ok=True); shutil.copytree(AQUI / "raiz", AQUI / "web", dirs_exist_ok=True)
     import time; ver = str(int(time.time())); (AQUI / "web" / "version.txt").write_text(ver)
-    for p in ("index.html", "uk.html", "garaje.html"):
+    for p in ("index.html", "uk.html", *(["gangas.html"] if GANGAS else []), *(["motos.html"] if MOTOS else []), "garaje.html"):
         f = AQUI / "web" / p; s = f.read_text(encoding="utf-8"); i = s.rindex("</body>")
         f.write_text(s[:i] + '<script>{const nueva=()=>fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{const q=new URLSearchParams(location.search);if(+v>' + ver + '&&!q.has("code")&&!q.has("error")&&q.get("v")!==v){q.set("v",v);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{});nueva();let ido=0;if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.addEventListener("visibilitychange",()=>{if(document.hidden)ido=Date.now();else if(ido&&Date.now()-ido>18e5&&!/garaje/.test(location.pathname))nueva()})}</script>\n' + s[i:], encoding="utf-8")
