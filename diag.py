@@ -1,40 +1,25 @@
-import json,re,time,urllib.error
-import buscar
+import re,time,json,urllib.error,buscar
 from comprobar import leer
 def p(*a): print(*a,flush=True)
-A="https://www.autoscout24.de"; N=buscar.Normas("www.autoscout24.de"); EU="cy=A%2CB%2CD%2CF%2CI%2CL%2CNL"
-def forma(o,n=0,k=""):
-    if n>4: return
-    if isinstance(o,dict):
-        for a,b in list(o.items())[:70]:
-            if isinstance(b,(dict,list)): p("  "*n+a+":",type(b).__name__,len(b)); forma(b,n+1)
-            else: p("  "*n+a+"=",str(b)[:160].replace("\n"," "))
-    elif isinstance(o,list) and o: forma(o[0],n+1) if isinstance(o[0],(dict,list)) else p("  "*n,str(o[:6])[:200])
-M="volkswagen bmw mercedes-benz audi ford opel renault peugeot citroen seat skoda toyota fiat hyundai kia nissan mazda volvo mini honda mitsubishi suzuki dacia alfa-romeo jaguar land-rover porsche lexus smart subaru jeep cupra ds-automobiles abarth chevrolet saab lancia infiniti lotus chrysler dodge daihatsu ssangyong mg".split()
-for m in M:
-    try:
-        e=buscar.datos(f"{A}/lst/{m}?atype=C&{EU}&ustate=N%2CU&pricefrom=1500&priceto=25000&adage=1&sort=age&desc=1",N); s=buscar.datos(f"{A}/lst/{m}?atype=C&cy=E&ustate=N%2CU&fregfrom=2003&priceto=45000",N); p(m,e.get("numberOfResults"),s.get("numberOfResults"))
-    except Exception as x: p(m,type(x).__name__,str(x)[:80])
-for q in ("damaged_listing=exclude","","damaged_listing=include","ustate=A","ustate=A%2CN%2CU","damaged_listing=damaged"):
-    d=buscar.datos(f"{A}/lst/volkswagen?atype=C&{EU}&adage=1&sort=age&desc=1&priceto=25000&{q}",N); p("avería",q,d.get("numberOfResults"),[x["vehicle"].get("isCurrentlyDamaged") for x in d["listings"]].count(True), [x["vehicle"].get("offerType") for x in d["listings"]][:5])
-    if x0:=next((x for x in d["listings"] if x["vehicle"].get("isCurrentlyDamaged")),None): malo=x0
-d=buscar.datos(f"{A}/lst/volkswagen?atype=C&{EU}&adage=1&eq=48",N); p("derecha",d.get("numberOfResults"))
-u=A+d["listings"][0]["url"] if d["listings"] else None
-d=buscar.datos(f"{A}/lst/opel?atype=C&{EU}&adage=1&sort=price&pricefrom=2000",N); u=A+d["listings"][0]["url"]
-p(u,N.deja(u))
-try: forma(buscar.datos(u,N).get("listingDetails") or {})
-except Exception as x: p("ficha",type(x).__name__,str(x)[:200])
-p("=== gumtree"); g=buscar.Normas("www.gumtree.com"); u="https://www.gumtree.com/cars-vans-motorbikes/motorbikes-scooters/uk/srpsearch+ducati-ducati"; p(g.deja(u),g.deja(u+"/page2"))
-h=leer("https://www.gumtree.com/motorbikes-scooters/uk/ducati",3_000_000)[2]; i=h.find("£",h.find("<article")); p(re.sub(r"\s+"," ",h[h.find("<article"):][:2600])); p(json.dumps(re.findall(r'href="(/p/[^"]+)"',h)[:6])); 
-p((re.search(r'application/ld\+json"[^>]*>(.*?)</script>',h,re.S) or [0,""])[1][:1200])
-p("=== mcn"); g=buscar.Normas("www.motorcyclenews.com"); p([ (a,x.pattern) for _,a,x in g.r][:40])
-h=leer("https://www.motorcyclenews.com/bikes-for-sale/",3_000_000)[2]; L=list(dict.fromkeys(re.findall(r'href="([^"]*bikes-for-sale/[^"]*)"',h))); p([l for l in L if "_next" not in l][:40])
-for u in ("https://www.motorcyclenews.com/bikes-for-sale/ducati/","https://www.motorcyclenews.com/bikes-for-sale/used/ducati/","https://www.motorcyclenews.com/bikes-for-sale/search/?make=ducati"):
+def ve(u,n):
     time.sleep(2.5)
-    try: c,f,h=leer(u,3_000_000); p(u,g.deja(u),c,f,len(h),len(re.findall("£",h))); i=h.find("£"); p(re.sub(r"\s+"," ",h[max(0,i-900):i+500]))
-    except Exception as x: p(u,g.deja(u),str(x)[:80])
-p("=== motos.net"); g=buscar.Normas("motos.coches.net"); p([ (a,x.pattern) for _,a,x in g.r][:60])
-for u in ("https://motos.coches.net/segunda-mano/ducati/","https://motos.coches.net/ducati/segunda-mano/","https://motos.coches.net/segunda-mano/"):
-    time.sleep(2.5)
-    try: c,f,h=leer(u,3_000_000); p(u,g.deja(u),c,f,len(h),len(re.findall("€",h))); i=h.find("€"); p(re.sub(r"\s+"," ",h[max(0,i-700):i+300])); p(re.findall(r'href="([^"]*ducati[^"]*)"',h)[:12])
-    except Exception as x: p(u,g.deja(u),str(x)[:80])
+    if not n.deja(u): p(u,"ROBOTS NO"); return ""
+    try: c,f,h=leer(u,4_000_000); p(u,c,f,len(h)); return h
+    except Exception as x: p(u,str(x)[:80]); return ""
+g=buscar.Normas("www.motorcyclenews.com")
+for u in ("https://www.motorcyclenews.com/bikes-for-sale/search-results/?make=Ducati","https://www.motorcyclenews.com/bikes-for-sale/ducati/?page=2","https://www.motorcyclenews.com/bikes-for-sale/search-results/?make=Ducati&page=2","https://www.motorcyclenews.com/bikes-for-sale/classic/"):
+    h=ve(u,g); L=list(dict.fromkeys(re.findall(r'href="(/bikes-for-sale/[a-z0-9-]+/[^"/]+/[0-9a-f-]{30,}/)"',h))); p("  fichas",len(L),L[:3]); p("  paginas",list(dict.fromkeys(re.findall(r'href="([^"]*page=[^"]*)"',h)))[:5]); p("  total",re.findall(r"([\d,]+)\s*(?:<!-- -->)?\s*(?:bikes|results|motorbikes)",h)[:5])
+i=h.find('"price'); p(h[max(0,i-1500):i+600] if i>0 else "sin json")
+g=buscar.Normas("www.gumtree.com"); p([ (a,x.pattern) for _,a,x in g.r if "page" in x.pattern or "motor" in x.pattern][:20])
+for m in ("ducati","bmw","triumph","aprilia","ktm"):
+    h=ve(f"https://www.gumtree.com/motorbikes-scooters/uk/{m}",g); a=re.findall(r"<article.*?</article>",h,re.S); p(m,len(a))
+    if a and m=="ducati": p(re.sub(r"<style.*?</style>","",a[1],flags=re.S)[:2500])
+h=ve("https://www.gumtree.com/motorbikes-scooters/uk/ducati/page2",g)
+g=buscar.Normas("motos.coches.net")
+for u in ("https://motos.coches.net/segunda-mano/ducati/","https://motos.coches.net/segunda-mano/ducati/monster/","https://motos.coches.net/segunda-mano/ducati/?pg=2"):
+    h=ve(u,g); a=re.findall(r'href="(/ocasion/[^"]+)"',h); p(len(set(a)),re.findall(r"([\d.]+) (?:motos|anuncios|resultados)",h)[:3]); k=h.find("__INITIAL_PROPS__"); p("json",k,h[k:k+200] if k>0 else "")
+    j=h.find("mt-CardAd-attr"); 
+i=h.find("segunda-mano/ducati/"); p([x for x in dict.fromkeys(re.findall(r'"?(/segunda-mano/ducati/[a-z0-9-]+/?)',h))][:40])
+m=re.search(r'window\.__INITIAL_PROPS__ = JSON\.parse\("(.*?)"\);',h,re.S)
+if m:
+    d=json.loads(json.loads('"'+m[1]+'"')); q=json.dumps(d); k=q.find('"price"'); p(q[max(0,k-900):k+900])

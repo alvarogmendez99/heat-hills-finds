@@ -4,9 +4,13 @@ permissions: {contents: read}
 jobs:
   d:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - run: python gangas.py
+        env: {MINUTOS: "4,5,1"}
+      - run: echo "=JSON="; cat gangas.json | tr -d '\n' | head -c 400000
       - run: python diag.py
+        if: always()
