@@ -27,7 +27,7 @@ Cada ficha hace dos cuentas, prudente y favorable, hasta el beneficio neto. Incl
 
 ## Coste puesto en Barcelona
 
-La valoración compara lo que cuesta cada coche ya matriculado: transporte, impuesto de matriculación, ficha e ITV, histórico si tiene 30 años y es original, legalizar cambios, tasa de Tráfico y transmisiones. Las reglas son las de Cataluña en 2026 y están juntas en `plantilla.html`, en el bloque «Coste puesto en Barcelona». Revísalas cada enero. Los valores de coche nuevo (`NUEVO`) y los transportes son estimaciones.
+La valoración compara lo que cuesta cada coche ya matriculado: transporte, impuesto de matriculación, ficha e ITV, histórico si tiene 30 años y es original, legalizar cambios, tasa de Tráfico y transmisiones. El impuesto de matriculación divide el valor entre 1 + 21 % + tipo, como manda la Orden de precios medios. Las versiones anteriores a 2000 usan el precio pagado, porque no aparecen en el simulador de la Agència Tributària de Catalunya (probado solo con Toyota). Las reglas son las de Cataluña, revisadas el 1/1/2027, y están juntas en `plantilla.html`, en el bloque «Coste puesto en Barcelona». Revísalas cada enero. Los valores de coche nuevo (`NUEVO`) y los transportes son estimaciones.
 
 ## Los cinco revisores
 

@@ -483,7 +483,7 @@ def montar_uk(coches, mano, hoy):
     est = "\n".join(re.findall(r"<style>.*?</style>", t[t.index('<main'):], re.S))
     s = (AQUI / "plantilla_uk.html").read_text(encoding="utf-8")
     for a, b in {"@@CABEZA@@": cab, "@@ESTILOS@@": est, "@@MOT@@": re.search(r"^const MOT=.*$", t, re.M)[0], "@@FECHA@@": "/".join(hoy.split("-")[::-1]), "@@ANIO@@": hoy[:4],
-                 "@@MOTOR@@": t[t.index("const NUEVO="):t.index("const MOT=")] + re.search(r"^const PAP=.*$", t, re.M)[0] + "\n" + re.search(r"^const ran=.*?;$", t, re.M)[0] + "\n" + t[t.index("const numeros="):t.index("const BAN=")],
+                 "@@MOTOR@@": t[t.index("const NUEVO="):t.index("const MOT=")] + re.search(r"^const PAP=.*$", t, re.M)[0] + "\n" + re.search(r"^const ran=.*?;$", t, re.M)[0] + "\n" + t[t.index("const suma="):t.index("const BAN=")],
                  "@@BUSQUEDA@@": BUSQUEDA(), "@@CAMBIOT@@": f"{fx:.2f}".replace(".", ","), "@@CAMBION@@": ", del Banco Central Europeo" if real else ", aproximado", "@@CAMBIO@@": str(fx), "@@DATOS@@": a_js(list(v.values()))}.items():
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
