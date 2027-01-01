@@ -486,6 +486,7 @@ def precios(todos):
         if c["f"] not in FICHAS: continue
         cv = int((re.match(r"(\d+) CV", c["t"]) or [0, 0])[1]); v = mercado.parecidos((M.get(FICHAS[c["f"]]["id"]) or {}).get("l", []), c["a"], c["k"], cv)
         if v: c["es"] = [round(mercado.pct(v, .25)), round(mercado.pct(v, .5)), len(v)]
+        if v and c["p"] < .55 * c["es"][0] and "sospechos" not in c["t"]: c["t"] += ". Precio sospechoso: piden poco más de la mitad que en España o menos. Suele haber una avería, un golpe o una estafa detrás"
         v = mercado.parecidos(eu[c["f"]], c["a"], c["k"], cv)
         if v: c["g"] = round(mercado.pct(v, .5))
 
@@ -558,7 +559,7 @@ def montar(coches, hoy, mano=()):
     for c in todos: familia(c)
     precios(todos); EUROPA[:] = todos
     # De los modelos corrientes solo viajan al móvil los que pueden dejar algo, aunque sea negociando; el resto se ha mirado igual
-    sale = [c for c in todos if c["f"] not in FICHAS or c.get("es") and c["p"] * .85 + 1200 < c["es"][1] * .9]
+    sale = [c for c in todos if c["f"] not in FICHAS or c.get("es") and c["p"] * .85 + 800 + FICHAS[c["f"]]["mot"][6] < (c["es"][0] + c["es"][1]) * .45]
     js = a_js(sale); print(f"{len(todos)} analizados, {len(sale)} en la página, {sum(1 for c in todos if c.get('es'))} con precio español automático")
     t = plantilla().replace("@@ANALIZADOS@@", str(len(todos))).replace("@@FAMILIASN@@", str(len({c["f"] for c in todos}))).replace("@@HOY@@", hoy).replace("@@DATOS@@", js).replace("@@BUSQUEDA@@", BUSQUEDA())
     (AQUI / "web").mkdir(exist_ok=True); (AQUI / "web" / "index.html").write_text(t, encoding="utf-8")
