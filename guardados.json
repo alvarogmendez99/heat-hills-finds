@@ -270,8 +270,7 @@
 "u": "https://www.autoscout24.de/angebote/volkswagen-golf-gti-performance-benzin-bf0caf53-69b9-4490-b936-626f0d80bc57",
 "v": 2,
 "r": 0,
-"i": "https://prod.pictures.autoscout24.net/listing-images/bf0caf53-69b9-4490-b936-626f0d80bc57_2c16528e-bd40-48b5-9dfa-3a50c4af73e5.jpg/720x540.webp",
-"no": 1
+"i": "https://prod.pictures.autoscout24.net/listing-images/bf0caf53-69b9-4490-b936-626f0d80bc57_2c16528e-bd40-48b5-9dfa-3a50c4af73e5.jpg/720x540.webp"
 },
 {
 "n": "Volkswagen Golf 7 GTI Performance",
@@ -1898,24 +1897,6 @@
 "vd": "Autohaus Kucur GmbH"
 },
 {
-"n": "BMW M135i F20",
-"m": "BMW",
-"f": "M135i F20",
-"a": 2013,
-"k": 105000,
-"p": 19600,
-"o": "",
-"c": "Alemania",
-"l": "Wehrheim",
-"d": "2026-12-31",
-"t": "320 CV, xDrive, automático",
-"u": "https://www.autoscout24.de/angebote/bmw-135-m135i-benzin-1dddeedf-fd99-4e4c-bf16-d70c49bac7ca",
-"v": 2,
-"r": 0,
-"i": "https://prod.pictures.autoscout24.net/listing-images/1dddeedf-fd99-4e4c-bf16-d70c49bac7ca_b6d6d79d-aed3-46ff-aca3-7055b3d48c97.jpg/720x540.webp",
-"no": 1
-},
-{
 "n": "Audi S3 8V",
 "m": "Audi",
 "f": "Audi S3 8V",
@@ -2427,24 +2408,6 @@
 "wa": "4915151466585",
 "tl": "4974548704807",
 "vd": "Autopark Hassoun e. K"
-},
-{
-"n": "Ford Focus ST 250 familiar",
-"m": "Ford",
-"f": "Focus ST 250",
-"a": 2018,
-"k": 149987,
-"p": 10199,
-"o": "",
-"c": "Alemania",
-"l": "Peine",
-"d": "2026-12-31",
-"t": "Recaro, navegador",
-"u": "https://www.autoscout24.de/angebote/ford-focus-turnier-st-benzin-00fb88b5-2422-44fa-b9e3-ecc0fc2e20a9",
-"v": 2,
-"r": 0,
-"i": "https://prod.pictures.autoscout24.net/listing-images/00fb88b5-2422-44fa-b9e3-ecc0fc2e20a9_9ffefee0-ad8a-49e1-9163-830b2223b2cc.jpg/720x540.webp",
-"no": 1
 },
 {
 "n": "Ford Focus ST 250 familiar",
@@ -28956,6 +28919,49 @@
 "r": 0,
 "i": "https://prod.pictures.autoscout24.net/listing-images/caa12c2d-9b60-47b6-aaf8-42db94e3efdc_7164a95c-f4c9-4496-a534-b09013370cd8.jpg/720x540.webp",
 "q": "2027-01-01",
+"w": 1
+},
+{
+"n": "Ford Focus ST 250",
+"m": "Ford",
+"f": "Focus ST",
+"a": 2016,
+"k": 159116,
+"p": 13950,
+"o": "",
+"c": "Países Bajos",
+"l": "Willemstad",
+"d": "2027-01-01",
+"t": "252 CV",
+"u": "https://www.autoscout24.de/angebote/ford-focus-st-benzin-c4c468eb-93e5-41ed-8a97-ae995c3152bf",
+"v": 2,
+"r": 0,
+"i": "https://prod.pictures.autoscout24.net/listing-images/c4c468eb-93e5-41ed-8a97-ae995c3152bf_b08e9daf-db37-475d-b243-e298913bb581.jpg/720x540.webp",
+"q": "2027-01-01",
+"wa": "31165544660",
+"tl": "31165788637",
+"vd": "Auto Rens",
+"w": 1
+},
+{
+"n": "Ford Focus ST 250",
+"m": "Ford",
+"f": "Focus ST",
+"a": 2018,
+"k": 135000,
+"p": 13950,
+"o": "",
+"c": "Alemania",
+"l": "Neustadt/Sachsen",
+"d": "2027-01-01",
+"t": "250 CV",
+"u": "https://www.autoscout24.de/angebote/ford-focus-st-benzin-39c8fa77-2582-44d2-8659-dfb258748bce",
+"v": 2,
+"r": 0,
+"i": "https://prod.pictures.autoscout24.net/listing-images/39c8fa77-2582-44d2-8659-dfb258748bce_1639122a-c93e-465e-870b-b3dadf93ddac.jpg/720x540.webp",
+"q": "2027-01-01",
+"tl": "49359658700",
+"vd": "Autohaus Angermann",
 "w": 1
 }
 ]
