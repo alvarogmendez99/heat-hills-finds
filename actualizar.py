@@ -146,6 +146,11 @@ def siniestrado(c):
 ESTADO = json.loads((AQUI / "estado.json").read_text(encoding="utf-8")) if (AQUI / "estado.json").exists() else {}
 DIAS_VIVO, DIAS_SIN_COMPROBAR = 3, 5
 COMPROBABLES = ("marktplaats.nl", "2dehands.be", "subito.it", "otomoto.pl", "kleinanzeigen.de", "ss.lv", "gumtree.com", "pistonheads.com", "dba.dk", "racemarket.net")
+def con_foto(l):
+    """Pone la foto que comprobar.py ha encontrado en el anuncio a los que no tenían."""
+    for c in l:
+        if not c.get("i") and ESTADO.get(c["u"], {}).get("im"): c["i"] = ESTADO[c["u"]]["im"]
+    return l
 def vigente(c, hoy):
     x = ESTADO.get(c["u"]); hace = lambda n: (date.fromisoformat(hoy) - timedelta(days=n)).isoformat()
     if x and x["e"] == "fuera": return False
@@ -493,7 +498,7 @@ def precios(todos):
 EUROPA = []   # lo que sale en Europa, para la ficha del garage
 
 def montar_uk(coches, mano, hoy):
-    v = {c["u"]: c for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))
+    v = {c["u"]: c for c in con_foto(json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8")))
          if c["d"] >= (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat() or ESTADO.get(c["u"], {}).get("e") == "vivo"}
     for c in coches:
         v[c["u"]] = {**{k: c.get(k, "") for k in "nmfapltui"}, "d": c["d"], "mi": round(c["k"] / 1.609) if c["k"] else None, "s": "", "w": c.get("w", 0)}
@@ -524,9 +529,9 @@ def montar_uk(coches, mano, hoy):
     for a, b in {"@@MOTOR@@": motor, "@@HOY@@": hoy, "@@CAMBIO@@": str(fx)}.items(): assert a in g, a; g = g.replace(a, b)
     # Todos los coches conocidos, también los retirados (x), para que un coche guardado no pierda su ficha
     lin = lambda c, uk, x: {**{k: c[k] for k in ("n", "f", "a", "p", "c", "t", "u", "v", "r", "j", "lp", "g", "lpv", "es", "i") if c.get(k)}, "k": c.get("mi") if uk else c.get("k"), **({"uk": 1} if uk else {}), **({"x": 1} if x else {})}
-    eu = {c["u"]: c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8"))}; act = {c["u"]: c for c in EUROPA}
+    eu = {c["u"]: c for c in con_foto(json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")))}; act = {c["u"]: c for c in EUROPA}
     datos = [lin(c, 0, 0) for c in act.values()] + [lin(c, 0, 1) for u, c in eu.items() if u not in act and not siniestrado(c)]
-    datos += [lin(c, 1, 0) for c in v.values()] + [lin(c, 1, 1) for c in json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8")) if c["u"] not in v]
+    datos += [lin(c, 1, 0) for c in v.values()] + [lin(c, 1, 1) for c in con_foto(json.loads((AQUI / "guardados_uk.json").read_text(encoding="utf-8"))) if c["u"] not in v]
     (AQUI / "web" / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (AQUI / "web" / "garaje.html").write_text(g, encoding="utf-8"); (AQUI / "web" / "garaje.js").write_bytes((AQUI / "garaje.js").read_bytes()); (AQUI / "web" / "noche.webp").write_bytes((AQUI / "noche.webp").read_bytes())
     if (AQUI / "muestra.html").exists(): (AQUI / "web" / "muestra.html").write_bytes((AQUI / "muestra.html").read_bytes())
@@ -548,7 +553,7 @@ def con_historial(coches, hoy):
 
 def montar(coches, hoy, mano=()):
     lim = (date.fromisoformat(hoy) - timedelta(days=DIAS_GUARDADOS)).isoformat()
-    viejos = [c for c in json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")) if (c["d"] or "2026-12-31") >= lim or ESTADO.get(c["u"], {}).get("e") == "vivo"]
+    viejos = [c for c in con_foto(json.loads((AQUI / "guardados.json").read_text(encoding="utf-8"))) if (c["d"] or "2026-12-31") >= lim or ESTADO.get(c["u"], {}).get("e") == "vivo"]
     foto = {c["u"]: c for c in coches}; viejos = [c for c in viejos if c["u"] not in foto]
     todos = [c for c in coches + viejos if c["c"] != "España" and not siniestrado(c) and vigente(c, hoy)]; ya = {c["u"]: c for c in todos}
     for x in mano:

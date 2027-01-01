@@ -3,7 +3,7 @@
 Se identifica con su nombre, respeta robots.txt, va despacio y, si un portal lo rechaza, deja de preguntarle:
 esos coches quedan como «sin comprobar» y caducan antes.
 """
-import json, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import html, json, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -52,7 +52,16 @@ def mira(url):
         if m: VISTO[url] = {"s": f"{m[3]}-{m[2]}-{m[1]}"}
         lema = url.split("/")[-2]; fo = next((x for x in re.findall(r"https://cloud\.leparking\.fr/[\w/.-]+?\.(?:jpg|webp)", h) if lema in x), "")
         if m and fo: VISTO[url]["im"] = fo
+    VISTO.setdefault(url, {})["og"] = 1
+    if not VISTO[url].get("im") and (fo := foto(h)): VISTO[url]["im"] = fo
     return "vivo", titulo(h)
+
+def foto(h):
+    """La foto principal que el propio anuncio enseña al compartirlo."""
+    for m in re.findall(r"<meta[^>]+og:image[\"'][^>]*>", h)[:3]:
+        c = re.search(r"""content=["'](https://[^"']+)["']""", m); u = html.unescape(c[1]) if c else ""
+        if u and not re.search(r"logo|placeholder|default|no[-_]?image|sharing|favicon", u, re.I): return u
+    return ""
 
 def portal(host, urls):
     rp = robots(host); out = {}; mal = 0
@@ -64,15 +73,16 @@ def portal(host, urls):
     return out
 
 if __name__ == "__main__":
-    ya = datetime.now(timezone.utc); hoy = ya.strftime("%Y-%m-%dT%H:%M"); por = {}
+    ya = datetime.now(timezone.utc); hoy = ya.strftime("%Y-%m-%dT%H:%M"); por = {}; sin = set()
     for f in ("guardados.json", "guardados_uk.json"):
         for c in json.loads((AQUI / f).read_text(encoding="utf-8")):
+            if not c.get("i"): sin.add(c["u"])
             if "facebook.com" in c["u"]: continue   # Facebook no admite visitas automáticas
             por.setdefault(urllib.parse.urlparse(c["u"]).netloc, []).append(c["u"])
     fich = AQUI / "estado.json"; est = json.loads(fich.read_text(encoding="utf-8")) if fich.exists() else {}
     def toca(h, u):
         x = est.get(u); lim = (ya - timedelta(hours=HORAS.get(h, 5))).strftime("%Y-%m-%dT%H:%M")
-        return not x or x["e"] == "vivo" and x["d"] < lim
+        return not x or x["e"] == "vivo" and (x["d"] < lim or u in sin and not x.get("og"))
     hay = {h: l for h, us in por.items() if (l := [u for u in us if toca(h, u)])}
     if not hay: sys.exit(print("Todo comprobado hace poco"))
     with ThreadPoolExecutor(len(hay)) as ex: res = dict(zip(hay, ex.map(lambda h: portal(h, hay[h]), hay)))
@@ -81,7 +91,7 @@ if __name__ == "__main__":
         for u, (e, por_que) in r.items():
             n[e] = n.get(e, 0) + 1
             if "-v" in sys.argv: print(e, u, "|", por_que)
-            if e in ("vivo", "fuera"): est[u] = {**{k: v for k, v in est.get(u, {}).items() if k in ("s", "im")}, "e": e, "d": hoy, **VISTO.get(u, {})}
+            if e in ("vivo", "fuera"): est[u] = {**{k: v for k, v in est.get(u, {}).items() if k in ("s", "im", "og")}, "e": e, "d": hoy, **VISTO.get(u, {})}
         print(h, n, flush=True)
     vivos = {u for l in por.values() for u in l}
     fich.write_text(json.dumps({u: x for u, x in est.items() if u in vivos}, ensure_ascii=False, indent=0), encoding="utf-8")
