@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.pub.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main      # lo último, no lo que había al ponerse en cola
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
