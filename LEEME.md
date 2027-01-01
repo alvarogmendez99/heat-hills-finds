@@ -60,4 +60,4 @@ Solo cuentan los del dueño del repositorio y sus colaboradores (Settings > Coll
 `busquedas.json` tiene las búsquedas, en cuatro grupos. Una tarea programada lee cada seis horas las páginas de un grupo y apunta los anuncios en un texto; `anadir.py` los filtra, añade los nuevos, baja precios y retira los que faltan dos veces seguidas. Facebook se queda fuera: no admite visitas automáticas.
 
 ## Búsqueda automática
-`buscar.py` lo lanza GitHub cada 6 horas: lee las búsquedas de `busquedas.json` en AutoScout24 y PistonHeads, añade lo nuevo, actualiza precios y retira lo que falta dos veces seguidas. Respeta robots.txt, va despacio y para si un portal lo rechaza. El resumen queda en `busqueda.json`. Facebook no se lee solo.
+`buscar.py` lo lanza GitHub cada 30 minutos: lee por turnos las búsquedas de `busquedas.json` en AutoScout24 y PistonHeads, añade lo nuevo, actualiza precios y retira lo que falta dos veces seguidas. Respeta robots.txt, va despacio y para si un portal lo rechaza. El resumen queda en `busqueda.json`. Facebook no se lee solo.

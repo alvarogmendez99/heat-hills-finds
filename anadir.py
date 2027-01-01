@@ -55,9 +55,10 @@ def main(f):
     if uk: print(f"Reino Unido: {mete_uk(uk['l'])} nuevos")
     mete(fuera)
 
-def mete(fuera):
+def mete(fuera, derecha=()):
     B = {b["id"]: b for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"]}
     d = json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")); por = {re.search(UU, c["u"])[0]: c for c in d if "autoscout24" in c["u"] and re.search(UU, c["u"])}
+    for i in [i for i in por if i in derecha]: d.remove(por.pop(i))
     clave = lambda c: (c["n"], c["a"], c["k"], c["p"]); ya = {clave(c) for c in d}; cuenta = dict(nuevos=0, revisados=0, bajadas=0, retirados=0); nuevos = []; quitar = []
     for ide, r in fuera.items():
         if ide not in B: print("Búsqueda desconocida:", ide); continue

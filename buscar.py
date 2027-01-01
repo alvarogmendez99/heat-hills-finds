@@ -1,4 +1,6 @@
-"""Busca coches nuevos en AutoScout24 y PistonHeads sin ayuda de nadie. Lo lanza GitHub cada 6 horas.
+"""Busca coches nuevos en AutoScout24 y PistonHeads sin ayuda de nadie. Lo lanza GitHub cada 30 minutos.
+
+Cada pasada lee solo unas pocas búsquedas y la siguiente sigue por donde quedó: todo se repasa cada 3 horas sin cargar a los portales.
 
 Solo lee las páginas de modelo que robots.txt permite, se identifica, va despacio y, si un portal lo rechaza, para.
 No entra en Facebook, ni en AutoScout24 por otras vías, ni insiste. Deja el resumen en busqueda.json.
@@ -6,10 +8,11 @@ No entra en Facebook, ni en AutoScout24 por otras vías, ni insiste. Deja el res
 import json, os, re, sys, time, urllib.error, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import anadir
 from actualizar import clasifica, siniestrado
 from comprobar import AGENTE, PAUSA, leer
-AQUI = Path(__file__).resolve().parent; PAGINAS = 3; HORAS = 4
+AQUI = Path(__file__).resolve().parent; PAGINAS = 3; HORAS = .33; POR_PASADA = (5, 3)     # búsquedas de Europa y de UK en cada pasada
 
 class Normas:
     """robots.txt como lo define la RFC 9309: gana la regla más larga. El de Python confunde «/lst/?» con «/lst/»."""
@@ -31,6 +34,7 @@ class Normas:
         return max(m)[1] if m else True
 
 class Cerrado(Exception): pass
+DERECHA = set()
 
 def datos(url, normas):
     if not normas.deja(url): raise Cerrado("robots.txt no lo permite")
@@ -61,8 +65,13 @@ def coche(x):
             if 8 <= len(n) <= 15: r.setdefault("wa" if p.get("phoneType") == "Whatsapp" else "tl", n)
     return r
 
-def europa(fallos):
-    B = json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"]; fuera = {}
+def tanda(cual, turno, n):
+    """Las búsquedas que tocan en este turno; con n=0, todas."""
+    B = json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))[cual]
+    return B if not n else [B[(turno * n + i) % len(B)] for i in range(min(n, len(B)))]
+
+def europa(fallos, B):
+    fuera = {}
     try: normas = Normas("www.autoscout24.de")
     except Exception as e: fallos.append(f"AutoScout24: {e}"); return fuera
     for b in B:
@@ -71,7 +80,14 @@ def europa(fallos):
             for n in range(1, PAGINAS + 1):
                 p = datos(b["url"] + (f"&page={n}" if n > 1 else ""), normas); l += [y for y in map(coche, p.get("listings") or []) if y]
                 if n >= (p.get("numberOfPages") or 1): break
-            fuera[b["id"]] = {"completa": True, "l": list({y["id"]: y for y in l}.values())}
+            # El mismo listado con el filtro del portal «Rechtslenker»: esos no entran, y si ya estaban, salen
+            malos = set(); total = p.get("numberOfResults") or 0
+            for n in (1, 2, 3):
+                q = datos(b["url"] + "&eq=48" + (f"&page={n}" if n > 1 else ""), normas)
+                if (q.get("numberOfResults") or 0) >= max(total, 1): break      # el filtro no ha hecho nada: no me fío
+                malos |= {x["id"] for x in q.get("listings") or []}
+                if n >= (q.get("numberOfPages") or 1): break
+            DERECHA.update(malos); fuera[b["id"]] = {"completa": True, "l": list({y["id"]: y for y in l if y["id"] not in malos}.values())}
         except Cerrado as e: fallos.append(f"AutoScout24: {e}"); break
         except Exception as e:
             fallos.append(f"{b['id']}: {type(e).__name__} {str(e)[:80]}"); seguido += 1
@@ -93,8 +109,8 @@ def nombre_uk(t, anio, cv=0):
     elif f == "M3 E46" and re.search(r"convertible|cabrio", s): n += " Cabrio"
     return n, f
 
-def reino_unido(fallos):
-    B = json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["uk"]; l = []
+def reino_unido(fallos, B):
+    l = []
     try: normas = Normas("www.pistonheads.com")
     except Exception as e: fallos.append(f"PistonHeads: {e}"); return l
     for b in B:
@@ -116,9 +132,11 @@ def reino_unido(fallos):
 def main():
     F = AQUI / "busqueda.json"; antes = json.loads(F.read_text(encoding="utf-8")) if F.exists() else {}; ya = datetime.now(timezone.utc)
     if not os.environ.get("AHORA") and antes.get("hora") and (ya - datetime.fromisoformat(antes["hora"])).total_seconds() < HORAS * 3600: print("Ya se buscó hace poco"); return
-    fallos = []; eu = europa(fallos); uk = reino_unido(fallos); r = anadir.mete(eu) if eu else dict(nuevos=0, retirados=0, bajadas=0, revisados=0); z = anadir.mete_uk(uk) if uk else 0
+    todo = bool(os.environ.get("AHORA")); t = antes.get("turno", 0); n, m = (0, 0) if todo else POR_PASADA
+    fallos = []; eu = europa(fallos, tanda("europa", t, n)); uk = reino_unido(fallos, tanda("uk", t, m)); r = anadir.mete(eu, DERECHA) if eu else dict(nuevos=0, retirados=0, bajadas=0, revisados=0); z = anadir.mete_uk(uk) if uk else 0
     leidos = sum(len(x["l"]) for x in eu.values()) + len(uk)
-    print(f"{leidos} anuncios leídos en {len(eu)} búsquedas y PistonHeads;", r, "UK nuevos", z, "| fallos:", fallos)
-    if leidos: F.write_text(json.dumps(dict(hora=ya.isoformat(timespec="minutes"), nuevos=r["nuevos"] + z, retirados=r["retirados"], bajadas=r["bajadas"], leidos=leidos, fallos=fallos), ensure_ascii=False), encoding="utf-8")
+    print(f"{leidos} anuncios leídos en {len(eu)} búsquedas y PistonHeads;", r, "UK nuevos", z, "| volante a la derecha:", len(DERECHA), "| fallos:", fallos)
+    dia = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat(); van = antes.get("nuevos", 0) if antes.get("dia") == dia else 0
+    if leidos: F.write_text(json.dumps(dict(hora=ya.isoformat(timespec="minutes"), dia=dia, turno=t if todo else t + 1, nuevos=van + r["nuevos"] + z, retirados=r["retirados"], bajadas=r["bajadas"], leidos=leidos, fallos=fallos), ensure_ascii=False), encoding="utf-8")
 
 if __name__ == "__main__": main()
