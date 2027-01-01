@@ -41,3 +41,9 @@ window.Garaje={conectado:con,yo,idde,mete,lee:()=>B().lee(),pon:(c,i,d)=>B().pon
  firma:async ids=>{const l=await(await pide("/storage/v1/object/sign/garaje",js("POST",{expiresIn:43200,paths:ids}))).json();return Object.fromEntries(l.filter(x=>x.signedURL).map(x=>[x.path,SB+"/storage/v1"+x.signedURL]))},
  quita:ids=>pide("/storage/v1/object/garaje",js("DELETE",{prefixes:ids}))};
 })();
+// Fotos verticales: se ven enteras y centradas, con la misma foto desenfocada detrás, para que el recorte no se coma el coche
+(()=>{
+const e=document.createElement("style");e.textContent=`.vert{position:relative;display:block;overflow:hidden;background:#0c0c0c;width:100%;align-self:stretch}.car .vert img{display:block;position:relative;object-fit:contain;background:none;border-radius:0}.car .vert img.fon{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.15)}body:not(.lis) .car a>.vert img:not(.fon){aspect-ratio:1.15}.foto .vert{position:absolute;inset:0}.foto .vert img:not(.fon){position:absolute}#port.entera{object-fit:contain;background:#0c0c0c}`;document.head.append(e);
+document.addEventListener("load",v=>{const i=v.target;if(!(i instanceof HTMLImageElement))return;const alta=i.naturalHeight>i.naturalWidth*1.05;if(i.id==="port"){i.classList.toggle("entera",alta);return}
+ if(!alta||!i.closest(".car")||i.parentNode.classList.contains("vert")||i.classList.contains("fon"))return;const s=document.createElement("span"),f=i.cloneNode();f.className="fon";f.alt="";f.removeAttribute("onerror");f.setAttribute("aria-hidden","true");s.className="vert";i.replaceWith(s);s.append(f,i)},true);
+})();

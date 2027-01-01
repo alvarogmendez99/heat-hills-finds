@@ -36,7 +36,7 @@ header:has([href="uk.html"][aria-current])::before{background-size:190% auto;bac
 <div id="bus"><div class="in"><input id="q" type="search" autocomplete="off" aria-label="Buscar" placeholder="Busca por modelo, país o ciudad"></div></div>
 <style>@view-transition{navigation:auto}#agar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;background:#f4ee00;color:#0c0c0c;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-weight:700;font-size:17px;line-height:1.2;border-top:3px solid #0c0c0c}#agar[hidden]{display:none}#agar span{flex:1}#agar a{background:#0c0c0c;color:#fff;text-decoration:none;padding:14px;white-space:nowrap}#agar button{background:none;border:0;font-size:28px;line-height:1;min-width:40px;min-height:44px;color:inherit}@media(max-width:480px){.mer a,.mer a[aria-current]{font-size:16px;padding:13px 2px}}</style>
 <div id="agar" role="status" hidden><span></span><a href="garaje.html">Ver garage</a><button id="agarx" aria-label="Cerrar">×</button></div>
-<script src="garaje.js?v=5"></script>
+<script src="garaje.js?v=6"></script>
 <script>
 // La estrella guarda el coche en el garage compartido
 const dice=t=>{const b=document.getElementById("agar");b.hidden=!t;if(t)b.firstChild.textContent=t};

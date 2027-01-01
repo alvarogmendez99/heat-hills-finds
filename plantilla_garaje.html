@@ -116,7 +116,7 @@ header nav a[aria-current]{color:#fff!important}header nav a[aria-current]::afte
 <section><div class="in"><h2>Lo gastado de verdad</h2><div id="tot"></div><form id="fgas"><div id="cats" role="group" aria-label="Tipo de gasto"></div><div class="dos"><label>Importe (€)<input id="gi" inputmode="decimal" required></label><label>Lo paga<select id="gp"></select></label></div><div class="dos"><label>Día<input id="gf" type="date"></label><label id="lgl" hidden>Litros<input id="gl" inputmode="decimal"></label></div><label>Nota<input id="gn" placeholder="Vuelo Barcelona–Ámsterdam"></label><p class="s" id="gest" role="alert"></p><button class="b n">Apuntar gasto</button></form><div id="gastos"></div><p style="margin:22px 0 8px;font-weight:700">¿Quién va en esta compra?</p><div class="fila" id="van"></div><p class="s" style="margin-top:6px">El coche y su beneficio cuentan para el nivel de los que van, a partes iguales.</p><label style="margin-top:22px">Vendido por (€)<input data-c="venta" data-num inputmode="decimal" placeholder="Cuando se venda"></label></div></section>
 <div class="in" id="fin"><div id="borra"></div></div>
 </main>
-<script src="garaje.js?v=5"></script>
+<script src="garaje.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mil=n=>String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+$)/g,"."),eu=n=>(n<0?"−":"")+mil(n)+" €",euc=n=>Number.isInteger(n)?eu(n):n.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+,)/g,".")+" €",sig=n=>(n>0?"+":"")+eu(n);
