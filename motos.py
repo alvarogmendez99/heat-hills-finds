@@ -94,19 +94,19 @@ def pagina(u, normas):
     time.sleep(max(0, ult[0] + PAUSA - time.time())); ult[0] = time.time(); return leer(u, 5_000_000)[2]
 
 def gumtree(fallos):
-    g = buscar.Normas("www.gumtree.com"); fuera = {}; f = gangas.MEM / "turno_motos.txt"; t = int(f.read_text()) if f.exists() else 0
-    for q in [BUSCAR[(t + i) % len(BUSCAR)] for i in range(POR_PASADA)]:
+    g = buscar.Normas("www.gumtree.com"); fuera = {}; f = gangas.MEM / "turno_motos.txt"; turno = int(f.read_text()) if f.exists() else 0
+    for q in [BUSCAR[(turno + i) % len(BUSCAR)] for i in range(POR_PASADA)]:
         try: h = pagina(f"https://www.gumtree.com/motorbikes-scooters/uk/{q}", g)
         except Exception as e: fallos.append(f"Gumtree {q}: {type(e).__name__} {getattr(e, 'code', '')}"); break
         if "<article" not in h: fallos.append(f"Gumtree {q}: no quiere más por ahora"); break
-        t += 1
+        turno += 1
         for art in re.findall(r"<article.*?</article>", h, re.S) or []:
             i = h.find(art); m = re.findall(r'href="(/p/[^"]+)"', h[max(0, i - 2500):i] + art); u = m[-1] if m else ""; de = lambda q: re.sub(r"<[^>]+>", "|", re.sub(r"<(style|svg).*?</\1>", "", (re.search(rf'data-q="{q}".*?</div>', art, re.S) or [""])[0], flags=re.S))
             t = html.unescape((re.search(r'data-q="tile-title"[^>]*>([^<]*)', art) or ["", ""])[1]).strip(); at = de("tile-attributes"); pr = re.sub(r"\D", "", de("tile-price").split(">", 1)[-1])
             if "/p/" not in u or not re.search(r"motorbike|scooter|motorcycle|/p/(ducati|bmw|triumph|aprilia|ktm)", u) or not pr: continue
             an = re.search(r"\|((?:19|20)\d\d)\|", at); mi = re.search(r"([\d,]+) miles", at); cc = re.search(r"(\d+) cc", at); im = re.search(r'src="(https://img\.gumtree\.com/[^"]+)"', art)
             if an: fuera[u] = dict(t=t, a=int(an[1]), mi=int(mi[1].replace(",", "")) if mi else 0, lib=int(pr), cc=int(cc[1]) if cc else 0, s="e" if "Trade" in at else "p", l=de("tile-location").split(">", 1)[-1].replace("|", "").strip()[:40], u="https://www.gumtree.com" + u, i=im[1] if im else "")
-    gangas.MEM.mkdir(exist_ok=True); f.write_text(str(t % len(BUSCAR))); return list(fuera.values())
+    gangas.MEM.mkdir(exist_ok=True); f.write_text(str(turno % len(BUSCAR))); return list(fuera.values())
 
 def espana(fallos):
     """Anuncios españoles por modelo: {(marca, modelo): {(año, km, precio)}}."""
