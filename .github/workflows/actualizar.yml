@@ -1,8 +1,11 @@
 name: Actualizar Finds
 on:
-  schedule:
-    - cron: "7,37 * * * *"
-  workflow_dispatch:
+  workflow_dispatch:      # lo lanza reloj.yml cada media hora
+    inputs:
+      todo:
+        description: Repasar todas las búsquedas de una vez (tarda media hora)
+        type: boolean
+        default: false
   issues:
     types: [opened, edited, closed, reopened]
 permissions:
@@ -10,6 +13,7 @@ permissions:
   issues: read
   pages: write
   id-token: write
+  actions: write
 concurrency:
   group: radar
 jobs:
@@ -32,7 +36,7 @@ jobs:
       - name: Buscar coches nuevos
         run: python buscar.py
         env:
-          AHORA: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          AHORA: ${{ inputs.todo && '1' || '' }}
         continue-on-error: true
         timeout-minutes: 40
       - name: Comprobar que los anuncios siguen a la venta
@@ -77,3 +81,8 @@ jobs:
       - name: Segundo intento de publicar
         if: steps.pub.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      - name: Lanzar la siguiente búsqueda si toca
+        if: always()
+        run: git fetch -q origin main && git show origin/main:reloj.sh | bash
+        env:
+          GH_TOKEN: ${{ github.token }}

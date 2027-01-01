@@ -144,6 +144,9 @@ def parecidas(l, a, k):
 
 def circula(cc): return 8.84 if cc <= 125 else 15.14 if cc <= 250 else 30.29 if cc <= 500 else 60.58 if cc <= 1000 else 121.16      # Barcelona, 2026
 def main():
+    u = gangas.MEM / "ultima_motos.txt"                              # gangas.yml pasa cada media hora; Gumtree, cada 6 horas como mucho
+    if u.exists() and time.time() - float(u.read_text()) < 6 * 3600: return log("Motos: aún no toca")
+    gangas.MEM.mkdir(exist_ok=True); u.write_text(str(time.time()))
     fallos = []; fx, _ = cambio_libra(); l = gumtree(fallos); M, EU = espana(fallos); hoy = HOY.isoformat(); lim = lambda d: (HOY - timedelta(days=d)).isoformat()
     G = {c["u"]: c for c in (json.loads(F.read_text(encoding="utf-8")) if F.exists() else [])}; antes = set(G); sin = {}; n = 0
     for x in l:

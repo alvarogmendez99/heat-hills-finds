@@ -1,12 +1,10 @@
 name: Buscar gangas
 on:
-  schedule:
-    - cron: "23 4,11,18 * * *"
   workflow_dispatch:
     inputs:
       minutos:
         description: Minutos para leer Europa, España y las ya guardadas
-        default: "45,50,12"
+        default: "13,11,3"
 permissions:
   contents: write
   actions: write
@@ -31,7 +29,7 @@ jobs:
           restore-keys: memoria-
       - run: python gangas.py
         env:
-          MINUTOS: ${{ inputs.minutos || '45,50,12' }}
+          MINUTOS: ${{ inputs.minutos || '13,11,3' }}
       - name: Motos de Reino Unido
         run: python motos.py
         continue-on-error: true
@@ -44,3 +42,8 @@ jobs:
           git config user.email finds@users.noreply.github.com
           git add gangas.json gangas_info.json; if [ -f motos.json ]; then git add motos.json; fi
           git diff --cached --quiet || (git commit -m "Gangas" && git pull --rebase && git push && gh workflow run publicar.yml)
+      - name: Lanzar la siguiente búsqueda si toca
+        if: always()
+        run: git fetch -q origin main && git show origin/main:reloj.sh | bash
+        env:
+          GH_TOKEN: ${{ github.token }}

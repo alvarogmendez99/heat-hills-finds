@@ -16,7 +16,7 @@ from pathlib import Path
 import anadir, buscar, mercado
 AQUI = Path(__file__).resolve().parent; MEM = AQUI / "memoria"; F = AQUI / "gangas.json"; A = "https://www.autoscout24.de/lst/"
 EU = "cy=A%2CB%2CD%2CF%2CI%2CL%2CNL"; MIN = 1500; TOPE = 30000; TOPE_JOYA = 40000; MAXIMO = 900
-T_EU, T_ES, T_VIVOS = (int(x) * 60 for x in os.environ.get("MINUTOS", "45,50,12").split(","))      # minutos para cada fase
+T_EU, T_ES, T_VIVOS = (int(x) * 60 for x in os.environ.get("MINUTOS", "13,11,3").split(","))      # minutos para cada fase
 DIAS_ES = 12; DIAS_EU = 20; DIAS_SIN_VER = 6
 MARCAS = "volkswagen opel fiat bmw mercedes-benz peugeot renault ford audi citroen skoda toyota hyundai dacia seat kia nissan mini jeep volvo mazda suzuki alfa-romeo land-rover smart mg mitsubishi lancia cupra jaguar ds-automobiles honda abarth porsche chevrolet subaru lexus saab ssangyong infiniti chrysler dodge daihatsu".split()
 NOMBRE = {"ds-automobiles": "DS"}

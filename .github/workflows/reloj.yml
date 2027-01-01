@@ -1,0 +1,25 @@
+# El horario de todas las búsquedas. Mira cada 10 minutos y lanza lo que toque; qué toca lo decide reloj.sh.
+name: Reloj
+on:
+  schedule:
+    - cron: "7,17,27,37,47,57 0,1,8-23 * * *"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: reloj
+jobs:
+  reloj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: reloj.sh
+          sparse-checkout-cone-mode: false
+      - run: bash reloj.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

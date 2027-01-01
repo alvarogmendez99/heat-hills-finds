@@ -90,8 +90,12 @@ Los logos originales están en `marca/`. `python marca/hacer.py` los calca y sac
 
 ## Gangas
 
-`gangas.py` busca coches corrientes de cualquier marca en AutoScout24 y guarda en `gangas.json` los que dejarían 1.500 € limpios o más. Lo lanza `gangas.yml` tres veces al día. La página `gangas.html` sale de `plantilla.html`, así que los cambios de diseño valen para las dos. Las averías solo se conocen si salen en el título, y el arreglo es una estimación (lista `AVERIA`).
+`gangas.py` busca coches corrientes de cualquier marca en AutoScout24 y guarda en `gangas.json` los que dejarían 1.500 € limpios o más. Lo lanza `gangas.yml` cada media hora, en pasadas cortas que siguen donde quedó la anterior. La página `gangas.html` sale de `plantilla.html`, así que los cambios de diseño valen para las dos. Las averías solo se conocen si salen en el título, y el arreglo es una estimación (lista `AVERIA`).
 
 ## Motos de Reino Unido
 
 `motos.py` lee Gumtree (cuatro búsquedas por pasada, porque corta si se le pregunta más) y compara con AutoScout24 España; Motos.net no quiere robots y no se lee; si hay menos de 3 parecidas aquí, con Italia, Francia y Alemania, y la ficha lo avisa. Los modelos están en `LISTA`. Va en la misma pasada que las gangas y sale en `motos.html`, dentro de la pestaña UK.
+
+## Horario
+
+`reloj.yml` y `reloj.sh` lanzan coches y gangas cada media hora de 8:00 a 2:00, hora de Madrid, y nada de 2:00 a 8:00. GitHub se salta muchas ejecuciones programadas, así que cada búsqueda, al acabar, lanza la siguiente. Las motos van cada 6 horas. Para cambiar el horario, edita los dos archivos.
