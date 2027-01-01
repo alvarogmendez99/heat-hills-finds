@@ -1,16 +1,43 @@
--- Garaje de Heat Hills Club. Pégalo entero en Supabase > SQL Editor y pulsa Run.
--- Antes, cambia los dos correos de la línea «insert into public.socios».
-create table if not exists public.socios (email text primary key);
+-- Garaje de Heat Hills Club. Va entero en Supabase > SQL Editor.
+-- Socios: quién puede ver el garaje. Se entra en la lista con una invitación de otro socio.
+create table if not exists public.socios (id uuid primary key references auth.users (id) on delete cascade);
 alter table public.socios enable row level security;
 revoke all on public.socios from anon, authenticated;
-insert into public.socios (email) values (lower('TU-CORREO')), (lower('CORREO-DE-TU-AMIGO')) on conflict do nothing;
 
--- Solo los correos de arriba pueden ver o tocar algo, aunque alguien más se registre
 create or replace function public.es_socio() returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.socios where email = lower(auth.jwt() ->> 'email'))
+  select exists (select 1 from public.socios where id = auth.uid())
 $$;
 revoke all on function public.es_socio() from public, anon;
 grant execute on function public.es_socio() to authenticated;
+
+-- Invitaciones: valen una vez y siete días. Se guarda solo su huella
+create table if not exists public.invitaciones (huella text primary key, caduca timestamptz not null);
+alter table public.invitaciones enable row level security;
+revoke all on public.invitaciones from anon, authenticated;
+
+create or replace function public.garaje_invita() returns text language plpgsql volatile security definer set search_path = '' as $$
+declare c text := replace(gen_random_uuid()::text, '-', '');
+begin
+  if not public.es_socio() then raise exception 'solo socios' using errcode = '42501'; end if;
+  delete from public.invitaciones where caduca < now();
+  insert into public.invitaciones values (encode(sha256(convert_to(c, 'UTF8')), 'hex'), now() + interval '7 days');
+  return c;
+end $$;
+revoke all on function public.garaje_invita() from public, anon;
+grant execute on function public.garaje_invita() to authenticated;
+
+-- Sin una invitación buena no se crea ningún usuario. Con ella, entra como socio y la invitación se gasta
+create or replace function public.alta_con_invitacion() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.invitaciones where caduca > now()
+    and huella = encode(sha256(convert_to(coalesce(new.raw_user_meta_data ->> 'invitacion', ''), 'UTF8')), 'hex');
+  if not found then raise exception 'invitacion no valida'; end if;
+  insert into public.socios values (new.id);
+  return new;
+end $$;
+revoke all on function public.alta_con_invitacion() from public, anon, authenticated;
+drop trigger if exists alta_con_invitacion on auth.users;
+create trigger alta_con_invitacion after insert on auth.users for each row execute function public.alta_con_invitacion();
 
 create table if not exists public.garaje (
   col text not null check (col in ('coches', 'diario', 'gastos', 'gente')),
