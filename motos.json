@@ -278,9 +278,9 @@
 "i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/ccbe1120dc5f494799_ef556d752d74/86",
 "q": "2027-01-01",
 "es": [
-3050,
-3650,
-26
+3000,
+3600,
+25
 ],
 "mt": 1,
 "cc": 916,
@@ -583,6 +583,204 @@
 "m": "797 cc"
 },
 "er": 1,
+"w": 1
+},
+{
+"n": "Ducati 750 SS",
+"m": "Ducati",
+"f": "Ducati 750 SS",
+"a": 1993,
+"k": 39935,
+"p": 5396,
+"o": "",
+"c": "Reino Unido",
+"l": "Newcastle, Tyne and Wear",
+"d": "2027-01-01",
+"t": "£4.495, vende un profesional, 749 cc. Ducati 750 SS",
+"u": "https://www.gumtree.com/p/ducati-motorbikes/ducati-750-ss/1806325188",
+"v": 1,
+"r": 0,
+"i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/3b0b650c2b89445d97_39cb7fa1edd7/86",
+"q": "2027-01-01",
+"es": [
+3450,
+3900,
+3
+],
+"mt": 1,
+"cc": 749,
+"fi": {
+"n": 12000,
+"t": 0.16,
+"iv": 60.58,
+"m": "749 cc"
+},
+"er": 1,
+"w": 1
+},
+{
+"n": "Ducati 748",
+"m": "Ducati",
+"f": "Ducati 748",
+"a": 1995,
+"k": 42954,
+"p": 6002,
+"o": "",
+"c": "Reino Unido",
+"l": "Bollington, Cheshire",
+"d": "2027-01-01",
+"t": "£5.000, vende un profesional, 748 cc. DUCATI 748 ( FUTURE CLASSIC BIKE ) 916 996 998",
+"u": "https://www.gumtree.com/p/ducati-motorbikes/ducati-748-future-classic-bike-916-996-998-/1806564364",
+"v": 1,
+"r": 0,
+"i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/cb7374a523374f5784_aff6344a0212/86",
+"q": "2027-01-01",
+"es": [
+7500,
+8200,
+5
+],
+"mt": 1,
+"cc": 748,
+"fi": {
+"n": 12000,
+"t": 0.16,
+"iv": 60.58,
+"m": "748 cc"
+},
+"er": 1,
+"w": 1
+},
+{
+"n": "Ducati 996 / 998",
+"m": "Ducati",
+"f": "Ducati 996 / 998",
+"a": 2004,
+"k": 18631,
+"p": 4801,
+"o": "",
+"c": "Reino Unido",
+"l": "York, North Yorkshire",
+"d": "2027-01-01",
+"t": "£3.999, vende un profesional, 996 cc. 2004 04 DUCATI S4R MONSTER 1000 CLASSIC NAKED 996 S4 R BLACK 11k MILES ONLY",
+"u": "https://www.gumtree.com/p/ducati-motorbikes/2004-04-ducati-s4r-monster-1000-classic-naked-996-s4-r-black-11k-miles-only/1806330538",
+"v": 1,
+"r": 0,
+"i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/0ed69e41952b4d19bc_510a94acb892/86",
+"q": "2027-01-01",
+"es": [
+12500,
+15495,
+4
+],
+"mt": 1,
+"cc": 996,
+"fi": {
+"n": 12000,
+"t": 0.16,
+"iv": 60.58,
+"m": "996 cc"
+},
+"er": 1,
+"w": 1
+},
+{
+"n": "Ducati Monster 821 / 937",
+"m": "Ducati",
+"f": "Ducati Monster 821 / 937",
+"a": 2019,
+"k": 13382,
+"p": 8013,
+"o": "",
+"c": "Reino Unido",
+"l": "Maldon, Essex",
+"d": "2027-01-01",
+"t": "£6.675, vende un profesional, 821 cc. 2019 Ducati Monster 821 821 Euro 4",
+"u": "https://www.gumtree.com/p/ducati-motorbikes/2019-ducati-monster-821-821-euro-4/1803095771",
+"v": 1,
+"r": 0,
+"i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/b45c124b53ee40a298_2acaa6d2dd1d/86",
+"q": "2027-01-01",
+"es": [
+7075,
+7748,
+4
+],
+"mt": 1,
+"cc": 821,
+"fi": {
+"n": 12000,
+"t": 0.16,
+"iv": 60.58,
+"m": "821 cc"
+},
+"w": 1
+},
+{
+"n": "Ducati Monster 600 a 696",
+"m": "Ducati",
+"f": "Ducati Monster 600 a 696",
+"a": 2008,
+"k": 3393,
+"p": 5396,
+"o": "",
+"c": "Reino Unido",
+"l": "Dudley, West Midlands",
+"d": "2027-01-01",
+"t": "£4.495, vende un profesional, 696 cc. DUCATI MONSTER 696 + - ONLY 2109 MILES - 2 OWNERS - RECENT MAJOR SERVICE",
+"u": "https://www.gumtree.com/p/ducati-motorbikes/ducati-monster-696-only-2109-miles-2-owners-recent-major-service/1806123583",
+"v": 1,
+"r": 0,
+"i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/e28f7544c4ca45f7a9_2756467ce27d/86",
+"q": "2027-01-01",
+"es": [
+3325,
+3900,
+23
+],
+"mt": 1,
+"cc": 696,
+"fi": {
+"n": 12000,
+"t": 0.16,
+"iv": 60.58,
+"m": "696 cc"
+},
+"er": 1,
+"w": 1
+},
+{
+"n": "Ducati Monster 600 a 696",
+"m": "Ducati",
+"f": "Ducati Monster 600 a 696",
+"a": 2008,
+"k": 12822,
+"p": 1915,
+"o": "",
+"c": "Reino Unido",
+"l": "Coventry, West Midlands",
+"d": "2027-01-01",
+"t": "£1.595, vende un profesional, 695 cc. Parada o para reparar, según el título. Arreglo estimado: 900 €. Ducati Monster 695 2008 1 GENUINE OWNER TERMIGNONI RUNNING PROJECT BIKE 695CC",
+"u": "https://www.gumtree.com/p/ducati-motorbikes/ducati-monster-695-2008-1-genuine-owner-termignoni-running-project-bike-695cc/1805858291",
+"v": 1,
+"r": 0,
+"i": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/ee01f8635b944879b1_91d7dc5ec064/86",
+"q": "2027-01-01",
+"es": [
+3200,
+3850,
+48
+],
+"mt": 1,
+"cc": 695,
+"fi": {
+"n": 12000,
+"t": 0.16,
+"iv": 60.58,
+"m": "695 cc"
+},
+"er": 1,
+"av": 900,
 "w": 1
 }
 ]
