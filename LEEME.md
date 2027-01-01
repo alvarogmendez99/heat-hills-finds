@@ -94,4 +94,4 @@ Los logos originales están en `marca/`. `python marca/hacer.py` los calca y sac
 
 ## Motos de Reino Unido
 
-`motos.py` lee Gumtree (solo la primera página de cada búsqueda, que es lo que permite) y compara con Motos.net y AutoScout24 España; si hay menos de 3 parecidas aquí, con Italia, Francia y Alemania, y la ficha lo avisa. Los modelos están en `LISTA`. Va en la misma pasada que las gangas y sale en `motos.html`, dentro de la pestaña UK.
+`motos.py` lee Gumtree (cuatro búsquedas por pasada, porque corta si se le pregunta más) y compara con AutoScout24 España; Motos.net no quiere robots y no se lee; si hay menos de 3 parecidas aquí, con Italia, Francia y Alemania, y la ficha lo avisa. Los modelos están en `LISTA`. Va en la misma pasada que las gangas y sale en `motos.html`, dentro de la pestaña UK.

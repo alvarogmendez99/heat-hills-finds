@@ -501,7 +501,7 @@ def precios(todos):
 GANGAS = []; MOTOS = []
 def montar_otras(hoy):
     """gangas.html y motos.html: la misma página que Europa con lo que encuentran gangas.py y motos.py."""
-    lim = (date.fromisoformat(hoy) - timedelta(days=8)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
+    lim = (date.fromisoformat(hoy) - timedelta(days=12)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
     for v, n in ((GANGAS, "gangas.json"), (MOTOS, "motos.json")):
         v[:] = [{k: x for k, x in c.items() if k not in ("gr", "id", "h", "no", "rt", "q")} for c in con_foto(lee(n)) if not any(x in c["u"] for x in fuera) and c["d"] >= lim and (ESTADO.get(c["u"]) or {}).get("e") != "fuera"]
     i = AQUI / "gangas_info.json"; (AQUI / "web").mkdir(exist_ok=True)
@@ -521,6 +521,9 @@ def montar_otras(hoy):
         for a, b in comun + [('<a href="uk.html">', '<a href="uk.html" aria-current="page">'), ('n[0].toggleAttribute("aria-current",!b)', 'n[1].toggleAttribute("aria-current",!b)'),
                  ("<title>Heat Hills Club | Finds</title>", "<title>Heat Hills Club | Motos UK</title>"), ('content="Heat Hills Club | Finds"', 'content="Heat Hills Club | Motos UK"'), ('heat-hills-finds/">', 'heat-hills-finds/motos.html">'),
                  ('lee("radar-orden","v")', 'lee("motos-orden","f")'), ('pon("radar-orden",E.ord)', 'pon("motos-orden",E.ord)'), ('<div id="bus"><div class="in">', '<div id="bus"><div class="in">' + SELECTOR.replace('href="motos.html"', 'href="motos.html" aria-current="page"')),
+                 # Casi ninguna deja dinero: se enseñan todas, con lo que se gana o se pierde
+                 ('const vale=c=>!!(c.p&&c.V&&', 'const vale=c=>!!(c.p&&c.V)||!!(c.p&&c.V&&'), ("nb=l.filter(c=>!c.of&&vale(c)).length", "nb=l.filter(c=>c.V&&c.V.r>=.5).length"), ("for(const c of COCHES)if(c.V&&c.V.r<.5){", "for(const c of [])if(c.V){"),
+                 ('${l.length-nn>nb?` Después, ${l.length-nb-nn} que salen si consigues la rebaja que pone.`:""}', '${nb<l.length?" El resto pierde: al abrir «Cuentas y análisis» ves hasta cuánto pagar.":""}'),
                  ('"1 coche":`${l.length} coches`', '"1 moto":`${l.length} motos`'), ("Este coche ya no está", "Esta moto ya no está"), ("Ver todos los coches", "Ver todas las motos"), ("sobre todo lo que pones.`", "sobre todo lo que pones. Cuento con traer varias en una furgoneta.`"),
                  ("@@DATOS@@", a_js(MOTOS)), ("@@BUSQUEDA@@", "null")]:
             assert t.count(a) >= 1 or a == comun[1][0], a; t = t.replace(a, b)
