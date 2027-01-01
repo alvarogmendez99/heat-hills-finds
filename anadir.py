@@ -59,6 +59,7 @@ def main(f):
 def mete(fuera, derecha=()):
     B = {b["id"]: b for b in json.loads((AQUI / "busquedas.json").read_text(encoding="utf-8"))["europa"]}
     d = json.loads((AQUI / "guardados.json").read_text(encoding="utf-8")); por = {re.search(UU, c["u"])[0]: c for c in d if "autoscout24" in c["u"] and re.search(UU, c["u"])}
+    derecha = set(derecha) | set(json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")))      # los que hemos tirado a mano no vuelven
     for i in [i for i in por if i in derecha]: d.remove(por.pop(i))
     clave = lambda c: (c["n"], c["a"], c["k"], c["p"]); ya = {clave(c) for c in d}; cuenta = dict(nuevos=0, revisados=0, bajadas=0, retirados=0); nuevos = []; quitar = []
     for ide, r in fuera.items():
@@ -66,6 +67,7 @@ def mete(fuera, derecha=()):
         b = B[ide]; vistos = {x["id"] for x in r["l"]}; grupos = {}
         for x in r["l"]: grupos.setdefault(nombre(b, x), []).append(x["p"])
         for x in r["l"]:
+            if x["id"] in derecha: continue
             n = nombre(b, x)
             if x["id"] in por:
                 c = por[x["id"]]; cuenta["revisados"] += 1; c.pop("no", None)

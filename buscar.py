@@ -96,7 +96,7 @@ def europa(fallos, B):
                 if n >= (p.get("numberOfPages") or 1): break
             # El mismo listado con el filtro del portal «Rechtslenker»: esos no entran, y si ya estaban, salen
             malos = set(); total = p.get("numberOfResults") or 0; print(f"{b['id']}: {total} en Europa, {len(l)} leídos" + (f", {M[b['id']]['n']} en España" if b.get("ficha") else ""))
-            for n in () if b.get("ficha") else (1, 2, 3):
+            for n in (1, 2, 3):
                 q = datos(b["url"] + "&eq=48" + (f"&page={n}" if n > 1 else ""), normas)
                 if (q.get("numberOfResults") or 0) >= max(total, 1): break      # el filtro no ha hecho nada: no me fío
                 malos |= {x["id"] for x in q.get("listings") or []}

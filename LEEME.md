@@ -65,3 +65,7 @@ Solo cuentan los del dueño del repositorio y sus colaboradores (Settings > Coll
 ## Modelos corrientes (Audi, BMW, Mercedes, Range Rover…)
 
 Están en `busquedas.json`, los que llevan `ficha`: valor de nuevo, tipo de matriculación, circulación y motor. Son cifras orientativas puestas a mano. Su precio de venta en España no: `buscar.py` lee cada 4 días los anuncios españoles de AutoScout24, los guarda en `mercado.json` y cada coche se compara con los de año, kilómetros y potencia parecidos (`mercado.py`; hacen falta 5). Se usa el tramo del 25 % al 50 % más barato, menos el 10 % de regateo.
+
+## Tirar un coche para siempre
+
+Se apunta en `descartados.json` con el código del anuncio y el motivo. No vuelve a salir aunque siga a la venta.

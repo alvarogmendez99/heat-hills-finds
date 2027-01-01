@@ -556,6 +556,7 @@ def montar(coches, hoy, mano=()):
         elif not x["uk"] and x["n"] and x["p"]:
             pais = next((p for p in PAIS.values() if norm(p) in norm(x["l"])), "España")
             todos.append(dict(n=x["n"], m=x["m"], f=x["f"], a=x["a"], k=x["d"], p=x["p"], o="", c=pais, l=x["l"], d=x["dia"], t=x["t"], u=x["u"], v=0, r=0, i=x["i"]))
+    fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); todos = [c for c in todos if not any(x in c["u"] for x in fuera)]
     for c in todos: familia(c)
     precios(todos); EUROPA[:] = todos
     # De los modelos corrientes solo viajan al móvil los que pueden dejar algo, aunque sea negociando; el resto se ha mirado igual
