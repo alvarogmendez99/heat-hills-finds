@@ -74,7 +74,8 @@ def portal(host, urls):
 
 if __name__ == "__main__":
     ya = datetime.now(timezone.utc); hoy = ya.strftime("%Y-%m-%dT%H:%M"); por = {}; sin = set()
-    for f in ("guardados.json", "guardados_uk.json"):
+    for f in ("guardados.json", "guardados_uk.json", "motos.json"):
+        if not (AQUI / f).exists(): continue
         for c in json.loads((AQUI / f).read_text(encoding="utf-8")):
             if not c.get("i"): sin.add(c["u"])
             if "facebook.com" in c["u"]: continue   # Facebook no admite visitas automáticas

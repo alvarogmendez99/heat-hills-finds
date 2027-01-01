@@ -91,3 +91,7 @@ Los logos originales están en `marca/`. `python marca/hacer.py` los calca y sac
 ## Gangas
 
 `gangas.py` busca coches corrientes de cualquier marca en AutoScout24 y guarda en `gangas.json` los que dejarían 1.500 € limpios o más. Lo lanza `gangas.yml` tres veces al día. La página `gangas.html` sale de `plantilla.html`, así que los cambios de diseño valen para las dos. Las averías solo se conocen si salen en el título, y el arreglo es una estimación (lista `AVERIA`).
+
+## Motos de Reino Unido
+
+`motos.py` lee Gumtree (solo la primera página de cada búsqueda, que es lo que permite) y compara con Motos.net y AutoScout24 España; si hay menos de 3 parecidas aquí, con Italia, Francia y Alemania, y la ficha lo avisa. Los modelos están en `LISTA`. Va en la misma pasada que las gangas y sale en `motos.html`, dentro de la pestaña UK.

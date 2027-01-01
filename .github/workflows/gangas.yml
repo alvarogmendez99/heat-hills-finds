@@ -32,11 +32,15 @@ jobs:
       - run: python gangas.py
         env:
           MINUTOS: ${{ inputs.minutos || '45,50,12' }}
+      - name: Motos de Reino Unido
+        run: python motos.py
+        continue-on-error: true
+        timeout-minutes: 25
       - name: Guardar y publicar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name finds
           git config user.email finds@users.noreply.github.com
-          git add gangas.json gangas_info.json
+          git add gangas.json gangas_info.json; if [ -f motos.json ]; then git add motos.json; fi
           git diff --cached --quiet || (git commit -m "Gangas" && git pull --rebase && git push && gh workflow run publicar.yml)
