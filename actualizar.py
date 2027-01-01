@@ -516,7 +516,7 @@ def montar_uk(coches, mano, hoy):
         s = s.replace(a, b)
     (AQUI / "web" / "uk.html").write_text(s, encoding="utf-8")
     g = (AQUI / "plantilla_garaje.html").read_text(encoding="utf-8")
-    g = g.replace("@@LOGO@@", re.search(r'<img class="lo" src="([^"]+)"', t)[1]).replace("@@ICONO@@", re.search(r'<link rel="icon".*?<meta name="apple-mobile-web-app-title"[^>]*>', t, re.S)[0])
+    g = g.replace("@@ICONO@@", re.search(r'<link rel="icon".*?<meta name="apple-mobile-web-app-title"[^>]*>', t, re.S)[0])
     # El garage hace las mismas cuentas que las fichas: el código sale de plantilla.html
     corte = lambda a, b: t[t.index(a):t.index(b)]
     motor, k = re.subn(r'^\{let v=0;try\{v=\+localStorage.*\n', "", corte("const NUEVO=", "const MOT="), flags=re.M); assert k == 1
