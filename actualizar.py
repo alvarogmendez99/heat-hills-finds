@@ -499,6 +499,13 @@ def precios(todos):
         if v: c["g"] = round(mercado.pct(v, .5))
 
 GANGAS = []; MOTOS = []
+def estilos_arriba(s):
+    """Sube a la cabecera todos los estilos, en su orden: si no, la página se ve en blanco hasta que llegan los oscuros, que van los últimos."""
+    trozos = re.split(r"(<script\b.*?</script>)", s, flags=re.S); est = []
+    def coge(m): est.append(m[1]); return ""
+    for i in range(0, len(trozos), 2): trozos[i] = re.sub(r"<style>(.*?)</style>", coge, trozos[i], flags=re.S)
+    s = "".join(trozos); assert s.count("</head>") >= 1 and est
+    return s.replace("</head>", "<style>" + "\n".join(est) + "</style>\n</head>", 1)
 def montar_otras(hoy):
     """gangas.html y motos.html: la misma página que Europa con lo que encuentran gangas.py y motos.py."""
     lim = (date.fromisoformat(hoy) - timedelta(days=12)).isoformat(); fuera = json.loads((AQUI / "descartados.json").read_text(encoding="utf-8")); lee = lambda n: json.loads((AQUI / n).read_text(encoding="utf-8")) if (AQUI / n).exists() else []
@@ -636,5 +643,5 @@ if __name__ == "__main__":
     import shutil; shutil.copytree(AQUI / "iconos", AQUI / "web" / "iconos", dirs_exist_ok=True); shutil.copytree(AQUI / "raiz", AQUI / "web", dirs_exist_ok=True)
     import time; ver = str(int(time.time())); (AQUI / "web" / "version.txt").write_text(ver)
     for p in ("index.html", "uk.html", *(["gangas.html"] if GANGAS else []), *(["motos.html"] if MOTOS else []), "garaje.html"):
-        f = AQUI / "web" / p; s = f.read_text(encoding="utf-8"); i = s.rindex("</body>")
+        f = AQUI / "web" / p; s = estilos_arriba(f.read_text(encoding="utf-8")); i = s.rindex("</body>")
         f.write_text(s[:i] + '<script>{const nueva=()=>fetch("version.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{const q=new URLSearchParams(location.search);if(+v>' + ver + '&&!q.has("code")&&!q.has("error")&&q.get("v")!==v){q.set("v",v);location.replace(location.pathname+"?"+q+location.hash)}}).catch(()=>{});nueva();let ido=0;if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)document.addEventListener("visibilitychange",()=>{if(document.hidden)ido=Date.now();else if(ido&&Date.now()-ido>18e5&&!/garaje/.test(location.pathname))nueva()})}</script>\n' + s[i:], encoding="utf-8")

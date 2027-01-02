@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 @@ICONO@@
 <meta name="theme-color" content="#080808"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..112,400..900;1,100..112,400..900&family=Monoton&display=swap">
+<meta name="color-scheme" content="dark"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link id="letras" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..112,400..900;1,100..112,400..900&family=Monoton&display=swap" media="print" onload="this.media='all'">
 <!-- Datos: coches, diario, gastos y gente. Quién es quién va por id de usuario; el nombre está en gente. -->
 <style>
 :root,:root[data-theme]{color-scheme:light;--ink:#0c0c0c;--soft:#4a4a4e;--line:#0c0c0c33;--red:#d6003c;--ama:#f4ee00;--turq:#00b9bd}
@@ -40,7 +40,7 @@ header nav{margin:0 -16px!important;border-bottom:1px solid #ffffff24}
 header nav a,header nav a[aria-current]{position:relative;background:none!important;color:#c9c9ce!important;text-align:center;font-size:15px!important;letter-spacing:.05em;padding:14px 2px 13px!important}
 header nav a[aria-current]{color:#fff!important}header nav a[aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:34px;height:3px;margin-left:-17px;background:#f4ee00}
 </style>
-<header><div class="in"><h1 class="mk"><a href="./" aria-label="Heat Hills Club Garage, ir a la página principal"><img src="iconos/logo.svg?v=3" alt="Heat Hills Club" width="2227" height="601"><span><b>Garage</b></span></a></h1><script>document.fonts&&document.fonts.load("60px Monoton").then(f=>{if(!f.length)return;const b=document.querySelector("h1.mk span b"),c=document.createElement("canvas").getContext("2d");c.font="60px Monoton";b.style.setProperty("--m",c.measureText(b.textContent).width/60)})</script>
+<header><div class="in"><h1 class="mk"><a href="./" aria-label="Heat Hills Club Garage, ir a la página principal"><img src="iconos/logo.svg?v=3" alt="Heat Hills Club" width="2227" height="601"><span><b>Garage</b></span></a></h1><script>{const l=document.getElementById("letras"),m=()=>document.fonts.load("60px Monoton").then(f=>{if(!f.length)return;const b=document.querySelector("h1.mk span b"),c=document.createElement("canvas").getContext("2d");c.font="60px Monoton";b.style.setProperty("--m",c.measureText(b.textContent).width/60)}).catch(()=>{});l.addEventListener("load",()=>setTimeout(m));if(l.media==="all")m()}</script>
 <nav aria-label="Mercado"><a href="./">Europa</a><a href="uk.html">UK</a><a href="gangas.html">Gangas</a><a href="./#buscar">Buscar</a><a href="garaje.html" aria-current="page">Garage</a></nav></div></header><script>{const h=document.querySelector("header"),n=h.querySelector("nav"),f=()=>h.style.setProperty("--sube",n.offsetHeight-h.offsetHeight+"px");f();addEventListener("resize",f);document.fonts?.ready.then(f);addEventListener("load",f)}</script>
 <style>
 #aviso{margin:0;background:var(--ama);padding:12px 16px;font-weight:700;text-align:center}
