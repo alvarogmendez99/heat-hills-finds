@@ -256,7 +256,7 @@
 },
 "gr": "porsche|Cayenne|b|400|2012",
 "id": "3128f8c8-77ab-40b1-b382-a0787ce9c57f",
-"h": "2027-01-02T09:41+00:00",
+"h": "2027-01-02T10:11+00:00",
 "rt": 25,
 "g": 15000,
 "w": 1
@@ -1164,7 +1164,7 @@
 },
 "gr": "mercedes-benz|Vito|d|136|2019",
 "id": "c2ed466b-40e1-47c4-8541-ca5884e00bf9",
-"h": "2027-01-02T09:41+00:00",
+"h": "2027-01-02T10:11+00:00",
 "rt": 16,
 "g": 21990,
 "wa": "4915738756370",
@@ -1322,6 +1322,42 @@
 "wa": "393662843052",
 "tl": "393351698048",
 "vd": "Brogi & Collitorti",
+"w": 1
+},
+{
+"n": "Mercedes-Benz C 250",
+"m": "Mercedes-Benz",
+"f": "Mercedes-Benz C 250 204 CV 2016",
+"a": 2016,
+"k": 169000,
+"p": 14299,
+"o": "",
+"c": "Alemania",
+"l": "Bensheim",
+"d": "2027-01-02",
+"t": "204 CV, diésel, automático, vende un particular",
+"u": "https://www.autoscout24.de/angebote/mercedes-benz-c-klasse-bluetec-d-t-7g-tronic-exclusive-diesel-blau-cat_ma47gr100056ge12va122mt297tr3333-1565fa71-9f59-4461-ba35-dc3c3d5c114a",
+"v": 2,
+"r": 0,
+"i": "https://prod.pictures.autoscout24.net/listing-images/1565fa71-9f59-4461-ba35-dc3c3d5c114a_aebc5243-4b64-4f72-b3c1-5331ad1f9d11.jpg/720x540.webp",
+"q": "2027-01-02",
+"es": [
+20625,
+22662,
+12
+],
+"fi": {
+"n": 61000,
+"t": 0,
+"iv": 143.88,
+"m": "C 250, diésel",
+"d": 1
+},
+"gr": "mercedes-benz|C 250|d|204|2016",
+"id": "1565fa71-9f59-4461-ba35-dc3c3d5c114a",
+"h": "2027-01-02T10:11+00:00",
+"rt": 15,
+"g": 14999,
 "w": 1
 },
 {
@@ -2597,6 +2633,44 @@
 "wa": "32494641515",
 "tl": "32494641515",
 "vd": "Les voitures de Pierre (GODAUX SRL)",
+"w": 1
+},
+{
+"n": "BMW 530d",
+"m": "BMW",
+"f": "BMW 530d 286 CV 2021",
+"a": 2021,
+"k": 190000,
+"p": 22990,
+"o": "",
+"c": "Alemania",
+"l": "Oberhausen",
+"d": "2027-01-02",
+"t": "286 CV, diésel, automático",
+"u": "https://www.autoscout24.de/angebote/bmw-5er-d-xdrive-laser-kamera-leder-hud-diesel-schwarz-cat_ma13gr100039ge127va109mt487tr479992-1dd943b6-f293-4fee-a272-dfe600351ec5",
+"v": 2,
+"r": 0,
+"i": "https://prod.pictures.autoscout24.net/listing-images/1dd943b6-f293-4fee-a272-dfe600351ec5_dbed64c3-7a08-4021-90c8-504641686bac.jpg/720x540.webp",
+"q": "2027-01-02",
+"es": [
+29990,
+34290,
+5
+],
+"fi": {
+"n": 62500,
+"t": 0.0475,
+"iv": 179.22,
+"m": "530d, diésel",
+"d": 1
+},
+"gr": "bmw|530|d|286|2021",
+"id": "1dd943b6-f293-4fee-a272-dfe600351ec5",
+"h": "2027-01-02T10:11+00:00",
+"rt": 8,
+"wa": "4920846921000",
+"tl": "4920830672342",
+"vd": "Elegance Automobile Oberhausen",
 "w": 1
 },
 {
