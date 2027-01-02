@@ -1,6 +1,6 @@
 # El horario de todas las búsquedas. Mira cada 10 minutos y lanza lo que toque; qué toca lo decide reloj.sh.
-# No depende del programador de GitHub, que se salta horas enteras: cada vuelta espera 10 minutos (temporizador del
-# entorno "espera", que no ocupa ninguna máquina) y al acabar se lanza a sí misma. El cron queda solo de reserva.
+# No depende del programador de GitHub, que se salta horas enteras: cada vuelta mira,
+# espera 10 minutos y al acabar se lanza a sí misma. El cron queda solo de reserva.
 name: Reloj
 on:
   schedule:
@@ -15,8 +15,7 @@ concurrency:
 jobs:
   reloj:
     runs-on: ubuntu-latest
-    environment: espera
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +27,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Dejar lista la siguiente vuelta
         if: always()
-        run: for i in 1 2 3; do gh workflow run reloj.yml -R "$GITHUB_REPOSITORY" && break; sleep 15; done
+        run: |
+          sleep 600
+          for i in 1 2 3; do gh workflow run reloj.yml -R "$GITHUB_REPOSITORY" && break; sleep 15; done
         env:
           GH_TOKEN: ${{ github.token }}
